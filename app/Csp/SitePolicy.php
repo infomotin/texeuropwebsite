@@ -28,6 +28,7 @@ class SitePolicy implements Preset
                 Keyword::SELF,
                 Keyword::UNSAFE_INLINE,
                 'https://cdnjs.cloudflare.com',
+                'https://cdn.jsdelivr.net',
             ])
             ->add(Directive::STYLE, [
                 Keyword::SELF,
