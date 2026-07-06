@@ -177,8 +177,8 @@
         <div class="main-wrapper">
             <header class="header">
                 <div class="header-search">
-                    <button type="button" id="sidebarToggle" class="sidebar-toggle-btn" title="Toggle Sidebar">
-                        <i class="fa-solid fa-bars"></i>
+                    <button type="button" id="sidebarToggle" class="sidebar-toggle-btn" title="Toggle Sidebar" style="display:inline-flex;align-items:center;justify-content:center;">
+                        <i class="fa-solid fa-bars" style="margin:0;"></i>
                     </button>
                     <span style="color: var(--text-muted); font-size: 13px; margin-left: 12px;">
                         <i class="fa-solid fa-calendar-days"></i> {{ date('l, d F Y') }}

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Page extends Model
 {
-    protected $fillable = ['title', 'slug', 'content_layout', 'status', 'custom_fields'];
+    protected $fillable = ['title', 'slug', 'content_layout', 'status', 'custom_fields', 'selected_layout', 'template', 'meta_description', 'featured_image'];
 
     protected $casts = [
         'content_layout' => 'array',
