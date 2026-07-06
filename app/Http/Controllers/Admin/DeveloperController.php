@@ -72,6 +72,8 @@ class DeveloperController extends Controller
         $ipBlockingEnabled = ($settings['security_ip_blocking_enabled']->value ?? '0') === '1';
         $macBindingEnabled = ($settings['security_mac_binding_enabled']->value ?? '0') === '1';
         $requestLoggingEnabled = ($settings['request_logging_enabled']->value ?? '1') === '1';
+        $securityHeadersEnabled = ($settings['security_headers_enabled']->value ?? '1') === '1';
+        $cspEnabled = ($settings['security_csp_enabled']->value ?? '1') === '1';
 
         $blockedIps = $this->security->getBlockedIps();
 
@@ -89,6 +91,7 @@ class DeveloperController extends Controller
             'activities', 'requestLogs',
             'captchaEnabled', 'twoFactorEnabled', 'honeypotEnabled',
             'ipBlockingEnabled', 'macBindingEnabled', 'requestLoggingEnabled',
+            'securityHeadersEnabled', 'cspEnabled',
             'blockedIps', 'appVersion', 'siteMaintenance', 'changedFiles'
         ));
     }
@@ -220,11 +223,16 @@ class DeveloperController extends Controller
             'security_ip_blocking_enabled',
             'security_mac_binding_enabled',
             'request_logging_enabled',
+            'security_headers_enabled',
+            'security_csp_enabled',
         ];
 
         foreach ($toggles as $key) {
             SiteSetting::set($key, $request->input($key, '0'), 'security', 'toggle');
         }
+
+        // Update CSP enabled setting
+        config(['csp.enabled' => $request->input('security_csp_enabled', '1') === '1']);
 
         SiteSetting::set('security_blocked_ips', $request->input('security_blocked_ips', ''), 'security', 'textarea');
 

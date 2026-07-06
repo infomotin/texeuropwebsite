@@ -33,8 +33,8 @@ Route::get('/', [HomeController::class, 'index'])->name('site.home');
 // Admin Panel routes group
 Route::prefix('admin')->group(function () {
     
-    // Guest Auth routes
-    Route::middleware('guest')->group(function () {
+    // Guest Auth routes with rate limiting + honeypot
+    Route::middleware(['guest', 'throttle:5,10', 'honeypot'])->group(function () {
         Route::get('login', [LoginController::class, 'showLoginForm'])->name('admin.login');
         Route::post('login', [LoginController::class, 'login'])->name('admin.login.submit');
         Route::get('login/2fa', [LoginController::class, 'showTwoFactorForm'])->name('admin.login.2fa');

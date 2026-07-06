@@ -17,11 +17,15 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => \App\Http\Middleware\AuthorizePermission::class,
             'detect.language' => \App\Http\Middleware\DetectLanguage::class,
             'security.guard' => \App\Http\Middleware\SecurityGuard::class,
+            'security.headers' => \App\Http\Middleware\SecurityHeaders::class,
+            'honeypot' => \App\Http\Middleware\HoneypotGuard::class,
         ]);
         $middleware->web(append: [
             \App\Http\Middleware\DetectLanguage::class,
             \App\Http\Middleware\RequestLogger::class,
             \App\Http\Middleware\SecurityGuard::class,
+            \App\Http\Middleware\SecurityHeaders::class,
+            \App\Http\Middleware\CspGuard::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

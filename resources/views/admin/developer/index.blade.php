@@ -239,19 +239,6 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <div class="toggle-wrapper">
-                                <label class="toggle">
-                                    <input type="hidden" name="security_honeypot_enabled" value="0">
-                                    <input type="checkbox" name="security_honeypot_enabled" value="1" {{ $honeypotEnabled ? 'checked' : '' }}>
-                                    <span class="toggle-slider"></span>
-                                </label>
-                                <div>
-                                    <strong style="color:#fff">Honeypot Trap</strong>
-                                    <div style="font-size:11px;color:var(--text-muted)">Hidden field on forms to catch bots</div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
                     <div>
@@ -293,6 +280,50 @@
                                 <div>
                                     <strong style="color:#fff">Request Logging</strong>
                                     <div style="font-size:11px;color:var(--text-muted)">Log all admin API requests</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="toggle-wrapper">
+                                <label class="toggle">
+                                    <input type="hidden" name="security_headers_enabled" value="0">
+                                    <input type="checkbox" name="security_headers_enabled" value="1" {{ $securityHeadersEnabled ? 'checked' : '' }}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div>
+                                    <strong style="color:#fff">Security Headers</strong>
+                                    <div style="font-size:11px;color:var(--text-muted)">CSP, HSTS, X-Frame-Options, Permissions-Policy, etc.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="form-group">
+                            <div class="toggle-wrapper">
+                                <label class="toggle">
+                                    <input type="hidden" name="security_csp_enabled" value="0">
+                                    <input type="checkbox" name="security_csp_enabled" value="1" {{ $cspEnabled ? 'checked' : '' }}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div>
+                                    <strong style="color:#fff">Content Security Policy</strong>
+                                    <div style="font-size:11px;color:var(--text-muted)">Prevent XSS and data injection attacks</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="toggle-wrapper">
+                                <label class="toggle">
+                                    <input type="hidden" name="security_honeypot_enabled" value="0">
+                                    <input type="checkbox" name="security_honeypot_enabled" value="1" {{ $honeypotEnabled ? 'checked' : '' }}>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div>
+                                    <strong style="color:#fff">Honeypot Protection</strong>
+                                    <div style="font-size:11px;color:var(--text-muted)">Hidden form fields + time-based validation to block bots</div>
                                 </div>
                             </div>
                         </div>

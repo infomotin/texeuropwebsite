@@ -24,19 +24,13 @@ class LoginController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
-        // Generate CAPTCHA if enabled
+        // Generate CAPTCHA if enabled (honeypot is rendered by @honeypot blade directive)
         $captchaQuestion = null;
         if ($this->security->captchaEnabled()) {
             $captchaQuestion = $this->security->generateCaptcha();
         }
 
-        // Generate honeypot field if enabled
-        $honeypotField = null;
-        if ($this->security->honeypotEnabled()) {
-            $honeypotField = $this->security->getHoneypotFieldName();
-        }
-
-        return view('admin.login', compact('captchaQuestion', 'honeypotField'));
+        return view('admin.login', compact('captchaQuestion'));
     }
 
     public function login(Request $request)
@@ -46,15 +40,7 @@ class LoginController extends Controller
             'password' => ['required'],
         ]);
 
-        // Check honeypot
-        if ($this->security->honeypotEnabled()) {
-            if (!$this->security->checkHoneypot($request->all())) {
-                Log::warning('Honeypot triggered', ['ip' => $request->ip()]);
-                return back()->withErrors(['email' => 'Invalid request.'])->onlyInput('email');
-            }
-        }
-
-        // Check CAPTCHA
+        // Check CAPTCHA (honeypot is handled by Spatie middleware)
         if ($this->security->captchaEnabled()) {
             $request->validate(['captcha' => 'required|string']);
             if (!$this->security->verifyCaptcha($request->input('captcha', ''))) {

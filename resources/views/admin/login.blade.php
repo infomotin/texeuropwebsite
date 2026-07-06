@@ -31,13 +31,7 @@
 
             <form action="{{ route('admin.login.submit') }}" method="POST">
                 @csrf
-
-                {{-- Honeypot hidden field --}}
-                @if($honeypotField ?? false)
-                    <div style="position: absolute; left: -9999px;" aria-hidden="true">
-                        <input type="text" name="{{ $honeypotField }}" tabindex="-1" autocomplete="off">
-                    </div>
-                @endif
+                @honeypot
 
                 <div class="form-group">
                     <label for="email">Email Address</label>
@@ -56,7 +50,6 @@
                     @enderror
                 </div>
 
-                {{-- CAPTCHA --}}
                 @if($captchaQuestion ?? false)
                     <div class="form-group">
                         <label for="captcha">
