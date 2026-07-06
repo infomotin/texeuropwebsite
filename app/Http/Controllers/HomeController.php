@@ -39,8 +39,9 @@ class HomeController extends Controller
 
         $images = ImageGallery::where('status', 'active')->latest()->limit(4)->get();
         $videos = VideoGallery::where('status', 'active')->latest()->limit(4)->get();
+        $albums = \App\Models\ImageAlbum::with('images')->where('status', 'active')->orderBy('sort_order')->latest()->limit(6)->get();
 
-        return view('site.home', compact('sliders', 'notices', 'posts', 'images', 'videos'));
+        return view('site.home', compact('sliders', 'notices', 'posts', 'images', 'videos', 'albums'));
     }
 
     /**

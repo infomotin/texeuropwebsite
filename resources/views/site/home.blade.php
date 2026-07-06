@@ -355,14 +355,37 @@
             <p class="section-subtitle">A visual tour of our production departments, spinning plants, and corporate projects.</p>
         </div>
 
-        @if(!$images->isEmpty())
-            <div class="gallery-grid">
+        @if(!$albums->isEmpty())
+            @foreach($albums as $album)
+                <div style="margin-bottom: 40px;">
+                    <h3 style="font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-folder-open" style="color: var(--accent);"></i> {{ $album->title }}
+                        @if($album->images->count() > 0)
+                            <span style="font-size: 12px; font-weight: 400; color: var(--text-muted);">({{ $album->images->count() }} photos)</span>
+                        @endif
+                    </h3>
+                    @if($album->images->count() > 0)
+                        <div class="gallery-zoom-grid">
+                            @foreach($album->images->take(8) as $image)
+                                <div class="gallery-zoom-item" data-caption="{{ $image->title ?? $album->title }}">
+                                    <img src="{{ $image->url }}" alt="{{ $image->alt_text ?? $album->title }}" loading="lazy">
+                                    <div class="gallery-zoom-overlay">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            @endforeach
+        @elseif(!$images->isEmpty())
+            <div class="gallery-zoom-grid">
                 @foreach($images as $img)
-                    <div class="gallery-item">
-                        <div class="gallery-image" style="background-image: url('{{ Str::startsWith($img->image_path, 'http') ? $img->image_path : asset('storage/' . $img->image_path) }}');"></div>
-                        <div class="gallery-caption">
-                            <span>{{ $img->category ?: 'Factory Floor' }}</span>
-                            <h4>{{ $img->title ?: 'Manufacturing Unit' }}</h4>
+                    <div class="gallery-zoom-item" data-caption="{{ $img->title ?? $img->category }}">
+                        <img src="{{ Str::startsWith($img->image_path, 'http') ? $img->image_path : asset('storage/' . $img->image_path) }}" 
+                             alt="{{ $img->title ?? 'Factory' }}" loading="lazy">
+                        <div class="gallery-zoom-overlay">
+                            <i class="fa-solid fa-expand"></i>
                         </div>
                     </div>
                 @endforeach

@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ResumeController;
 use App\Http\Controllers\Admin\LiveDataPlanController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\AlbumController;
 use App\Http\Controllers\Admin\CrudController;
 
 use App\Http\Controllers\HomeController;
@@ -58,6 +59,20 @@ Route::prefix('admin')->group(function () {
             Route::get('/{user}/activities', [UserController::class, 'activities'])->name('activities')->middleware('permission:edit-users');
             Route::get('/{user}/reset-password', [UserController::class, 'resetPasswordForm'])->name('reset-password')->middleware('permission:edit-users');
             Route::put('/{user}/reset-password', [UserController::class, 'resetPassword'])->name('reset-password.submit')->middleware('permission:edit-users');
+        });
+
+        // 1c. Image Albums
+        Route::prefix('albums')->name('admin.albums.')->group(function () {
+            Route::get('/', [AlbumController::class, 'index'])->name('index')->middleware('permission:view-image_galleries');
+            Route::get('/create', [AlbumController::class, 'create'])->name('create')->middleware('permission:create-image_galleries');
+            Route::post('/', [AlbumController::class, 'store'])->name('store')->middleware('permission:create-image_galleries');
+            Route::get('/{album}/edit', [AlbumController::class, 'edit'])->name('edit')->middleware('permission:edit-image_galleries');
+            Route::put('/{album}', [AlbumController::class, 'update'])->name('update')->middleware('permission:edit-image_galleries');
+            Route::delete('/{album}', [AlbumController::class, 'destroy'])->name('destroy')->middleware('permission:delete-image_galleries');
+            Route::get('/{album}/images', [AlbumController::class, 'images'])->name('images')->middleware('permission:edit-image_galleries');
+            Route::post('/{album}/upload-images', [AlbumController::class, 'uploadImages'])->name('upload-images')->middleware('permission:create-image_galleries');
+            Route::put('/image/{image}/update', [AlbumController::class, 'updateImage'])->name('update-image')->middleware('permission:edit-image_galleries');
+            Route::delete('/image/{image}/delete', [AlbumController::class, 'deleteImage'])->name('delete-image')->middleware('permission:delete-image_galleries');
         });
 
         // 2. Form Builder (Custom Fields definitions)

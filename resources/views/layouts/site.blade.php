@@ -67,6 +67,9 @@
 
                     @if($navMenu && is_array($navMenu->items))
                         @foreach($navMenu->items as $item)
+                            @if(strtolower($item['title'] ?? '') === 'home' || $item['url'] === '/')
+                                @continue
+                            @endif
                             @php
                                 $hasChildren = !empty($item['children']);
                             @endphp
@@ -282,6 +285,70 @@
             // Close nav on resize to desktop
             window.addEventListener('resize', function() {
                 if (window.innerWidth > 768) closeNav();
+            });
+        })();
+    </script>
+
+    <!-- Lightbox -->
+    <div class="lightbox-overlay" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext"><i class="fa-solid fa-chevron-right"></i></button>
+        <img src="" alt="" id="lightboxImg">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <script>
+        (function() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            let items = [];
+            let currentIndex = 0;
+
+            function openLightbox(index) {
+                items = Array.from(document.querySelectorAll('.gallery-zoom-item'));
+                currentIndex = index;
+                updateLightbox();
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            function updateLightbox() {
+                const item = items[currentIndex];
+                const img = item.querySelector('img');
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightboxCaption.textContent = item.dataset.caption || '';
+            }
+
+            document.querySelectorAll('.gallery-zoom-item').forEach(function(item, index) {
+                item.addEventListener('click', function() { openLightbox(index); });
+            });
+
+            document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function(e) { if (e.target === lightbox) closeLightbox(); });
+
+            document.getElementById('lightboxPrev').addEventListener('click', function() {
+                currentIndex = (currentIndex - 1 + items.length) % items.length;
+                updateLightbox();
+            });
+
+            document.getElementById('lightboxNext').addEventListener('click', function() {
+                currentIndex = (currentIndex + 1) % items.length;
+                updateLightbox();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') { currentIndex = (currentIndex - 1 + items.length) % items.length; updateLightbox(); }
+                if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % items.length; updateLightbox(); }
             });
         })();
     </script>

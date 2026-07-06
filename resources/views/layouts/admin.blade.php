@@ -94,8 +94,13 @@
                 <!-- Group 4: Media Galleries -->
                 <div class="menu-section" style="margin-top: 15px;">Media</div>
                 @if(Auth::user()->hasPermission('view-image_galleries'))
+                <a href="{{ route('admin.albums.index') }}" class="menu-item {{ Route::is('admin.albums.*') ? 'active' : '' }}">
+                    <i class="fa-regular fa-images"></i> Image Albums
+                </a>
+                @endif
+                @if(Auth::user()->hasPermission('view-image_galleries'))
                 <a href="{{ route('admin.crud.index', 'image_galleries') }}" class="menu-item {{ request()->is('admin/crud/image_galleries*') ? 'active' : '' }}">
-                    <i class="fa-regular fa-image"></i> Photo Gallery
+                    <i class="fa-regular fa-image"></i> Single Images
                 </a>
                 @endif
                 @if(Auth::user()->hasPermission('view-video_galleries'))
