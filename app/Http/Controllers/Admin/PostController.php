@@ -49,7 +49,7 @@ class PostController extends Controller
         $data['slug'] = Str::slug($request->slug);
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('uploads/posts', 'public');
+            $data['image'] = optimizeUploadedImage($request->file('image'), 'uploads/posts');
         }
 
         $data['custom_fields'] = $this->processDynamicFields($request, 'posts');
@@ -90,7 +90,7 @@ class PostController extends Controller
             if ($post->image) {
                 Storage::disk('public')->delete($post->image);
             }
-            $data['image'] = $request->file('image')->store('uploads/posts', 'public');
+            $data['image'] = optimizeUploadedImage($request->file('image'), 'uploads/posts');
         }
 
         $data['custom_fields'] = $this->processDynamicFields($request, 'posts', $post->custom_fields);

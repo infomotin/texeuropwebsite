@@ -116,7 +116,7 @@ class PageController extends Controller
         ]);
 
         if ($request->hasFile('file')) {
-            $path = $request->file('file')->store('uploads/page_builder', 'public');
+            $path = optimizeUploadedImage($request->file('file'), 'uploads/page_builder');
             return response()->json([
                 'success' => true,
                 'path' => $path,

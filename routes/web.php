@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Admin\TemplateController;
 use App\Http\Controllers\Admin\TranslationController;
 use App\Http\Controllers\Admin\ContentBlockController;
+use App\Http\Controllers\Admin\OptimizationController;
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
@@ -165,6 +166,14 @@ Route::prefix('admin')->group(function () {
             Route::get('/', [ThemeController::class, 'index'])->name('index');
             Route::post('/update-colors', [ThemeController::class, 'updateColors'])->name('update-colors');
             Route::post('/reset', [ThemeController::class, 'resetTheme'])->name('reset');
+        });
+
+        // 11b. Image Optimization
+        Route::prefix('optimization')->name('admin.optimization.')->group(function () {
+            Route::get('/', [OptimizationController::class, 'index'])->name('index');
+            Route::post('/update', [OptimizationController::class, 'update'])->name('update');
+            Route::post('/scan', [OptimizationController::class, 'scanAll'])->name('scan');
+            Route::get('/reset', [OptimizationController::class, 'reset'])->name('reset');
         });
 
         // 12. Homepage Templates

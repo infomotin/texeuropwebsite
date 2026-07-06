@@ -309,7 +309,7 @@ class CrudController extends Controller
                 }
             } elseif ($fieldConf['type'] === 'file') {
                 if ($request->hasFile($key)) {
-                    $dbData[$key] = $request->file($key)->store('uploads/' . $module, 'public');
+                    $dbData[$key] = optimizeUploadedImage($request->file($key), 'uploads/' . $module);
                 } else {
                     $dbData[$key] = null;
                 }
@@ -399,7 +399,7 @@ class CrudController extends Controller
                     if (!empty($record->$key)) {
                         Storage::disk('public')->delete($record->$key);
                     }
-                    $dbData[$key] = $request->file($key)->store('uploads/' . $module, 'public');
+                    $dbData[$key] = optimizeUploadedImage($request->file($key), 'uploads/' . $module);
                 } else {
                     $dbData[$key] = $record->$key; // retain old value
                 }

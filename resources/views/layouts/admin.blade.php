@@ -182,6 +182,9 @@
                 <a href="{{ route('admin.theme.index') }}" class="menu-item {{ Route::is('admin.theme.*') ? 'active' : '' }}">
                     <i class="fa-solid fa-palette"></i> Theme Customizer
                 </a>
+                <a href="{{ route('admin.optimization.index') }}" class="menu-item {{ Route::is('admin.optimization.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-gauge-high"></i> Image Optimization
+                </a>
                 <a href="{{ route('admin.templates.index') }}" class="menu-item {{ Route::is('admin.templates.*') ? 'active' : '' }}">
                     <i class="fa-solid fa-layer-group"></i> Layout Templates
                 </a>

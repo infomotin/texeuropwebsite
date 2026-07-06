@@ -2,6 +2,29 @@
 
 @section('title', 'User Management')
 
+@php
+    use App\Models\BanLog;
+
+    /**
+     * Helper to check if a user is currently banned and get the ban info
+     */
+    function getUserBanInfo($user): ?array
+    {
+        $ban = BanLog::where('banable_type', get_class($user))
+            ->where('banable_id', $user->id)
+            ->active()
+            ->first();
+        if ($ban) {
+            return [
+                'id' => $ban->id,
+                'expires_at' => $ban->expires_at,
+                'reason' => $ban->reason,
+            ];
+        }
+        return null;
+    }
+@endphp
+
 @section('content')
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
     <div>
@@ -57,7 +80,7 @@
                         <th>Roles</th>
                         <th>Status</th>
                         <th>Joined</th>
-                        <th style="width: 200px; text-align: right;">Actions</th>
+                        <th style="width: 260px; text-align: right;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -85,8 +108,18 @@
                             @endforeach
                         </td>
                         <td>
-                            @if($user->isBanned())
-                                <span class="badge badge-danger" style="font-size: 10px;">Banned</span>
+                            @php $banInfo = getUserBanInfo($user); @endphp
+                            @if($banInfo)
+                                <span class="badge badge-danger" style="font-size: 10px;" title="{{ $banInfo['reason'] }}">
+                                    <i class="fa-solid fa-ban"></i> Banned
+                                </span>
+                                @if($banInfo['expires_at'])
+                                    <span style="font-size: 9px; color: var(--text-muted); display: block; margin-top: 2px;">
+                                        until {{ $banInfo['expires_at']->format('d M Y') }}
+                                    </span>
+                                @else
+                                    <span style="font-size: 9px; color: var(--danger); display: block; margin-top: 2px;">Permanent</span>
+                                @endif
                             @elseif($user->email_verified_at)
                                 <span class="badge badge-success" style="font-size: 10px;">Active</span>
                             @else
@@ -112,6 +145,18 @@
                                     <a href="{{ route('admin.users.reset-password', $user->id) }}" class="btn btn-secondary btn-sm" style="padding: 4px 8px; font-size: 11px; background-color: var(--border-color);">
                                         <i class="fa-solid fa-key"></i> Reset
                                     </a>
+                                @endif
+                                @if(Auth::user()->hasPermission('create-bans') && !$user->hasRole('super-admin') && $user->id !== Auth::id())
+                                    @php $banInfo = getUserBanInfo($user); @endphp
+                                    @if($banInfo)
+                                        <a href="{{ route('admin.bans.index', ['prefill_type' => 'user', 'prefill_identifier' => $user->email]) }}" class="btn btn-success btn-sm" style="padding: 4px 8px; font-size: 11px;" title="Ban is active — click to manage">
+                                            <i class="fa-solid fa-unlock"></i> Banned
+                                        </a>
+                                    @else
+                                        <a href="{{ route('admin.bans.index', ['prefill_type' => 'user', 'prefill_identifier' => $user->email]) }}" class="btn btn-sm" style="padding: 4px 8px; font-size: 11px; background: transparent; border: 1px solid var(--border-color); color: var(--text-muted);" title="Ban this user">
+                                            <i class="fa-solid fa-ban"></i> Ban
+                                        </a>
+                                    @endif
                                 @endif
                                 @if(Auth::user()->hasPermission('delete-users') && !$user->hasRole('super-admin') && $user->id !== Auth::id())
                                     <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user? This action cannot be undone.');">

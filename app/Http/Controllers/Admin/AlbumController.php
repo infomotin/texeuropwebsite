@@ -45,7 +45,7 @@ class AlbumController extends Controller
         $data['slug'] = Str::slug($request->title);
 
         if ($request->hasFile('cover_image')) {
-            $data['cover_image'] = $request->file('cover_image')->store('uploads/albums', 'public');
+            $data['cover_image'] = optimizeUploadedImage($request->file('cover_image'), 'uploads/albums');
         }
 
         ImageAlbum::create($data);
@@ -84,7 +84,7 @@ class AlbumController extends Controller
             if ($album->cover_image && Storage::disk('public')->exists($album->cover_image)) {
                 Storage::disk('public')->delete($album->cover_image);
             }
-            $data['cover_image'] = $request->file('cover_image')->store('uploads/albums', 'public');
+            $data['cover_image'] = optimizeUploadedImage($request->file('cover_image'), 'uploads/albums');
         }
 
         $album->update($data);
@@ -144,7 +144,7 @@ class AlbumController extends Controller
         $maxOrder = $album->images()->max('sort_order') ?? 0;
 
         foreach ($files as $index => $file) {
-            $path = $file->store('uploads/albums/' . $album->id, 'public');
+            $path = optimizeUploadedImage($file, 'uploads/albums/' . $album->id);
 
             AlbumImage::create([
                 'album_id' => $album->id,

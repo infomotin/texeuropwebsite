@@ -61,7 +61,7 @@ trait HandlesDynamicFields
                         Storage::disk('public')->delete($existingValues[$fieldName]);
                     }
                     // Save new file
-                    $path = $request->file("custom_fields.{$fieldName}")->store('uploads/dynamic', 'public');
+                    $path = optimizeUploadedImage($request->file("custom_fields.{$fieldName}"), 'uploads/dynamic');
                     $finalValues[$fieldName] = $path;
                 } else {
                     // Keep existing file path
