@@ -19,6 +19,8 @@ use App\Models\VideoGallery;
 use App\Models\ProductCategory;
 use App\Models\Product;
 use App\Models\DownloadableDocument;
+use App\Models\HomepageSection;
+use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -51,7 +53,14 @@ class HomeController extends Controller
         $clients = \App\Models\Client::where('status', 'active')->orderBy('sort_order')->get();
         $awards = \App\Models\AwardCertification::where('status', 'active')->orderBy('sort_order')->get();
 
-        return view('site.home', compact('sliders', 'notices', 'posts', 'images', 'videos', 'albums', 'allImages', 'clients', 'awards'));
+        // Homepage sections (ordered, only active ones)
+        $sections = HomepageSection::orderBy('sort_order')->where('is_active', true)->get();
+
+        // Theme colors
+        $themeColors = SiteSetting::getColors();
+        $heroHeight = SiteSetting::get('hero_height', '600');
+
+        return view('site.home', compact('sliders', 'notices', 'posts', 'images', 'videos', 'albums', 'allImages', 'clients', 'awards', 'sections', 'themeColors', 'heroHeight'));
     }
 
     /**

@@ -168,6 +168,18 @@
                 </a>
                 @endif
 
+                <!-- Group 8: Design & Layout -->
+                <div class="menu-section" style="margin-top: 15px;">Design & Layout</div>
+                <a href="{{ route('admin.sections.index') }}" class="menu-item {{ Route::is('admin.sections.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-grip"></i> Section Manager
+                </a>
+                <a href="{{ route('admin.theme.index') }}" class="menu-item {{ Route::is('admin.theme.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-palette"></i> Theme Customizer
+                </a>
+                <a href="{{ route('admin.templates.index') }}" class="menu-item {{ Route::is('admin.templates.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-layer-group"></i> Layout Templates
+                </a>
+
                 <!-- Group 7: Integrations -->
                 <div class="menu-section" style="margin-top: 15px;">Integrations</div>
                 @if(Auth::user()->hasPermission('view-live_data_plans'))

@@ -23,6 +23,8 @@ use App\Models\VideoGallery;
 use App\Models\ProductCategory;
 use App\Models\Product;
 use App\Models\DownloadableDocument;
+use App\Models\HomepageSection;
+use App\Models\SiteSetting;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -720,6 +722,46 @@ class DatabaseSeeder extends Seeder
             'order' => 4,
             'status' => 'active',
         ]);
+
+        // === HOMEPAGE SECTIONS (Default Layout) ===
+        $defaultSections = [
+            ['key' => 'hero_slider', 'title' => 'Hero Slider', 'sort_order' => 0, 'is_active' => true, 'bg_type' => 'default', 'padding_top' => '0', 'padding_bottom' => '0'],
+            ['key' => 'statistics', 'title' => 'Statistics Bar', 'sort_order' => 1, 'is_active' => true, 'bg_type' => 'default', 'padding_top' => '0', 'padding_bottom' => '0'],
+            ['key' => 'about', 'title' => 'About / Corporate At Glance', 'sort_order' => 2, 'is_active' => true, 'bg_type' => 'default', 'padding_top' => '100', 'padding_bottom' => '100'],
+            ['key' => 'divisions', 'title' => 'Business Divisions', 'sort_order' => 3, 'is_active' => true, 'bg_type' => 'alt', 'padding_top' => '100', 'padding_bottom' => '100'],
+            ['key' => 'why_choose_us', 'title' => 'Why Choose Us', 'sort_order' => 4, 'is_active' => true, 'bg_type' => 'default', 'padding_top' => '100', 'padding_bottom' => '100'],
+            ['key' => 'sustainability', 'title' => 'Sustainability Preview', 'sort_order' => 5, 'is_active' => true, 'bg_type' => 'dark', 'padding_top' => '100', 'padding_bottom' => '100'],
+            ['key' => 'news_notices', 'title' => 'News & Notices', 'sort_order' => 6, 'is_active' => true, 'bg_type' => 'default', 'padding_top' => '100', 'padding_bottom' => '100'],
+            ['key' => 'clients', 'title' => 'Clients & Partners', 'sort_order' => 7, 'is_active' => true, 'bg_type' => 'alt', 'padding_top' => '100', 'padding_bottom' => '100'],
+            ['key' => 'awards', 'title' => 'Awards & Certifications', 'sort_order' => 8, 'is_active' => true, 'bg_type' => 'default', 'padding_top' => '100', 'padding_bottom' => '100'],
+            ['key' => 'gallery', 'title' => 'Media Gallery', 'sort_order' => 9, 'is_active' => true, 'bg_type' => 'default', 'padding_top' => '100', 'padding_bottom' => '100'],
+            ['key' => 'cta', 'title' => 'Call To Action', 'sort_order' => 10, 'is_active' => true, 'bg_type' => 'dark', 'padding_top' => '80', 'padding_bottom' => '80'],
+        ];
+        foreach ($defaultSections as $sec) {
+            HomepageSection::create($sec);
+        }
+
+        // === DEFAULT THEME SETTINGS ===
+        $themeDefaults = [
+            ['key' => 'color_primary', 'value' => '#003849', 'group' => 'colors', 'type' => 'color'],
+            ['key' => 'color_accent', 'value' => '#107eb6', 'group' => 'colors', 'type' => 'color'],
+            ['key' => 'color_accent_hover', 'value' => '#0d6a9a', 'group' => 'colors', 'type' => 'color'],
+            ['key' => 'color_accent_light', 'value' => '#e8f4f8', 'group' => 'colors', 'type' => 'color'],
+            ['key' => 'color_dark', 'value' => '#1a1a2e', 'group' => 'colors', 'type' => 'color'],
+            ['key' => 'color_dark_alt', 'value' => '#16213e', 'group' => 'colors', 'type' => 'color'],
+            ['key' => 'color_text_main', 'value' => '#2d3748', 'group' => 'colors', 'type' => 'color'],
+            ['key' => 'color_text_muted', 'value' => '#6b7a8d', 'group' => 'colors', 'type' => 'color'],
+            ['key' => 'color_gold', 'value' => '#c8a951', 'group' => 'colors', 'type' => 'color'],
+            ['key' => 'header_style', 'value' => 'default', 'group' => 'layout', 'type' => 'select'],
+            ['key' => 'header_layout', 'value' => 'standard', 'group' => 'layout', 'type' => 'select'],
+            ['key' => 'footer_style', 'value' => 'default', 'group' => 'layout', 'type' => 'select'],
+            ['key' => 'show_top_bar', 'value' => '1', 'group' => 'layout', 'type' => 'toggle'],
+            ['key' => 'hero_height', 'value' => '600', 'group' => 'layout', 'type' => 'number'],
+            ['key' => 'section_spacing', 'value' => '100', 'group' => 'layout', 'type' => 'number'],
+        ];
+        foreach ($themeDefaults as $setting) {
+            SiteSetting::create($setting);
+        }
 
         // === CLIENTS & PARTNERS ===
         \App\Models\Client::create([

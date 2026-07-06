@@ -14,6 +14,9 @@ use App\Http\Controllers\Admin\LiveDataPlanController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\AlbumController;
 use App\Http\Controllers\Admin\CrudController;
+use App\Http\Controllers\Admin\SectionController;
+use App\Http\Controllers\Admin\ThemeController;
+use App\Http\Controllers\Admin\TemplateController;
 
 use App\Http\Controllers\HomeController;
 
@@ -139,6 +142,31 @@ Route::prefix('admin')->group(function () {
             Route::put('/{id}', [LiveDataPlanController::class, 'update'])->name('update')->middleware('permission:edit-live_data_plans');
             Route::delete('/{id}', [LiveDataPlanController::class, 'destroy'])->name('destroy')->middleware('permission:delete-live_data_plans');
             Route::post('/{id}/execute', [LiveDataPlanController::class, 'executePost'])->name('execute')->middleware('permission:execute-live_data_plans');
+        });
+
+        // 10. Section Manager (Homepage Sections)
+        Route::prefix('sections')->name('admin.sections.')->group(function () {
+            Route::get('/', [SectionController::class, 'index'])->name('index');
+            Route::post('/', [SectionController::class, 'store'])->name('store');
+            Route::put('/{section}', [SectionController::class, 'update'])->name('update');
+            Route::delete('/{section}', [SectionController::class, 'destroy'])->name('destroy');
+            Route::post('/{section}/toggle', [SectionController::class, 'toggle'])->name('toggle');
+            Route::post('/reorder', [SectionController::class, 'reorder'])->name('reorder');
+        });
+
+        // 11. Theme Customizer
+        Route::prefix('theme')->name('admin.theme.')->group(function () {
+            Route::get('/', [ThemeController::class, 'index'])->name('index');
+            Route::post('/update-colors', [ThemeController::class, 'updateColors'])->name('update-colors');
+            Route::post('/reset', [ThemeController::class, 'resetTheme'])->name('reset');
+        });
+
+        // 12. Homepage Templates
+        Route::prefix('templates')->name('admin.templates.')->group(function () {
+            Route::get('/', [TemplateController::class, 'index'])->name('index');
+            Route::post('/', [TemplateController::class, 'store'])->name('store');
+            Route::post('/{template}/activate', [TemplateController::class, 'activate'])->name('activate');
+            Route::delete('/{template}', [TemplateController::class, 'destroy'])->name('destroy');
         });
 
         // 9. Generic CRUD Route (Sliders, Notices, Banners, Footer, Contact Config, Subscribers, Submissions, Circulars, Galleries)

@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     @yield('styles')
 </head>
-<body>
+<body style="--primary: {{ $siteColors['primary'] }}; --accent: {{ $siteColors['accent'] }}; --accent-hover: {{ $siteColors['accent_hover'] }}; --accent-light: {{ $siteColors['accent_light'] }}; --dark: {{ $siteColors['dark'] }}; --dark-alt: {{ $siteColors['dark_alt'] }}; --text-main: {{ $siteColors['text_main'] }}; --text-muted: {{ $siteColors['text_muted'] }}; --gold: {{ $siteColors['gold'] }};">
     @php
         $topBanner = \App\Models\HeaderBanner::where('status', 'active')->first();
         $navMenu = \App\Models\Menu::where('location', 'header')->first();
@@ -17,6 +17,7 @@
     @endphp
 
     <!-- Top Bar -->
+    @if(($siteSettings['show_top_bar'] ?? '1') === '1')
     <div class="top-bar">
         <div class="container">
             <div class="top-bar-left">
@@ -38,6 +39,7 @@
             </div>
         </div>
     </div>
+    @endif
 
     <!-- Header Banner -->
     @if($topBanner)

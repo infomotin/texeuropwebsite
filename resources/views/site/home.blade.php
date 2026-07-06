@@ -2,7 +2,22 @@
 
 @section('title', 'Global Textile & Apparel Manufacturer')
 
+@section('styles')
+<style>
+    .hero-slider { --hero-height: {{ $heroHeight ?? '600' }}px; }
+    @foreach($sections as $sec)
+    .section-{{ $sec->key }} { padding-top: {{ $sec->padding_top }}px; padding-bottom: {{ $sec->padding_bottom }}px; }
+    @endforeach
+</style>
+@endsection
+
 @section('content')
+@php
+    $activeSections = $sections->pluck('key')->toArray();
+@endphp
+
+@foreach($sections as $sec)
+    @if($sec->key === 'hero_slider')
 <!-- Hero Slider -->
 <div class="hero-slider">
     @if($sliders->isEmpty())
@@ -40,6 +55,7 @@
     @endif
 </div>
 
+    @elseif($sec->key === 'statistics')
 <!-- Statistics Bar -->
 <div class="stats-bar">
     <div class="container">
@@ -64,8 +80,9 @@
     </div>
 </div>
 
+    @elseif($sec->key === 'about')
 <!-- About Corporate At A Glance -->
-<section class="section">
+<section class="section section-{{ $sec->key }}">
     <div class="container">
         <div class="about-grid">
             <div class="about-content">
@@ -118,8 +135,9 @@
     </div>
 </section>
 
+    @elseif($sec->key === 'divisions')
 <!-- Business Divisions -->
-<section class="section section-bg">
+<section class="section section-bg section-{{ $sec->key }}">
     <div class="container">
         <div class="section-header">
             <div class="section-label">Our Divisions</div>
@@ -171,8 +189,9 @@
     </div>
 </section>
 
+    @elseif($sec->key === 'why_choose_us')
 <!-- Why Choose Us -->
-<section class="section">
+<section class="section section-{{ $sec->key }}">
     <div class="container">
         <div class="section-header">
             <div class="section-label">Why TexEurop</div>
@@ -220,8 +239,9 @@
     </div>
 </section>
 
+    @elseif($sec->key === 'sustainability')
 <!-- Sustainability Preview -->
-<section class="section-dark section">
+<section class="section-dark section section-{{ $sec->key }}">
     <div class="container">
         <div class="section-header">
             <div class="section-label" style="color: var(--accent);">Our Commitment</div>
@@ -267,8 +287,9 @@
     </div>
 </section>
 
+    @elseif($sec->key === 'news_notices')
 <!-- News & Notices -->
-<section class="section">
+<section class="section section-{{ $sec->key }}">
     <div class="container">
         <div class="split-grid">
             <div>
@@ -326,8 +347,9 @@
     </div>
 </section>
 
+    @elseif($sec->key === 'clients')
 <!-- Clients Section -->
-<section class="section section-bg">
+<section class="section section-bg section-{{ $sec->key }}">
     <div class="container">
         <div class="section-header">
             <div class="section-label">Our Partners</div>
@@ -353,8 +375,9 @@
     </div>
 </section>
 
+    @elseif($sec->key === 'awards')
 <!-- Awards & Certifications Section -->
-<section class="section">
+<section class="section section-{{ $sec->key }}">
     <div class="container">
         <div class="section-header">
             <div class="section-label">Our Credentials</div>
@@ -407,8 +430,9 @@
     </div>
 </div>
 
+    @elseif($sec->key === 'gallery')
 <!-- Media Gallery -->
-<section class="section">
+<section class="section section-{{ $sec->key }}">
     <div class="container">
         <div class="section-header">
             <div class="section-label">Gallery</div>
@@ -416,7 +440,6 @@
             <p class="section-subtitle">A visual tour of our production departments, spinning plants, and corporate projects.</p>
         </div>
 
-        <!-- Category Filter Tabs -->
         @if(!$albums->isEmpty())
             <div class="gallery-filter-tabs" id="galleryTabs">
                 <button class="gallery-tab active" data-filter="all">
@@ -430,9 +453,7 @@
                 @endforeach
             </div>
 
-            <!-- Gallery Grid -->
             <div class="gallery-zoom-grid" id="galleryGrid">
-                {{-- All images random 9 --}}
                 @foreach($allImages as $image)
                     <div class="gallery-zoom-item" data-category="album-{{ $image->album_id }}" data-caption="{{ $image->title ?? $image->album->title }}">
                         <img src="{{ $image->url }}" alt="{{ $image->alt_text ?? 'Factory' }}" loading="lazy">
@@ -458,10 +479,9 @@
                                 $youtubeId = $match[1];
                             }
                             $thumb = $vid->thumbnail_path ? asset('storage/' . $vid->thumbnail_path) : ($youtubeId ? "https://img.youtube.com/vi/{$youtubeId}/0.jpg" : 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=500');
-                            // Use animated GIF thumbnail for YouTube (shows preview without loading video)
                             $gifThumb = $youtubeId ? "https://img.youtube.com/vi/{$youtubeId}/mqdefault.jpg" : $thumb;
                         @endphp
-                        <div class="gallery-item video-item" 
+                        <div class="gallery-item video-item"
                              data-video="{{ $youtubeId ? 'https://www.youtube.com/embed/' . $youtubeId . '?autoplay=1&rel=0' : $vid->video_url }}"
                              data-title="{{ $vid->title }}"
                              style="cursor: pointer;">
@@ -491,8 +511,9 @@
     </div>
 </div>
 
+    @elseif($sec->key === 'cta')
 <!-- CTA Section -->
-<section class="section-dark section" style="text-align: center;">
+<section class="section-dark section section-{{ $sec->key }}" style="text-align: center;">
     <div class="container">
         <h2 style="font-family: 'Montserrat', sans-serif; font-size: 38px; font-weight: 800; color: #fff; margin-bottom: 20px;">Ready to Partner With TexEurop?</h2>
         <p style="font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">Join the world's leading fashion brands who trust TexEurop for premium quality garments and sustainable manufacturing.</p>
@@ -502,6 +523,9 @@
         </div>
     </div>
 </section>
+
+    @endif
+@endforeach
 @endsection
 
 @section('scripts')
@@ -576,7 +600,7 @@
             });
         }
 
-        // Clients: clicking on a client opens external link or home
+        // Clients: clicking opens external link
         document.querySelectorAll('.client-logo-wrapper').forEach(function(wrapper) {
             wrapper.addEventListener('click', function() {
                 var url = wrapper.getAttribute('data-url');
