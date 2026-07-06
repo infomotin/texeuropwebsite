@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Global Garments Manufacturer') | TexEurop</title>
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Public styles resembling urmigroup.com -->
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     @yield('styles')
 </head>
@@ -18,9 +16,32 @@
         $contactInfo = \App\Models\ContactConfig::first();
     @endphp
 
-    <!-- 1. Top Header Banner Alert -->
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="fa-solid fa-phone"></i> {{ $contactInfo ? $contactInfo->phone : '+880 2-XXXXXXX' }}</span>
+                <span><i class="fa-solid fa-envelope"></i> {{ $contactInfo ? $contactInfo->email : 'info@texeurop.com' }}</span>
+                <span><i class="fa-solid fa-location-dot"></i> {{ $contactInfo ? $contactInfo->address : 'Dhaka, Bangladesh' }}</span>
+            </div>
+            <div class="top-bar-right">
+                @if($footerConfig && !empty($footerConfig->content_json['facebook_link']))
+                    <a href="{{ $footerConfig->content_json['facebook_link'] }}" target="_blank" class="top-bar-social"><i class="fa-brands fa-facebook-f"></i></a>
+                @endif
+                @if($footerConfig && !empty($footerConfig->content_json['linkedin_link']))
+                    <a href="{{ $footerConfig->content_json['linkedin_link'] }}" target="_blank" class="top-bar-social"><i class="fa-brands fa-linkedin-in"></i></a>
+                @endif
+                @if($footerConfig && !empty($footerConfig->content_json['twitter_link']))
+                    <a href="{{ $footerConfig->content_json['twitter_link'] }}" target="_blank" class="top-bar-social"><i class="fa-brands fa-x-twitter"></i></a>
+                @endif
+                <a href="#" class="top-bar-social"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Banner -->
     @if($topBanner)
-        <div style="background-color: var(--primary); color: #ffffff; padding: 10px 20px; font-size: 13px; font-weight: 500; text-align: center; position: relative; z-index: 1100;">
+        <div style="background: linear-gradient(90deg, var(--accent) 0%, var(--primary) 100%); color: #fff; padding: 10px 20px; font-size: 13px; font-weight: 500; text-align: center;">
             <div class="container" style="display: flex; justify-content: center; align-items: center; gap: 10px;">
                 <span><i class="fa-solid fa-bullhorn"></i> <strong>{{ $topBanner->title }}:</strong> {{ $topBanner->content }}</span>
                 @if($topBanner->link)
@@ -30,32 +51,32 @@
         </div>
     @endif
 
-    <!-- 2. Primary Navigation Header -->
+    <!-- Primary Navigation -->
     <header class="site-header">
         <div class="header-container">
             <a href="/" class="logo">
-                TEX<span>EUROP</span>
+                <div>
+                    <div class="logo-text">TEX<span>EUROP</span></div>
+                    <div style="font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: -2px;">Global Textile & Apparel</div>
+                </div>
             </a>
-            
-            <!-- Navbar Menu from Database Menu Builder -->
+
             <nav>
                 <ul class="nav-menu">
                     <li><a href="/" class="nav-link {{ Request::is('/') ? 'active' : '' }}">Home</a></li>
-                    
+
                     @if($navMenu && is_array($navMenu->items))
                         @foreach($navMenu->items as $item)
                             @php
                                 $hasChildren = !empty($item['children']);
                             @endphp
-                            
                             <li class="nav-item">
                                 <a href="{{ $item['url'] }}" target="{{ $item['target'] ?? '_self' }}" class="nav-link">
                                     {{ $item['title'] }}
                                     @if($hasChildren)
-                                        <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                                        <i class="fa-solid fa-chevron-down" style="font-size: 9px;"></i>
                                     @endif
                                 </a>
-                                
                                 @if($hasChildren)
                                     <ul class="dropdown-menu">
                                         @foreach($item['children'] as $child)
@@ -67,12 +88,10 @@
                                 @endif
                             </li>
                         @endforeach
-                    @else
-                        <!-- Fallback menus -->
-                        <li><a href="/careers" class="nav-link">Careers</a></li>
-                        <li><a href="/contact" class="nav-link">Contact</a></li>
                     @endif
-                    
+
+                    <li><a href="/sustainability" class="nav-link {{ Request::is('sustainability*') ? 'active' : '' }}">Sustainability</a></li>
+                    <li><a href="/catalog" class="nav-link {{ Request::is('catalog*') ? 'active' : '' }}">Catalog</a></li>
                     <li><a href="/careers" class="nav-link {{ Request::is('careers*') ? 'active' : '' }}">Careers</a></li>
                     <li><a href="/contact" class="nav-link {{ Request::is('contact*') ? 'active' : '' }}">Contact</a></li>
                 </ul>
@@ -80,7 +99,7 @@
         </div>
     </header>
 
-    <!-- 3. Page Main Content -->
+    <!-- Main Content -->
     <main>
         @if(session('success'))
             <div class="container" style="margin-top: 20px;">
@@ -89,7 +108,6 @@
                 </div>
             </div>
         @endif
-
         @if(session('error'))
             <div class="container" style="margin-top: 20px;">
                 <div class="alert alert-danger">
@@ -101,14 +119,14 @@
         @yield('content')
     </main>
 
-    <!-- 4. Site Footer -->
+    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <!-- Column 1: About -->
+                <!-- About Column -->
                 <div class="footer-column footer-about">
-                    <h4 style="color: #ffffff;">TexEurop Ltd.</h4>
-                    <p>Leading apparel exporter and smart manufacturing partner offering GOTS and Oeko-Tex certified organic yarn production and clothing shipments globally.</p>
+                    <h4>TexEurop Ltd.</h4>
+                    <p>A leading vertically-integrated textile and apparel manufacturer from Bangladesh, delivering premium quality garments to global fashion brands with a commitment to sustainability and innovation.</p>
                     <div class="social-links">
                         @if($footerConfig && !empty($footerConfig->content_json['facebook_link']))
                             <a href="{{ $footerConfig->content_json['facebook_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
@@ -119,16 +137,19 @@
                         @if($footerConfig && !empty($footerConfig->content_json['linkedin_link']))
                             <a href="{{ $footerConfig->content_json['linkedin_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
                         @endif
+                        <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
                     </div>
                 </div>
 
-                <!-- Column 2: Quick Links -->
+                <!-- Quick Links -->
                 <div class="footer-column">
-                    <h4 style="color: #ffffff;">Quick Links</h4>
+                    <h4>Quick Links</h4>
                     <ul class="footer-links">
                         <li><a href="/">Home</a></li>
-                        <li><a href="/careers">HR Careers</a></li>
-                        <li><a href="/contact">Get In Touch</a></li>
+                        <li><a href="/catalog">Product Catalog</a></li>
+                        <li><a href="/sustainability">Sustainability</a></li>
+                        <li><a href="/careers">Careers</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
                         @if($navMenu && is_array($navMenu->items))
                             @foreach(array_slice($navMenu->items, 0, 3) as $item)
                                 <li><a href="{{ $item['url'] }}">{{ $item['title'] }}</a></li>
@@ -137,14 +158,23 @@
                     </ul>
                 </div>
 
-                <!-- Column 3: Contact Info -->
+                <!-- Contact Info -->
                 <div class="footer-column">
-                    <h4 style="color: #ffffff;">Headquarters</h4>
-                    <ul class="footer-links" style="color: var(--text-muted); font-size: 14px;">
+                    <h4>Headquarters</h4>
+                    <ul class="footer-links">
                         @if($contactInfo)
-                            <li style="display: flex; gap: 8px; align-items: flex-start; margin-bottom: 5px;"><i class="fa-solid fa-location-dot" style="color: var(--primary); margin-top: 4px;"></i> <span>{{ $contactInfo->address }}</span></li>
-                            <li style="display: flex; gap: 8px; align-items: center; margin-bottom: 5px;"><i class="fa-solid fa-phone" style="color: var(--primary);"></i> <span>{{ $contactInfo->phone }}</span></li>
-                            <li style="display: flex; gap: 8px; align-items: center; margin-bottom: 5px;"><i class="fa-solid fa-envelope" style="color: var(--primary);"></i> <span>{{ $contactInfo->email }}</span></li>
+                            <li style="display: flex; gap: 10px; align-items: flex-start;">
+                                <i class="fa-solid fa-location-dot" style="color: var(--accent); margin-top: 4px;"></i>
+                                <span>{{ $contactInfo->address }}</span>
+                            </li>
+                            <li style="display: flex; gap: 10px; align-items: center;">
+                                <i class="fa-solid fa-phone" style="color: var(--accent);"></i>
+                                <span>{{ $contactInfo->phone }}</span>
+                            </li>
+                            <li style="display: flex; gap: 10px; align-items: center;">
+                                <i class="fa-solid fa-envelope" style="color: var(--accent);"></i>
+                                <span>{{ $contactInfo->email }}</span>
+                            </li>
                         @else
                             <li>Uttara, Dhaka, Bangladesh</li>
                             <li>info@texeurop.com</li>
@@ -152,10 +182,10 @@
                     </ul>
                 </div>
 
-                <!-- Column 4: Newsletter -->
+                <!-- Newsletter -->
                 <div class="footer-column footer-subscribe">
-                    <h4 style="color: #ffffff;">Newsletter</h4>
-                    <p>Subscribe to our corporate mailing list for industry reports and notice board news updates.</p>
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for industry insights, sustainability reports, and corporate updates from TexEurop.</p>
                     <form action="{{ route('site.subscribe') }}" method="POST" class="subscribe-form">
                         @csrf
                         <input type="email" name="email" class="subscribe-input" placeholder="Your Email Address" required>
@@ -173,7 +203,7 @@
                     {{ $footerConfig ? ($footerConfig->content_json['copyright'] ?? '') : '© ' . date('Y') . ' TexEurop Ltd. All rights reserved.' }}
                 </div>
                 <div>
-                    Powered by <a href="/admin/login" style="color: var(--primary); text-decoration: underline;">TexEurop Control Panel</a>
+                    <a href="/admin/login">Admin Panel</a>
                 </div>
             </div>
         </div>

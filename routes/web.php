@@ -128,6 +128,9 @@ Route::prefix('admin')->group(function () {
 
 // --- Public Site Frontend Routes ---
 Route::post('/subscribe', [HomeController::class, 'subscribe'])->name('site.subscribe');
+Route::get('/sustainability', [HomeController::class, 'sustainability'])->name('site.sustainability');
+Route::get('/catalog', [HomeController::class, 'catalog'])->name('site.catalog');
+Route::get('/catalog/{slug}', [HomeController::class, 'catalogCategory'])->name('site.catalog.show');
 Route::get('/contact', [HomeController::class, 'contact'])->name('site.contact');
 Route::post('/contact/submit', [HomeController::class, 'submitContact'])->name('site.contact.submit');
 Route::get('/careers', [HomeController::class, 'careers'])->name('site.careers');

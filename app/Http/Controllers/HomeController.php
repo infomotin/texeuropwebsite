@@ -16,6 +16,9 @@ use App\Models\JobCircular;
 use App\Models\Resume;
 use App\Models\ImageGallery;
 use App\Models\VideoGallery;
+use App\Models\ProductCategory;
+use App\Models\Product;
+use App\Models\DownloadableDocument;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -57,6 +60,46 @@ class HomeController extends Controller
         }
 
         return view('site.page', compact('page'));
+    }
+
+    /**
+     * Display the sustainability page.
+     */
+    public function sustainability()
+    {
+        return view('site.sustainability');
+    }
+
+    /**
+     * Display the product catalog page.
+     */
+    public function catalog()
+    {
+        $categories = ProductCategory::where('status', 'active')
+            ->orderBy('order')
+            ->withCount('products')
+            ->get();
+
+        $documents = DownloadableDocument::where('status', 'active')
+            ->orderBy('order')
+            ->get();
+
+        return view('site.catalog.index', compact('categories', 'documents'));
+    }
+
+    /**
+     * Display products within a category.
+     */
+    public function catalogCategory($slug)
+    {
+        $category = ProductCategory::where('slug', $slug)->where('status', 'active')->firstOrFail();
+
+        $products = Product::where('product_category_id', $category->id)
+            ->where('status', 'active')
+            ->orderBy('order')
+            ->get();
+
+        return view('site.catalog.show', compact('category', 'products'));
     }
 
     /**

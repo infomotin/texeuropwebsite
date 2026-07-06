@@ -99,6 +99,24 @@
                 </a>
                 @endif
 
+                <!-- Group 4b: Product Catalog -->
+                <div class="menu-section" style="margin-top: 15px;">Product Catalog</div>
+                @if(Auth::user()->hasPermission('view-product_categories'))
+                <a href="{{ route('admin.crud.index', 'product_categories') }}" class="menu-item {{ request()->is('admin/crud/product_categories*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-tags"></i> Categories
+                </a>
+                @endif
+                @if(Auth::user()->hasPermission('view-products'))
+                <a href="{{ route('admin.crud.index', 'products') }}" class="menu-item {{ request()->is('admin/crud/products*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-box-open"></i> Products
+                </a>
+                @endif
+                @if(Auth::user()->hasPermission('view-downloadable_documents'))
+                <a href="{{ route('admin.crud.index', 'downloadable_documents') }}" class="menu-item {{ request()->is('admin/crud/downloadable_documents*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-file-arrow-down"></i> Documents
+                </a>
+                @endif
+
                 <!-- Group 5: Inquiries -->
                 <div class="menu-section" style="margin-top: 15px;">Communications</div>
                 @if(Auth::user()->hasPermission('view-contact_configs'))

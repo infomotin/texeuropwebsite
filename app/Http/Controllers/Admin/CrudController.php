@@ -144,7 +144,58 @@ class CrudController extends Controller
                 'category' => ['type' => 'text', 'label' => 'Category Tag', 'rules' => 'nullable|string'],
                 'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
             ]
-        ]
+        ],
+        'product_categories' => [
+            'model' => \App\Models\ProductCategory::class,
+            'title' => 'Product Categories',
+            'singular' => 'Category',
+            'columns' => ['name', 'image', 'order', 'status'],
+            'fields' => [
+                'name' => ['type' => 'text', 'label' => 'Category Name', 'rules' => 'required|string|max:255'],
+                'slug' => ['type' => 'text', 'label' => 'URL Slug', 'rules' => 'nullable|string|max:255'],
+                'description' => ['type' => 'textarea', 'label' => 'Category Description', 'rules' => 'nullable|string'],
+                'image' => ['type' => 'file', 'label' => 'Category Image', 'rules' => 'nullable|image|max:5120'],
+                'order' => ['type' => 'number', 'label' => 'Display Order', 'rules' => 'required|integer|min:0'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
+            ]
+        ],
+        'products' => [
+            'model' => \App\Models\Product::class,
+            'title' => 'Products',
+            'singular' => 'Product',
+            'columns' => ['name', 'image', 'fabric_type', 'status'],
+            'fields' => [
+                'product_category_id' => ['type' => 'select_model', 'label' => 'Product Category', 'model' => \App\Models\ProductCategory::class, 'display' => 'name', 'rules' => 'required|exists:product_categories,id'],
+                'name' => ['type' => 'text', 'label' => 'Product Name', 'rules' => 'required|string|max:255'],
+                'slug' => ['type' => 'text', 'label' => 'URL Slug', 'rules' => 'nullable|string|max:255'],
+                'description' => ['type' => 'textarea', 'label' => 'Product Description', 'rules' => 'nullable|string'],
+                'image' => ['type' => 'file', 'label' => 'Product Image', 'rules' => 'nullable|image|max:5120'],
+                'sku' => ['type' => 'text', 'label' => 'SKU Code', 'rules' => 'nullable|string'],
+                'fabric_type' => ['type' => 'text', 'label' => 'Fabric Type', 'rules' => 'nullable|string'],
+                'moq' => ['type' => 'text', 'label' => 'Minimum Order Qty', 'rules' => 'nullable|string'],
+                'lead_time' => ['type' => 'text', 'label' => 'Production Lead Time', 'rules' => 'nullable|string'],
+                'order' => ['type' => 'number', 'label' => 'Display Order', 'rules' => 'required|integer|min:0'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
+            ]
+        ],
+        'downloadable_documents' => [
+            'model' => \App\Models\DownloadableDocument::class,
+            'title' => 'Downloadable Documents',
+            'singular' => 'Document',
+            'columns' => ['title', 'category', 'file_type', 'status'],
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'Document Title', 'rules' => 'required|string|max:255'],
+                'slug' => ['type' => 'text', 'label' => 'URL Slug', 'rules' => 'nullable|string|max:255'],
+                'description' => ['type' => 'textarea', 'label' => 'Short Description', 'rules' => 'nullable|string'],
+                'file_path' => ['type' => 'file', 'label' => 'Upload Document (PDF/DOC)', 'rules' => 'required|max:20480'],
+                'file_type' => ['type' => 'select', 'label' => 'File Type', 'options' => ['pdf', 'doc', 'docx'], 'rules' => 'required'],
+                'category' => ['type' => 'select', 'label' => 'Document Category', 'options' => ['company_profile', 'sustainability', 'environmental_policy', 'general'], 'rules' => 'required'],
+                'icon' => ['type' => 'text', 'label' => 'Icon (FontAwesome class)', 'rules' => 'nullable|string'],
+                'cover_image' => ['type' => 'file', 'label' => 'Cover Image (optional)', 'rules' => 'nullable|image|max:5120'],
+                'order' => ['type' => 'number', 'label' => 'Display Order', 'rules' => 'required|integer|min:0'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
+            ]
+        ],
     ];
 
     /**
@@ -195,7 +246,17 @@ class CrudController extends Controller
             
             // Format array inputs correctly: e.g. content_json[copyright] -> content_json.copyright
             $ruleKey = str_replace(['[', ']'], ['.', ''], $key);
-            $rules[$ruleKey] = $fieldConf['rules'];
+            $fieldRules = $fieldConf['rules'];
+            
+            // Skip file validation on store (will be handled separately)
+            if ($fieldConf['type'] === 'file') {
+                // Remove 'image' validation for non-image file fields
+                if (str_contains($key, 'file_path')) {
+                    $fieldRules = str_replace(['required|image|max:5120', 'nullable|image|max:5120'], 'required|max:20480', $fieldRules);
+                }
+            }
+
+            $rules[$ruleKey] = $fieldRules;
         }
 
         // Run validation
@@ -223,9 +284,16 @@ class CrudController extends Controller
                 } else {
                     $dbData[$key] = null;
                 }
+            } elseif ($fieldConf['type'] === 'select_model') {
+                $dbData[$key] = $request->input($key);
             } else {
                 $dbData[$key] = $request->input($key);
             }
+        }
+
+        // Auto-generate slug from name if slug field exists and is empty
+        if (isset($dbData['slug']) && empty($dbData['slug']) && !empty($dbData['name'])) {
+            $dbData['slug'] = Str::slug($dbData['name']);
         }
 
         // Process dynamic metadata fields
@@ -306,9 +374,16 @@ class CrudController extends Controller
                 } else {
                     $dbData[$key] = $record->$key; // retain old value
                 }
+            } elseif ($fieldConf['type'] === 'select_model') {
+                $dbData[$key] = $request->input($key);
             } else {
                 $dbData[$key] = $request->input($key);
             }
+        }
+
+        // Auto-generate slug from name if slug field exists and is empty
+        if (isset($dbData['slug']) && empty($dbData['slug']) && !empty($dbData['name'])) {
+            $dbData['slug'] = Str::slug($dbData['name']);
         }
 
         // Process dynamic metadata fields

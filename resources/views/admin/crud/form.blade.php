@@ -68,6 +68,19 @@
                                 <option value="{{ $opt }}" {{ $val == $opt ? 'selected' : '' }}>{{ ucfirst($opt) }}</option>
                             @endforeach
                         </select>
+
+                    @elseif($fieldConf['type'] === 'select_model')
+                        @php
+                            $modelClass = $fieldConf['model'];
+                            $displayField = $fieldConf['display'] ?? 'name';
+                            $options = $modelClass::orderBy($displayField)->get();
+                        @endphp
+                        <select id="field_{{ $key }}" name="{{ $key }}" class="form-control" {{ $isDisabled ? 'disabled' : '' }}>
+                            <option value="">-- Select {{ $label }} --</option>
+                            @foreach($options as $option)
+                                <option value="{{ $option->id }}" {{ $val == $option->id ? 'selected' : '' }}>{{ $option->$displayField }}</option>
+                            @endforeach
+                        </select>
                         
                     @elseif($fieldConf['type'] === 'file')
                         @if($val)

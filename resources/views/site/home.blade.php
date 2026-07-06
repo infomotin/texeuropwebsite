@@ -3,16 +3,19 @@
 @section('title', 'Global Textile & Apparel Manufacturer')
 
 @section('content')
-<!-- 1. Hero Slider Carousel -->
+<!-- Hero Slider -->
 <div class="hero-slider">
     @if($sliders->isEmpty())
-        <!-- Fallback static slide -->
-        <div class="slide-item active" style="background-image: url('https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=1200');">
+        <div class="slide-item active" style="background-image: url('https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=1600');">
             <div class="slide-overlay"></div>
             <div class="slide-content">
-                <h2>Redefining Design & Manufacturing</h2>
-                <p>Delivering premium garment solutions and GOTS-certified organic apparel shipments worldwide.</p>
-                <a href="/contact" class="btn btn-primary">Partner With Us</a>
+                <div class="slide-badge">Welcome to TexEurop</div>
+                <h2>Bangladesh's Premier Textile & Apparel Manufacturer</h2>
+                <p>Delivering premium garment solutions worldwide with sustainable operations, advanced manufacturing, and 30+ years of textile excellence.</p>
+                <div class="slide-btn-group">
+                    <a href="/contact" class="btn btn-primary">Partner With Us</a>
+                    <a href="/sustainability" class="btn btn-outline">Our Sustainability</a>
+                </div>
             </div>
         </div>
     @else
@@ -20,73 +23,94 @@
             <div class="slide-item {{ $index === 0 ? 'active' : '' }}" style="background-image: url('{{ Str::startsWith($slide->image, 'http') ? $slide->image : asset('storage/' . $slide->image) }}');">
                 <div class="slide-overlay"></div>
                 <div class="slide-content">
+                    <div class="slide-badge">TexEurop Group</div>
                     <h2>{{ $slide->title }}</h2>
-                    <p>Experience sustainable operations, advanced supply automation, and premium fabric development.</p>
-                    @if($slide->link)
-                        <a href="{{ $slide->link }}" class="btn btn-primary">Explore Division</a>
-                    @else
-                        <a href="/contact" class="btn btn-primary">Partner With Us</a>
-                    @endif
+                    <p>Experience sustainable operations, advanced supply chain automation, and premium fabric development for global fashion brands.</p>
+                    <div class="slide-btn-group">
+                        @if($slide->link)
+                            <a href="{{ $slide->link }}" class="btn btn-primary">Explore Division</a>
+                        @else
+                            <a href="/contact" class="btn btn-primary">Partner With Us</a>
+                        @endif
+                        <a href="/sustainability" class="btn btn-outline">Sustainability</a>
+                    </div>
                 </div>
             </div>
         @endforeach
     @endif
 </div>
 
-<!-- 2. Statistics Counter Bar (Urmi Group Style) -->
-<div style="background-color: var(--dark); color: #ffffff; padding: 30px 0; border-bottom: 4px solid var(--primary);">
+<!-- Statistics Bar -->
+<div class="stats-bar">
     <div class="container">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center;">
-            <div style="border-right: 1px solid rgba(255,255,255,0.1); padding: 10px;">
-                <h3 style="font-size: 32px; font-weight: 700; color: var(--primary);">30+</h3>
-                <p style="font-size: 13px; color: var(--text-muted); text-transform: uppercase; margin-top: 5px;">Years of Textile Legacy</p>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Years of Legacy</div>
             </div>
-            <div style="border-right: 1px solid rgba(255,255,255,0.1); padding: 10px;">
-                <h3 style="font-size: 32px; font-weight: 700; color: var(--primary);">35M+</h3>
-                <p style="font-size: 13px; color: var(--text-muted); text-transform: uppercase; margin-top: 5px;">Apparel Pieces / Year</p>
+            <div class="stat-item">
+                <div class="stat-number">35M+</div>
+                <div class="stat-label">Apparel Pieces / Year</div>
             </div>
-            <div style="border-right: 1px solid rgba(255,255,255,0.1); padding: 10px;">
-                <h3 style="font-size: 32px; font-weight: 700; color: var(--primary);">2,500+</h3>
-                <p style="font-size: 13px; color: var(--text-muted); text-transform: uppercase; margin-top: 5px;">Skilled Professionals</p>
+            <div class="stat-item">
+                <div class="stat-number">2,500+</div>
+                <div class="stat-label">Skilled Professionals</div>
             </div>
-            <div style="padding: 10px;">
-                <h3 style="font-size: 32px; font-weight: 700; color: var(--primary);">100%</h3>
-                <p style="font-size: 13px; color: var(--text-muted); text-transform: uppercase; margin-top: 5px;">Biological ETP Water Recycling</p>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">ETP Water Recycling</div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- 3. Corporate At A Glance Section (Urmi Group Style) -->
+<!-- About Corporate At A Glance -->
 <section class="section">
     <div class="container">
-        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center;">
-            <!-- Left: Corporate intro -->
-            <div>
-                <h3 style="color: var(--primary); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;">TexEurop at a Glance</h3>
-                <h2 style="font-size: 32px; font-weight: 700; color: var(--dark); margin-bottom: 25px; line-height: 1.2;">We manufacture apparel with a vision for sustainability.</h2>
-                <p style="font-size: 15px; color: var(--text-main); margin-bottom: 20px;">TexEurop has established itself as a leading name in global apparel manufacturing. Operating out of our state-of-the-art complexes, we provide end-to-end services from fabric spinning to shipping sewing garments.</p>
-                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 30px;">Our facilities hold ISO, GOTS, Oeko-Tex, and LEED certifications, prioritizing biological ETP water purification and clean solar energy arrays to keep our production carbon footprint minimal.</p>
-                
-                <div style="display: flex; gap: 15px;">
-                    <a href="/about" class="btn btn-primary">Our Legacy</a>
-                    <a href="/careers" class="btn btn-outline" style="border-color: var(--primary); color: var(--primary);">Join Our Team</a>
+        <div class="about-grid">
+            <div class="about-content">
+                <div class="section-label">About TexEurop</div>
+                <h2>Bangladesh's Leading Vertically Integrated Garment Manufacturer</h2>
+                <p>TexEurop has established itself as a trusted name in the global apparel industry, operating from state-of-the-art manufacturing complexes in Bangladesh. We provide end-to-end services from fabric spinning to finished garment shipping.</p>
+                <p>Our vertically integrated facilities hold ISO 9001, GOTS, Oeko-Tex Standard 100, and LEED certifications, prioritizing biological ETP water purification and solar energy to minimize our production carbon footprint.</p>
+
+                <div class="about-features">
+                    <div class="about-feature-item">
+                        <i class="fa-solid fa-certificate"></i>
+                        <span>OEKO-TEX & GOTS Certified</span>
+                    </div>
+                    <div class="about-feature-item">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span>Zero Discharge ETP Plant</span>
+                    </div>
+                    <div class="about-feature-item">
+                        <i class="fa-solid fa-solar-panel"></i>
+                        <span>1.5MW Rooftop Solar</span>
+                    </div>
+                    <div class="about-feature-item">
+                        <i class="fa-solid fa-industry"></i>
+                        <span>LEED Green Factory</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 10px;">
+                    <a href="/sustainability" class="btn btn-dark">Our Legacy</a>
+                    <a href="/careers" class="btn btn-outline-primary">Join Our Team</a>
                 </div>
             </div>
-            
-            <!-- Right: Corporate Video Embed Frame -->
-            <div style="position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 1px solid var(--border);">
+
+            <div class="about-video-wrapper">
                 @php
                     $firstVid = \App\Models\VideoGallery::where('status', 'active')->first();
                     $youtubeId = '';
                     if ($firstVid && preg_match('%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|win/|.*[?&]v=)|youtu\.be/)([^"&?/ ]{11})%i', $firstVid->video_url, $match)) {
                         $youtubeId = $match[1];
                     }
-                    $thumbUrl = $firstVid && $firstVid->thumbnail_path ? asset('storage/' . $firstVid->thumbnail_path) : ($youtubeId ? "https://img.youtube.com/vi/{$youtubeId}/maxresdefault.jpg" : 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=600');
+                    $thumbUrl = $firstVid && $firstVid->thumbnail_path ? asset('storage/' . $firstVid->thumbnail_path) : ($youtubeId ? "https://img.youtube.com/vi/{$youtubeId}/maxresdefault.jpg" : 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=800');
                     $videoLink = $firstVid ? $firstVid->video_url : 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
                 @endphp
-                <img src="{{ $thumbUrl }}" style="width: 100%; display: block; filter: brightness(0.85);">
-                <a href="{{ $videoLink }}" target="_blank" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; background-color: var(--primary); color: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 0 30px rgba(22, 163, 74, 0.6);">
+                <img src="{{ $thumbUrl }}" alt="TexEurop Factory Tour" style="width: 100%; display: block;">
+                <a href="{{ $videoLink }}" target="_blank" class="video-play-btn">
                     <i class="fa-solid fa-play"></i>
                 </a>
             </div>
@@ -94,56 +118,165 @@
     </div>
 </section>
 
-<!-- 4. Business Divisions Grid (Urmi Group Style) -->
+<!-- Business Divisions -->
 <section class="section section-bg">
     <div class="container">
         <div class="section-header">
+            <div class="section-label">Our Divisions</div>
             <h2 class="section-title">Core Business Divisions</h2>
-            <p class="section-subtitle">Integrating operations from spinning yarn to retail-ready apparel fashion.</p>
+            <p class="section-subtitle">Integrating operations from spinning yarn to retail-ready fashion apparel for global brands.</p>
         </div>
-        
-        <div class="pillars-grid">
-            <div class="pillar-card" style="text-align: left; padding: 30px;">
-                <div class="pillar-icon" style="text-align: left;"><i class="fa-solid fa-shirt"></i></div>
-                <h3 style="font-size: 18px; margin-bottom: 10px;">Apparel Division</h3>
-                <p style="font-size: 13px; line-height: 1.5; color: var(--text-muted); margin-bottom: 15px;">Equipped with high-end sewing machinery, computerized cutting tables, and computerized CAD markers to produce 35M+ garments annually.</p>
-                <span style="font-size: 12px; color: var(--primary); font-weight: bold;">Seam-free & Activewear</span>
-            </div>
-            
-            <div class="pillar-card" style="text-align: left; padding: 30px;">
-                <div class="pillar-icon" style="text-align: left;"><i class="fa-solid fa-scissors"></i></div>
-                <h3 style="font-size: 18px; margin-bottom: 10px;">Textiles & Spinning</h3>
-                <p style="font-size: 13px; line-height: 1.5; color: var(--text-muted); margin-bottom: 15px;">Dyeing and spinning units producing high-quality organic jersey, rib, pique, and interlock fabrics with bio-processing technologies.</p>
-                <span style="font-size: 12px; color: var(--primary); font-weight: bold;">GOTS Organic Yarn</span>
-            </div>
-            
-            <div class="pillar-card" style="text-align: left; padding: 30px;">
-                <div class="pillar-icon" style="text-align: left;"><i class="fa-solid fa-seedling"></i></div>
-                <h3 style="font-size: 18px; margin-bottom: 10px;">Sustainability & ETP</h3>
-                <p style="font-size: 13px; line-height: 1.5; color: var(--text-muted); margin-bottom: 15px;">Operating a biological Effluent Treatment Plant (ETP) ensuring zero toxic liquid discharges, alongside 1.5MW rooftop solar power arrays.</p>
-                <span style="font-size: 12px; color: var(--primary); font-weight: bold;">Zero Discharge ETP</span>
+
+        <div class="divisions-grid">
+            <div class="division-card">
+                <div class="division-card-img" style="background-image: url('https://images.unsplash.com/photo-1558171813-4c088753af8f?q=80&w=600');"></div>
+                <div class="division-card-body">
+                    <div class="division-card-icon"><i class="fa-solid fa-shirt"></i></div>
+                    <h3>Apparel Manufacturing</h3>
+                    <p>State-of-the-art sewing units with computerized cutting, CAD markers, and automated finishing producing 35M+ garments annually.</p>
+                    <span class="division-card-tag">Knitwear & Woven</span>
+                </div>
             </div>
 
-            <div class="pillar-card" style="text-align: left; padding: 30px;">
-                <div class="pillar-icon" style="text-align: left;"><i class="fa-solid fa-flask-vial"></i></div>
-                <h3 style="font-size: 18px; margin-bottom: 10px;">Design Lab (R&D)</h3>
-                <p style="font-size: 13px; line-height: 1.5; color: var(--text-muted); margin-bottom: 15px;">Researching smart fabric blends, cooling finishes, and ecological washing solutions to craft next-generation active apparel.</p>
-                <span style="font-size: 12px; color: var(--primary); font-weight: bold;">3D Visual Prototyping</span>
+            <div class="division-card">
+                <div class="division-card-img" style="background-image: url('https://images.unsplash.com/photo-1581783898377-1c85bf937427?q=80&w=600');"></div>
+                <div class="division-card-body">
+                    <div class="division-card-icon"><i class="fa-solid fa-scissors"></i></div>
+                    <h3>Textiles & Spinning</h3>
+                    <p>Advanced spinning and dyeing units producing high-quality organic jersey, rib, pique, and interlock fabrics with bio-processing.</p>
+                    <span class="division-card-tag">GOTS Organic Yarn</span>
+                </div>
+            </div>
+
+            <div class="division-card">
+                <div class="division-card-img" style="background-image: url('https://images.unsplash.com/photo-1473973916745-608385c77a39?q=80&w=600');"></div>
+                <div class="division-card-body">
+                    <div class="division-card-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h3>Sustainability & ETP</h3>
+                    <p>Operating a biological Effluent Treatment Plant ensuring zero toxic discharges, alongside 1.5MW rooftop solar power arrays.</p>
+                    <span class="division-card-tag">Zero Discharge</span>
+                </div>
+            </div>
+
+            <div class="division-card">
+                <div class="division-card-img" style="background-image: url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=600');"></div>
+                <div class="division-card-body">
+                    <div class="division-card-icon"><i class="fa-solid fa-flask-vial"></i></div>
+                    <h3>R&D Innovation Lab</h3>
+                    <p>Researching smart fabric blends, cooling finishes, and ecological washing solutions for next-generation active apparel.</p>
+                    <span class="division-card-tag">3D Prototyping</span>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 5. Splits Grid: News & Notices Bulletin -->
+<!-- Why Choose Us -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Why TexEurop</div>
+            <h2 class="section-title">Why Global Brands Choose Us</h2>
+            <p class="section-subtitle">Combining decades of expertise with modern technology and sustainable practices.</p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-card-icon"><i class="fa-solid fa-building"></i></div>
+                <h3>Vertical Integration</h3>
+                <p>Complete control from yarn spinning to finished garments, ensuring quality consistency and faster turnaround times for all orders.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-card-icon"><i class="fa-solid fa-award"></i></div>
+                <h3>Global Certifications</h3>
+                <p>ISO 9001, GOTS, Oeko-Tex Standard 100, WRAP, BSCI, and SEDEX certified facilities meeting international compliance standards.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-card-icon"><i class="fa-solid fa-leaf"></i></div>
+                <h3>Eco-Friendly Production</h3>
+                <p>Biological ETP water treatment, 1.5MW solar power, rainwater harvesting, and zero-waste initiatives reducing environmental impact.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-card-icon"><i class="fa-solid fa-users"></i></div>
+                <h3>Skilled Workforce</h3>
+                <p>2,500+ trained professionals with ongoing skill development programs ensuring precision craftsmanship and operational excellence.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-card-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                <h3>Global Supply Chain</h3>
+                <p>Strategic partnerships with logistics providers ensuring on-time delivery to major fashion markets across Europe, USA, and Asia.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <h3>R&D Innovation</h3>
+                <p>In-house design lab developing smart fabric blends, cooling finishes, and 3D visual prototyping for next-generation apparel.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sustainability Preview -->
+<section class="section-dark section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label" style="color: var(--accent);">Our Commitment</div>
+            <h2 class="section-title" style="color: #fff;">Sustainability at TexEurop</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.7);">Building a greener future through responsible manufacturing and environmental stewardship.</p>
+        </div>
+
+        <div class="sustainability-grid">
+            <div class="sustainability-card">
+                <div class="sustainability-card-bg" style="background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=800');"></div>
+                <div class="sustainability-card-overlay">
+                    <div class="sustainability-card-icon"><i class="fa-solid fa-solar-panel"></i></div>
+                    <h3>Solar Energy</h3>
+                    <p>1.5MW rooftop solar arrays powering our manufacturing operations with clean renewable energy.</p>
+                    <a href="/sustainability" class="sustainability-card-btn">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="sustainability-card">
+                <div class="sustainability-card-bg" style="background-image: url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=800');"></div>
+                <div class="sustainability-card-overlay">
+                    <div class="sustainability-card-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <h3>Water Recycling</h3>
+                    <p>Biological ETP ensuring zero toxic liquid discharges with 100% water recycling and treatment.</p>
+                    <a href="/sustainability" class="sustainability-card-btn">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="sustainability-card">
+                <div class="sustainability-card-bg" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800');"></div>
+                <div class="sustainability-card-overlay">
+                    <div class="sustainability-card-icon"><i class="fa-solid fa-tree"></i></div>
+                    <h3>Carbon Neutrality</h3>
+                    <p>LEED certified green factory with comprehensive carbon offset and environmental management programs.</p>
+                    <a href="/sustainability" class="sustainability-card-btn">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="/sustainability" class="btn btn-primary">View All Sustainability Reports</a>
+        </div>
+    </div>
+</section>
+
+<!-- News & Notices -->
 <section class="section">
     <div class="container">
         <div class="split-grid">
-            <!-- Left: News Articles -->
             <div>
-                <h3 style="font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 30px; display: flex; align-items: center; gap: 10px;">
-                    <i class="fa-regular fa-newspaper" style="color: var(--primary);"></i> Corporate News & Highlights
-                </h3>
-                
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 30px;">
+                    <i class="fa-regular fa-newspaper" style="color: var(--accent); font-size: 20px;"></i>
+                    <h3 style="font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; color: var(--primary);">Corporate News</h3>
+                </div>
+
                 @if($posts->isEmpty())
                     <p style="color: var(--text-muted); font-size: 14px;">No news articles published yet.</p>
                 @else
@@ -160,7 +293,7 @@
                                     @endphp
                                     <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 15px;">
                                         <span><i class="fa-regular fa-clock"></i> {{ $readTime }} min read</span>
-                                        <a href="/blog/{{ $post->slug }}" style="color: var(--primary); font-weight: 600;">Read More <i class="fa-solid fa-angle-right"></i></a>
+                                        <a href="/blog/{{ $post->slug }}" style="color: var(--accent); font-weight: 700;">Read More <i class="fa-solid fa-angle-right"></i></a>
                                     </div>
                                 </div>
                             </div>
@@ -169,12 +302,12 @@
                 @endif
             </div>
 
-            <!-- Right: Notices Bulletin Board -->
             <div>
-                <h3 style="font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 30px; display: flex; align-items: center; gap: 10px;">
-                    <i class="fa-solid fa-bullhorn" style="color: var(--primary);"></i> Notice Board
-                </h3>
-                
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 30px;">
+                    <i class="fa-solid fa-bullhorn" style="color: var(--accent); font-size: 20px;"></i>
+                    <h3 style="font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; color: var(--primary);">Notice Board</h3>
+                </div>
+
                 @if($notices->isEmpty())
                     <p style="color: var(--text-muted); font-size: 14px;">No notices published currently.</p>
                 @else
@@ -193,44 +326,54 @@
     </div>
 </section>
 
-<!-- 6. Media Galleries (Urmi Group Photo Showcase) -->
+<!-- Clients Section -->
 <section class="section section-bg">
     <div class="container">
         <div class="section-header">
+            <div class="section-label">Our Partners</div>
+            <h2 class="section-title">Trusted by Global Brands</h2>
+            <p class="section-subtitle">Proudly serving leading fashion retailers and brands across Europe, North America, and Asia.</p>
+        </div>
+
+        <div class="clients-grid">
+            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 1"></div>
+            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 2"></div>
+            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 3"></div>
+            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 4"></div>
+            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 5"></div>
+            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 6"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Media Gallery -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Gallery</div>
             <h2 class="section-title">Media & Factory Showcase</h2>
             <p class="section-subtitle">A visual tour of our production departments, spinning plants, and corporate projects.</p>
         </div>
 
-        <div style="margin-bottom: 40px;">
-            <h3 style="font-size: 20px; font-weight: 600; color: var(--dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-regular fa-image" style="color: var(--primary);"></i> Picture Galleries
-            </h3>
-            
-            @if($images->isEmpty())
-                <p style="color: var(--text-muted); font-size: 14px;">No images in photo gallery.</p>
-            @else
-                <div class="gallery-grid">
-                    @foreach($images as $img)
-                        <div class="gallery-item">
-                            <div class="gallery-image" style="background-image: url('{{ Str::startsWith($img->image_path, 'http') ? $img->image_path : asset('storage/' . $img->image_path) }}');"></div>
-                            <div class="gallery-caption">
-                                <span>{{ $img->category ?: 'Factory Floor' }}</span>
-                                <h4>{{ $img->title ?: 'Weaving plant' }}</h4>
-                            </div>
+        @if(!$images->isEmpty())
+            <div class="gallery-grid">
+                @foreach($images as $img)
+                    <div class="gallery-item">
+                        <div class="gallery-image" style="background-image: url('{{ Str::startsWith($img->image_path, 'http') ? $img->image_path : asset('storage/' . $img->image_path) }}');"></div>
+                        <div class="gallery-caption">
+                            <span>{{ $img->category ?: 'Factory Floor' }}</span>
+                            <h4>{{ $img->title ?: 'Manufacturing Unit' }}</h4>
                         </div>
-                    @endforeach
-                </div>
-            @endif
-        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
 
-        <div style="margin-top: 50px;">
-            <h3 style="font-size: 20px; font-weight: 600; color: var(--dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-play" style="color: var(--primary);"></i> Video Showcase
-            </h3>
-            
-            @if($videos->isEmpty())
-                <p style="color: var(--text-muted); font-size: 14px;">No videos in video gallery.</p>
-            @else
+        @if(!$videos->isEmpty())
+            <div style="margin-top: 50px;">
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 25px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-circle-play" style="color: var(--accent);"></i> Video Showcase
+                </h3>
                 <div class="gallery-grid">
                     @foreach($videos as $vid)
                         @php
@@ -250,7 +393,19 @@
                         </a>
                     @endforeach
                 </div>
-            @endif
+            </div>
+        @endif
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section-dark section" style="text-align: center;">
+    <div class="container">
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 38px; font-weight: 800; color: #fff; margin-bottom: 20px;">Ready to Partner With TexEurop?</h2>
+        <p style="font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">Join the world's leading fashion brands who trust TexEurop for premium quality garments and sustainable manufacturing.</p>
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a href="/contact" class="btn btn-primary">Get In Touch</a>
+            <a href="/careers" class="btn btn-outline">View Open Positions</a>
         </div>
     </div>
 </section>
@@ -263,7 +418,7 @@
         if (slides.length <= 1) return;
 
         let activeIndex = 0;
-        
+
         setInterval(function() {
             slides[activeIndex].classList.remove('active');
             activeIndex = (activeIndex + 1) % slides.length;
