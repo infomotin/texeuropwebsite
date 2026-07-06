@@ -39,9 +39,18 @@ class HomeController extends Controller
 
         $images = ImageGallery::where('status', 'active')->latest()->limit(4)->get();
         $videos = VideoGallery::where('status', 'active')->latest()->limit(4)->get();
-        $albums = \App\Models\ImageAlbum::with('images')->where('status', 'active')->orderBy('sort_order')->latest()->limit(6)->get();
+        $albums = \App\Models\ImageAlbum::with(['images' => function($q) {
+            $q->inRandomOrder()->limit(9);
+        }])->where('status', 'active')->orderBy('sort_order')->get();
 
-        return view('site.home', compact('sliders', 'notices', 'posts', 'images', 'videos', 'albums'));
+        // All images random 9 for default view
+        $allImages = \App\Models\AlbumImage::whereHas('album', function($q) {
+            $q->where('status', 'active');
+        })->inRandomOrder()->limit(9)->get();
+
+        $clients = \App\Models\Client::where('status', 'active')->orderBy('sort_order')->get();
+
+        return view('site.home', compact('sliders', 'notices', 'posts', 'images', 'videos', 'albums', 'allImages', 'clients'));
     }
 
     /**

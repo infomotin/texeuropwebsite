@@ -196,6 +196,19 @@ class CrudController extends Controller
                 'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
             ]
         ],
+        'clients' => [
+            'model' => \App\Models\Client::class,
+            'title' => 'Clients & Partners',
+            'singular' => 'Client',
+            'columns' => ['name', 'logo', 'website_url', 'sort_order', 'status'],
+            'fields' => [
+                'name' => ['type' => 'text', 'label' => 'Client Name', 'rules' => 'required|string|max:255'],
+                'logo' => ['type' => 'file', 'label' => 'Client Logo', 'rules' => 'nullable|image|max:2048'],
+                'website_url' => ['type' => 'text', 'label' => 'Website URL', 'rules' => 'nullable|url|max:500'],
+                'sort_order' => ['type' => 'number', 'label' => 'Display Order', 'rules' => 'required|integer|min:0'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
+            ]
+        ],
     ];
 
     /**

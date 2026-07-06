@@ -286,6 +286,56 @@
             window.addEventListener('resize', function() {
                 if (window.innerWidth > 768) closeNav();
             });
+
+            // Gallery filter tabs
+            const tabs = document.querySelectorAll('.gallery-tab');
+            const items = document.querySelectorAll('.gallery-zoom-item');
+            tabs.forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(function(t) { t.classList.remove('active'); });
+                    tab.classList.add('active');
+                    var filter = tab.dataset.filter;
+                    items.forEach(function(item) {
+                        if (filter === 'all' || item.dataset.category === filter) {
+                            item.classList.remove('hidden');
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // Video lightbox
+            var videoLightbox = document.getElementById('videoLightbox');
+            var videoFrame = document.getElementById('videoFrame');
+            var videoTitle = document.getElementById('videoTitle');
+            var videoClose = document.getElementById('videoClose');
+            var videoBackdrop = document.getElementById('videoBackdrop');
+
+            document.querySelectorAll('.video-item').forEach(function(item) {
+                item.addEventListener('click', function() {
+                    var url = item.dataset.video;
+                    var title = item.dataset.title;
+                    videoFrame.src = url;
+                    videoTitle.textContent = title;
+                    videoLightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            function closeVideoLightbox() {
+                videoLightbox.classList.remove('active');
+                videoFrame.src = '';
+                document.body.style.overflow = '';
+            }
+
+            videoClose.addEventListener('click', closeVideoLightbox);
+            videoBackdrop.addEventListener('click', closeVideoLightbox);
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && videoLightbox.classList.contains('active')) {
+                    closeVideoLightbox();
+                }
+            });
         })();
     </script>
 

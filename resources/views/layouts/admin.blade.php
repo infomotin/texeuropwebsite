@@ -129,6 +129,11 @@
 
                 <!-- Group 5: Inquiries -->
                 <div class="menu-section" style="margin-top: 15px;">Communications</div>
+                @if(Auth::user()->hasPermission('view-clients'))
+                <a href="{{ route('admin.crud.index', 'clients') }}" class="menu-item {{ request()->is('admin/crud/clients*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-handshake"></i> Clients & Partners
+                </a>
+                @endif
                 @if(Auth::user()->hasPermission('view-contact_configs'))
                 <a href="{{ route('admin.crud.index', 'contact_configs') }}" class="menu-item {{ request()->is('admin/crud/contact_configs*') ? 'active' : '' }}">
                     <i class="fa-regular fa-address-card"></i> Contact Details
@@ -172,7 +177,10 @@
         <div class="main-wrapper">
             <header class="header">
                 <div class="header-search">
-                    <span style="color: var(--text-muted); font-size: 13px;">
+                    <button type="button" id="sidebarToggle" class="sidebar-toggle-btn" title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <span style="color: var(--text-muted); font-size: 13px; margin-left: 12px;">
                         <i class="fa-solid fa-calendar-days"></i> {{ date('l, d F Y') }}
                     </span>
                 </div>
@@ -208,5 +216,22 @@
     </div>
     
     @yield('scripts')
+    <script>
+    (function() {
+        const sidebar = document.querySelector('.sidebar');
+        const toggle = document.getElementById('sidebarToggle');
+        const container = document.querySelector('.admin-container');
+        const saved = localStorage.getItem('sidebar_collapsed');
+        if (saved === 'true') {
+            sidebar.classList.add('collapsed');
+            container.classList.add('sidebar-collapsed');
+        }
+        toggle.addEventListener('click', function() {
+            sidebar.classList.toggle('collapsed');
+            container.classList.toggle('sidebar-collapsed');
+            localStorage.setItem('sidebar_collapsed', sidebar.classList.contains('collapsed'));
+        });
+    })();
+    </script>
 </body>
 </html>

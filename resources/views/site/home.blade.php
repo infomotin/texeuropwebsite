@@ -334,15 +334,27 @@
             <h2 class="section-title">Trusted by Global Brands</h2>
             <p class="section-subtitle">Proudly serving leading fashion retailers and brands across Europe, North America, and Asia.</p>
         </div>
-
-        <div class="clients-grid">
-            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 1"></div>
-            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 2"></div>
-            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 3"></div>
-            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 4"></div>
-            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 5"></div>
-            <div class="client-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Logo_TV_2015.png/120px-Logo_TV_2015.png" alt="Client 6"></div>
-        </div>
+        @if(!$clients->isEmpty())
+            <div class="clients-grid">
+                @foreach($clients as $client)
+                    @if($client->website_url)
+                        <a href="{{ $client->website_url }}" target="_blank" rel="noopener" class="client-logo" title="{{ $client->name }}">
+                    @else
+                        <div class="client-logo" title="{{ $client->name }}">
+                    @endif
+                        @if($client->logo)
+                            <img src="{{ $client->logo_url }}" alt="{{ $client->name }}">
+                        @else
+                            <span style="font-weight: 600; color: var(--text-muted); font-size: 14px;">{{ $client->name }}</span>
+                        @endif
+                    @if($client->website_url)
+                        </a>
+                    @else
+                        </div>
+                    @endif
+                @endforeach
+            </div>
+        @endif
     </div>
 </section>
 
@@ -355,36 +367,28 @@
             <p class="section-subtitle">A visual tour of our production departments, spinning plants, and corporate projects.</p>
         </div>
 
+        <!-- Category Filter Tabs -->
         @if(!$albums->isEmpty())
-            @foreach($albums as $album)
-                <div style="margin-bottom: 40px;">
-                    <h3 style="font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
-                        <i class="fa-solid fa-folder-open" style="color: var(--accent);"></i> {{ $album->title }}
-                        @if($album->images->count() > 0)
-                            <span style="font-size: 12px; font-weight: 400; color: var(--text-muted);">({{ $album->images->count() }} photos)</span>
-                        @endif
-                    </h3>
-                    @if($album->images->count() > 0)
-                        <div class="gallery-zoom-grid">
-                            @foreach($album->images->take(8) as $image)
-                                <div class="gallery-zoom-item" data-caption="{{ $image->title ?? $album->title }}">
-                                    <img src="{{ $image->url }}" alt="{{ $image->alt_text ?? $album->title }}" loading="lazy">
-                                    <div class="gallery-zoom-overlay">
-                                        <i class="fa-solid fa-expand"></i>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    @endif
-                </div>
-            @endforeach
-        @elseif(!$images->isEmpty())
-            <div class="gallery-zoom-grid">
-                @foreach($images as $img)
-                    <div class="gallery-zoom-item" data-caption="{{ $img->title ?? $img->category }}">
-                        <img src="{{ Str::startsWith($img->image_path, 'http') ? $img->image_path : asset('storage/' . $img->image_path) }}" 
-                             alt="{{ $img->title ?? 'Factory' }}" loading="lazy">
+            <div class="gallery-filter-tabs" id="galleryTabs">
+                <button class="gallery-tab active" data-filter="all">
+                    <i class="fa-solid fa-border-all"></i> All
+                </button>
+                @foreach($albums as $album)
+                    <button class="gallery-tab" data-filter="album-{{ $album->id }}">
+                        {{ $album->title }}
+                        <span class="tab-count">{{ $album->images->count() }}</span>
+                    </button>
+                @endforeach
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-zoom-grid" id="galleryGrid">
+                {{-- All images random 9 --}}
+                @foreach($allImages as $image)
+                    <div class="gallery-zoom-item" data-category="album-{{ $image->album_id }}" data-caption="{{ $image->title ?? $image->album->title }}">
+                        <img src="{{ $image->url }}" alt="{{ $image->alt_text ?? 'Factory' }}" loading="lazy">
                         <div class="gallery-zoom-overlay">
+                            <span class="gallery-zoom-cat">{{ $image->album->title }}</span>
                             <i class="fa-solid fa-expand"></i>
                         </div>
                     </div>
@@ -405,21 +409,38 @@
                                 $youtubeId = $match[1];
                             }
                             $thumb = $vid->thumbnail_path ? asset('storage/' . $vid->thumbnail_path) : ($youtubeId ? "https://img.youtube.com/vi/{$youtubeId}/0.jpg" : 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=500');
+                            // Use animated GIF thumbnail for YouTube (shows preview without loading video)
+                            $gifThumb = $youtubeId ? "https://img.youtube.com/vi/{$youtubeId}/mqdefault.jpg" : $thumb;
                         @endphp
-                        <a href="{{ $vid->video_url }}" target="_blank" class="gallery-item">
-                            <div class="gallery-image" style="background-image: url('{{ $thumb }}');"></div>
+                        <div class="gallery-item video-item" 
+                             data-video="{{ $youtubeId ? 'https://www.youtube.com/embed/' . $youtubeId . '?autoplay=1&rel=0' : $vid->video_url }}"
+                             data-title="{{ $vid->title }}"
+                             style="cursor: pointer;">
+                            <div class="gallery-image" style="background-image: url('{{ $gifThumb }}');"></div>
                             <div class="video-play-btn"><i class="fa-solid fa-play"></i></div>
                             <div class="gallery-caption">
                                 <span>{{ $vid->category ?: 'Corporate' }}</span>
                                 <h4>{{ $vid->title }}</h4>
                             </div>
-                        </a>
+                        </div>
                     @endforeach
                 </div>
             </div>
         @endif
     </div>
 </section>
+
+<!-- Video Lightbox Modal -->
+<div class="video-lightbox" id="videoLightbox">
+    <div class="video-lightbox-backdrop" id="videoBackdrop"></div>
+    <div class="video-lightbox-content">
+        <button class="video-lightbox-close" id="videoClose">&times;</button>
+        <div class="video-lightbox-title" id="videoTitle"></div>
+        <div class="video-lightbox-player">
+            <iframe id="videoFrame" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
 
 <!-- CTA Section -->
 <section class="section-dark section" style="text-align: center;">

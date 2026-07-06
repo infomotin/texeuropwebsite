@@ -58,6 +58,7 @@ class DatabaseSeeder extends Seeder
             'product_categories' => ['view', 'create', 'edit', 'delete'],
             'products' => ['view', 'create', 'edit', 'delete'],
             'downloadable_documents' => ['view', 'create', 'edit', 'delete'],
+            'clients' => ['view', 'create', 'edit', 'delete'],
         ];
 
         $permissionInstances = [];
