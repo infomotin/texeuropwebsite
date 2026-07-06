@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\SectionController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Admin\TemplateController;
 use App\Http\Controllers\Admin\TranslationController;
+use App\Http\Controllers\Admin\ContentBlockController;
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
@@ -175,7 +176,17 @@ Route::prefix('admin')->group(function () {
             Route::delete('/{template}', [TemplateController::class, 'destroy'])->name('destroy');
         });
 
-        // 13. Translation Manager
+        // 13. Content Blocks Manager
+        Route::prefix('content-blocks')->name('admin.content-blocks.')->group(function () {
+            Route::get('/', [ContentBlockController::class, 'index'])->name('index');
+            Route::get('/create', [ContentBlockController::class, 'create'])->name('create');
+            Route::post('/', [ContentBlockController::class, 'store'])->name('store');
+            Route::get('/{content_block}/edit', [ContentBlockController::class, 'edit'])->name('edit');
+            Route::put('/{content_block}', [ContentBlockController::class, 'update'])->name('update');
+            Route::delete('/{content_block}', [ContentBlockController::class, 'destroy'])->name('destroy');
+        });
+
+        // 14. Translation Manager
         Route::prefix('translations')->name('admin.translations.')->group(function () {
             Route::get('/', [TranslationController::class, 'index'])->name('index');
             Route::post('/update', [TranslationController::class, 'update'])->name('update');

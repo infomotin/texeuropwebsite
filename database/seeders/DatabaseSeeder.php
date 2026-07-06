@@ -371,6 +371,12 @@ class DatabaseSeeder extends Seeder
                     'children' => [],
                 ],
                 [
+                    'title' => 'Catalog',
+                    'url' => '/catalog',
+                    'target' => '_self',
+                    'children' => [],
+                ],
+                [
                     'title' => 'Careers',
                     'url' => '/careers',
                     'target' => '_self',
@@ -980,5 +986,8 @@ class DatabaseSeeder extends Seeder
 
         // === 15 HOMEPAGE LAYOUT TEMPLATES ===
         $this->call(HomepageTemplateSeeder::class);
+
+        // === CONTENT BLOCKS (pillars, certifications, offices) ===
+        $this->call(ContentBlockSeeder::class);
     }
 }

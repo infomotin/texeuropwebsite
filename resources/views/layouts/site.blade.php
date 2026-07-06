@@ -89,18 +89,12 @@
 
             <nav>
                 <ul class="nav-menu">
-                    <li><a href="/" class="nav-link {{ Request::is('/') ? 'active' : '' }}">{{ __('nav.home') }}</a></li>
-
                     @if($navMenu && is_array($navMenu->items))
                         @foreach($navMenu->items as $item)
-                            @if(strtolower($item['title'] ?? '') === 'home' || $item['url'] === '/')
-                                @continue
-                            @endif
-                            @php
-                                $hasChildren = !empty($item['children']);
-                            @endphp
+                            @php $hasChildren = !empty($item['children']); @endphp
                             <li class="nav-item">
-                                <a href="{{ $item['url'] }}" target="{{ $item['target'] ?? '_self' }}" class="nav-link">
+                                <a href="{{ $item['url'] }}" target="{{ $item['target'] ?? '_self' }}"
+                                   class="nav-link {{ ($item['url'] === '/' ? Request::is('/') : Request::is(trim($item['url'], '/'))) ? 'active' : '' }}">
                                     {{ $item['title'] }}
                                     @if($hasChildren)
                                         <i class="fa-solid fa-chevron-down" style="font-size: 9px;"></i>
@@ -118,11 +112,6 @@
                             </li>
                         @endforeach
                     @endif
-
-                    <li><a href="/sustainability" class="nav-link {{ Request::is('sustainability*') ? 'active' : '' }}">{{ __('nav.sustainability') }}</a></li>
-                    <li><a href="/catalog" class="nav-link {{ Request::is('catalog*') ? 'active' : '' }}">{{ __('nav.catalog') }}</a></li>
-                    <li><a href="/careers" class="nav-link {{ Request::is('careers*') ? 'active' : '' }}">{{ __('nav.careers') }}</a></li>
-                    <li><a href="/contact" class="nav-link {{ Request::is('contact*') ? 'active' : '' }}">{{ __('nav.contact') }}</a></li>
                 </ul>
             </nav>
             <!-- Mobile Menu Toggle -->
@@ -181,13 +170,8 @@
                 <div class="footer-column">
                     <h4>{{ __('footer.quick_links') }}</h4>
                     <ul class="footer-links">
-                        <li><a href="/">{{ __('footer.home') }}</a></li>
-                        <li><a href="/catalog">{{ __('footer.product_catalog') }}</a></li>
-                        <li><a href="/sustainability">{{ __('footer.sustainability') }}</a></li>
-                        <li><a href="/careers">{{ __('footer.careers') }}</a></li>
-                        <li><a href="/contact">{{ __('footer.contact_us') }}</a></li>
                         @if($navMenu && is_array($navMenu->items))
-                            @foreach(array_slice($navMenu->items, 0, 3) as $item)
+                            @foreach($navMenu->items as $item)
                                 <li><a href="{{ $item['url'] }}">{{ $item['title'] }}</a></li>
                             @endforeach
                         @endif
