@@ -717,5 +717,8 @@ class DatabaseSeeder extends Seeder
             'order' => 4,
             'status' => 'active',
         ]);
+
+        // === 20 PAGE BUILDER PAGES ===
+        $this->call(PageSeeder::class);
     }
 }
