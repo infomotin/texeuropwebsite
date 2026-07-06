@@ -576,64 +576,15 @@
             });
         }
 
-        // Clients description popups (already handled by CSS)
-
-        // Awards track drag-to-scroll
-        const trackWrapper = document.querySelector('.awards-track-wrapper');
-        if (trackWrapper) {
-            const track = document.getElementById('awardsTrack');
-            let isDown = false;
-            let startX = 0;
-            let scrollLeft = 0;
-
-            trackWrapper.addEventListener('mousedown', function(e) {
-                isDown = true;
-                trackWrapper.classList.add('active');
-                startX = e.pageX - trackWrapper.offsetLeft;
-                scrollLeft = trackWrapper.scrollLeft;
-                track.style.animationPlayState = 'paused';
+        // Clients: clicking on a client opens external link or home
+        document.querySelectorAll('.client-logo-wrapper').forEach(function(wrapper) {
+            wrapper.addEventListener('click', function() {
+                var url = wrapper.getAttribute('data-url');
+                if (url) {
+                    window.open(url, '_blank');
+                }
             });
-
-            trackWrapper.addEventListener('mouseleave', function() {
-                isDown = false;
-                trackWrapper.classList.remove('active');
-                track.style.animationPlayState = '';
-            });
-
-            trackWrapper.addEventListener('mouseup', function() {
-                isDown = false;
-                trackWrapper.classList.remove('active');
-                track.style.animationPlayState = '';
-            });
-
-            trackWrapper.addEventListener('mousemove', function(e) {
-                if (!isDown) return;
-                e.preventDefault();
-                var x = e.pageX - trackWrapper.offsetLeft;
-                var walk = (x - startX) * 1.5;
-                trackWrapper.scrollLeft = scrollLeft - walk;
-            });
-
-            // Touch support
-            trackWrapper.addEventListener('touchstart', function(e) {
-                isDown = true;
-                startX = e.touches[0].pageX - trackWrapper.offsetLeft;
-                scrollLeft = trackWrapper.scrollLeft;
-                track.style.animationPlayState = 'paused';
-            });
-
-            trackWrapper.addEventListener('touchend', function() {
-                isDown = false;
-                track.style.animationPlayState = '';
-            });
-
-            trackWrapper.addEventListener('touchmove', function(e) {
-                if (!isDown) return;
-                var x = e.touches[0].pageX - trackWrapper.offsetLeft;
-                var walk = (x - startX) * 1.5;
-                trackWrapper.scrollLeft = scrollLeft - walk;
-            });
-        }
+        });
     });
 </script>
 @endsection

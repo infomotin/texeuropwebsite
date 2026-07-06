@@ -967,11 +967,6 @@ body.dark-mode .client-logo-desc::after {
     overflow: hidden;
     position: relative;
     padding: 20px 0;
-    cursor: grab;
-}
-
-.awards-track-wrapper:active {
-    cursor: grabbing;
 }
 
 .awards-track-wrapper::before,
