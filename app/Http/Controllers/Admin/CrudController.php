@@ -1,0 +1,344 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Traits\HandlesDynamicFields;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+class CrudController extends Controller
+{
+    use HandlesDynamicFields;
+
+    /**
+     * Configuration map for the 10 simpler modules.
+     */
+    protected array $modelsMap = [
+        'sliders' => [
+            'model' => \App\Models\Slider::class,
+            'title' => 'Sliders Carousel',
+            'singular' => 'Slider',
+            'columns' => ['title', 'image', 'link', 'order', 'status'],
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'Slider Title', 'rules' => 'nullable|string|max:255'],
+                'image' => ['type' => 'file', 'label' => 'Slide Image', 'rules' => 'required|image|max:5120'],
+                'link' => ['type' => 'text', 'label' => 'Target Link', 'rules' => 'nullable|string'],
+                'order' => ['type' => 'number', 'label' => 'Display Order', 'rules' => 'required|integer|min:0'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
+            ]
+        ],
+        'notices' => [
+            'model' => \App\Models\Notice::class,
+            'title' => 'Notices & Announcements',
+            'singular' => 'Notice',
+            'columns' => ['title', 'status', 'created_at'],
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'Notice Title', 'rules' => 'required|string|max:255'],
+                'content' => ['type' => 'textarea', 'label' => 'Notice Details', 'rules' => 'required|string'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'archived'], 'rules' => 'required'],
+            ]
+        ],
+        'header_banners' => [
+            'model' => \App\Models\HeaderBanner::class,
+            'title' => 'Header Banner Configs',
+            'singular' => 'Header Banner',
+            'columns' => ['title', 'status'],
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'Banner Title', 'rules' => 'nullable|string|max:255'],
+                'content' => ['type' => 'textarea', 'label' => 'Announcing Text', 'rules' => 'nullable|string'],
+                'link' => ['type' => 'text', 'label' => 'Banner Button Link', 'rules' => 'nullable|string'],
+                'image' => ['type' => 'file', 'label' => 'Banner Background Image', 'rules' => 'nullable|image|max:5120'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
+            ]
+        ],
+        'footer_contents' => [
+            'model' => \App\Models\FooterContent::class,
+            'title' => 'Footer Content Blocks',
+            'singular' => 'Footer Block',
+            'columns' => ['title', 'status'],
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'Section Title', 'rules' => 'required|string|max:255'],
+                'content_json[copyright]' => ['type' => 'text', 'label' => 'Copyright Footer Text', 'rules' => 'required|string'],
+                'content_json[facebook_link]' => ['type' => 'text', 'label' => 'Facebook Social URL', 'rules' => 'nullable|url'],
+                'content_json[twitter_link]' => ['type' => 'text', 'label' => 'Twitter/X Social URL', 'rules' => 'nullable|url'],
+                'content_json[linkedin_link]' => ['type' => 'text', 'label' => 'LinkedIn Social URL', 'rules' => 'nullable|url'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
+            ]
+        ],
+        'contact_configs' => [
+            'model' => \App\Models\ContactConfig::class,
+            'title' => 'Contact Page configuration',
+            'singular' => 'Contact Config',
+            'columns' => ['title', 'email', 'phone'],
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'Office Title', 'rules' => 'required|string|max:255'],
+                'address' => ['type' => 'textarea', 'label' => 'Street Address', 'rules' => 'nullable|string'],
+                'phone' => ['type' => 'text', 'label' => 'Telephone Phone', 'rules' => 'nullable|string'],
+                'email' => ['type' => 'text', 'label' => 'Contact Email Address', 'rules' => 'nullable|email'],
+                'map_iframe' => ['type' => 'textarea', 'label' => 'Google Map embed iframe code', 'rules' => 'nullable|string'],
+                'social_links[facebook]' => ['type' => 'text', 'label' => 'Facebook Link', 'rules' => 'nullable|url'],
+                'social_links[linkedin]' => ['type' => 'text', 'label' => 'LinkedIn Link', 'rules' => 'nullable|url'],
+            ]
+        ],
+        'subscribers' => [
+            'model' => \App\Models\Subscriber::class,
+            'title' => 'Newsletter Subscribers',
+            'singular' => 'Subscriber',
+            'columns' => ['email', 'status', 'created_at'],
+            'fields' => [
+                'email' => ['type' => 'text', 'label' => 'Email Address', 'rules' => 'required|email|unique:subscribers,email'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['subscribed', 'unsubscribed'], 'rules' => 'required'],
+            ]
+        ],
+        'contact_submissions' => [
+            'model' => \App\Models\ContactSubmission::class,
+            'title' => 'Inquiry Submissions',
+            'singular' => 'Submission',
+            'columns' => ['name', 'email', 'subject', 'status', 'created_at'],
+            'fields' => [
+                'name' => ['type' => 'text', 'label' => 'Sender Name', 'rules' => 'required', 'disabled' => true],
+                'email' => ['type' => 'text', 'label' => 'Sender Email', 'rules' => 'required', 'disabled' => true],
+                'subject' => ['type' => 'text', 'label' => 'Subject', 'rules' => 'nullable', 'disabled' => true],
+                'message' => ['type' => 'textarea', 'label' => 'Message Content', 'rules' => 'required', 'disabled' => true],
+                'status' => ['type' => 'select', 'label' => 'Inquiry Status', 'options' => ['unread', 'read', 'replied'], 'rules' => 'required'],
+                'notes' => ['type' => 'textarea', 'label' => 'Admin Response Notes', 'rules' => 'nullable|string'],
+            ]
+        ],
+        'job_circulars' => [
+            'model' => \App\Models\JobCircular::class,
+            'title' => 'Job Careers Circulars',
+            'singular' => 'Job Circular',
+            'columns' => ['title', 'salary_range', 'deadline', 'status'],
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'Job Position Title', 'rules' => 'required|string|max:255'],
+                'description' => ['type' => 'textarea', 'label' => 'Job Description', 'rules' => 'required|string'],
+                'requirements' => ['type' => 'textarea', 'label' => 'Job Requirements', 'rules' => 'nullable|string'],
+                'salary_range' => ['type' => 'text', 'label' => 'Salary Package Range', 'rules' => 'nullable|string'],
+                'deadline' => ['type' => 'date', 'label' => 'Application Deadline', 'rules' => 'nullable|date'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
+            ]
+        ],
+        'image_galleries' => [
+            'model' => \App\Models\ImageGallery::class,
+            'title' => 'Image Gallery',
+            'singular' => 'Image',
+            'columns' => ['title', 'image_path', 'category', 'status'],
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'Image Caption/Title', 'rules' => 'nullable|string|max:255'],
+                'image_path' => ['type' => 'file', 'label' => 'Upload Image File', 'rules' => 'required|image|max:5120'],
+                'category' => ['type' => 'text', 'label' => 'Category Tag', 'rules' => 'nullable|string'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
+            ]
+        ],
+        'video_galleries' => [
+            'model' => \App\Models\VideoGallery::class,
+            'title' => 'Video Gallery',
+            'singular' => 'Video Link',
+            'columns' => ['title', 'video_url', 'category', 'status'],
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'Video Title', 'rules' => 'nullable|string|max:255'],
+                'video_url' => ['type' => 'text', 'label' => 'YouTube/Vimeo Embed URL', 'rules' => 'required|url'],
+                'thumbnail_path' => ['type' => 'file', 'label' => 'Upload Thumbnail Cover', 'rules' => 'nullable|image|max:5120'],
+                'category' => ['type' => 'text', 'label' => 'Category Tag', 'rules' => 'nullable|string'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
+            ]
+        ]
+    ];
+
+    /**
+     * Check if module exists.
+     */
+    protected function getModuleConfig(string $module): array
+    {
+        if (!isset($this->modelsMap[$module])) {
+            abort(404, 'CRUD module not configured.');
+        }
+        return $this->modelsMap[$module];
+    }
+
+    /**
+     * Index page listing records.
+     */
+    public function index(Request $request, string $module)
+    {
+        $config = $this->getModuleConfig($module);
+        $modelClass = $config['model'];
+        
+        $records = $modelClass::latest()->paginate(10);
+        return view('admin.crud.index', compact('records', 'module', 'config'));
+    }
+
+    /**
+     * Show create form.
+     */
+    public function create(string $module)
+    {
+        $config = $this->getModuleConfig($module);
+        return view('admin.crud.form', compact('module', 'config'))->with('record', null);
+    }
+
+    /**
+     * Store new record.
+     */
+    public function store(Request $request, string $module)
+    {
+        $config = $this->getModuleConfig($module);
+        $modelClass = $config['model'];
+
+        // Build validation rules for standard fields
+        $rules = [];
+        foreach ($config['fields'] as $key => $fieldConf) {
+            // Ignore disabled inputs
+            if (!empty($fieldConf['disabled'])) continue;
+            
+            // Format array inputs correctly: e.g. content_json[copyright] -> content_json.copyright
+            $ruleKey = str_replace(['[', ']'], ['.', ''], $key);
+            $rules[$ruleKey] = $fieldConf['rules'];
+        }
+
+        // Run validation
+        $validatedData = $request->validate($rules);
+        
+        // Dynamic fields validation
+        $this->validateDynamicFields($request, $module);
+
+        // Map inputs
+        $dbData = [];
+        foreach ($config['fields'] as $key => $fieldConf) {
+            if (!empty($fieldConf['disabled'])) continue;
+
+            if (str_contains($key, '[')) {
+                // Nested field, e.g. content_json[copyright]
+                preg_match('/^([a-zA-Z0-9_]+)\[([a-zA-Z0-9_]+)\]$/', $key, $matches);
+                if (count($matches) === 3) {
+                    $parent = $matches[1];
+                    $child = $matches[2];
+                    $dbData[$parent][$child] = $request->input("{$parent}.{$child}");
+                }
+            } elseif ($fieldConf['type'] === 'file') {
+                if ($request->hasFile($key)) {
+                    $dbData[$key] = $request->file($key)->store('uploads/' . $module, 'public');
+                } else {
+                    $dbData[$key] = null;
+                }
+            } else {
+                $dbData[$key] = $request->input($key);
+            }
+        }
+
+        // Process dynamic metadata fields
+        $dbData['custom_fields'] = $this->processDynamicFields($request, $module);
+
+        $modelClass::create($dbData);
+
+        return redirect()->route('admin.crud.index', $module)
+            ->with('success', "{$config['singular']} record created successfully.");
+    }
+
+    /**
+     * Show edit form.
+     */
+    public function edit(string $module, $id)
+    {
+        $config = $this->getModuleConfig($module);
+        $modelClass = $config['model'];
+        $record = $modelClass::findOrFail($id);
+
+        return view('admin.crud.form', compact('module', 'config', 'record'));
+    }
+
+    /**
+     * Update record.
+     */
+    public function update(Request $request, string $module, $id)
+    {
+        $config = $this->getModuleConfig($module);
+        $modelClass = $config['model'];
+        $record = $modelClass::findOrFail($id);
+
+        // Build validation rules (make file fields optional on update)
+        $rules = [];
+        foreach ($config['fields'] as $key => $fieldConf) {
+            if (!empty($fieldConf['disabled'])) continue;
+
+            $ruleKey = str_replace(['[', ']'], ['.', ''], $key);
+            $fieldRules = $fieldConf['rules'];
+
+            if ($fieldConf['type'] === 'file') {
+                $fieldRules = str_replace('required', 'nullable', $fieldRules);
+            }
+            
+            // Adjust unique constraints for subscribers
+            if ($module === 'subscribers' && $key === 'email') {
+                $fieldRules = "required|email|unique:subscribers,email,{$record->id}";
+            }
+
+            $rules[$ruleKey] = $fieldRules;
+        }
+
+        // Run validation
+        $validatedData = $request->validate($rules);
+        
+        // Dynamic fields validation
+        $this->validateDynamicFields($request, $module);
+
+        // Map inputs
+        $dbData = [];
+        foreach ($config['fields'] as $key => $fieldConf) {
+            if (!empty($fieldConf['disabled'])) continue;
+
+            if (str_contains($key, '[')) {
+                preg_match('/^([a-zA-Z0-9_]+)\[([a-zA-Z0-9_]+)\]$/', $key, $matches);
+                if (count($matches) === 3) {
+                    $parent = $matches[1];
+                    $child = $matches[2];
+                    $dbData[$parent][$child] = $request->input("{$parent}.{$child}");
+                }
+            } elseif ($fieldConf['type'] === 'file') {
+                if ($request->hasFile($key)) {
+                    // Delete old file
+                    if (!empty($record->$key)) {
+                        Storage::disk('public')->delete($record->$key);
+                    }
+                    $dbData[$key] = $request->file($key)->store('uploads/' . $module, 'public');
+                } else {
+                    $dbData[$key] = $record->$key; // retain old value
+                }
+            } else {
+                $dbData[$key] = $request->input($key);
+            }
+        }
+
+        // Process dynamic metadata fields
+        $dbData['custom_fields'] = $this->processDynamicFields($request, $module, $record->custom_fields);
+
+        $record->update($dbData);
+
+        return redirect()->route('admin.crud.index', $module)
+            ->with('success', "{$config['singular']} record updated successfully.");
+    }
+
+    /**
+     * Delete record.
+     */
+    public function destroy(string $module, $id)
+    {
+        $config = $this->getModuleConfig($module);
+        $modelClass = $config['model'];
+        $record = $modelClass::findOrFail($id);
+
+        // Delete associated files
+        foreach ($config['fields'] as $key => $fieldConf) {
+            if ($fieldConf['type'] === 'file' && !empty($record->$key)) {
+                Storage::disk('public')->delete($record->$key);
+            }
+        }
+
+        $record->delete();
+
+        return redirect()->route('admin.crud.index', $module)
+            ->with('success', "{$config['singular']} record deleted successfully.");
+    }
+}

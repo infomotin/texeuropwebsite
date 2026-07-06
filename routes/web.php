@@ -1,0 +1,138 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\CustomFieldController;
+use App\Http\Controllers\Admin\BanController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\ResumeController;
+use App\Http\Controllers\Admin\LiveDataPlanController;
+use App\Http\Controllers\Admin\CrudController;
+
+use App\Http\Controllers\HomeController;
+
+// Frontpage Homepage
+Route::get('/', [HomeController::class, 'index'])->name('site.home');
+
+// Admin Panel routes group
+Route::prefix('admin')->group(function () {
+    
+    // Guest Auth routes
+    Route::middleware('guest')->group(function () {
+        Route::get('login', [LoginController::class, 'showLoginForm'])->name('admin.login');
+        Route::post('login', [LoginController::class, 'login'])->name('admin.login.submit');
+    });
+
+    // Authenticated admin routes
+    Route::middleware('admin.auth')->group(function () {
+        
+        // Logout
+        Route::post('logout', [LoginController::class, 'logout'])->name('admin.logout');
+
+        // Dashboard
+        Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
+
+        // 1. RBAC (Roles & Permissions)
+        Route::prefix('roles')->name('admin.roles.')->group(function () {
+            Route::get('/', [RoleController::class, 'index'])->name('index')->middleware('permission:view-roles');
+            Route::get('/create', [RoleController::class, 'create'])->name('create')->middleware('permission:create-roles');
+            Route::post('/', [RoleController::class, 'store'])->name('store')->middleware('permission:create-roles');
+            Route::get('/{role}/edit', [RoleController::class, 'edit'])->name('edit')->middleware('permission:edit-roles');
+            Route::put('/{role}', [RoleController::class, 'update'])->name('update')->middleware('permission:edit-roles');
+            Route::delete('/{role}', [RoleController::class, 'destroy'])->name('destroy')->middleware('permission:delete-roles');
+        });
+
+        // 2. Form Builder (Custom Fields definitions)
+        Route::prefix('custom-fields')->name('admin.custom_fields.')->group(function () {
+            Route::get('/', [CustomFieldController::class, 'index'])->name('index')->middleware('permission:view-custom_fields');
+            Route::post('/', [CustomFieldController::class, 'store'])->name('store')->middleware('permission:create-custom_fields');
+            Route::get('/{customField}/edit', [CustomFieldController::class, 'edit'])->name('edit')->middleware('permission:edit-custom_fields');
+            Route::put('/{customField}', [CustomFieldController::class, 'update'])->name('update')->middleware('permission:edit-custom_fields');
+            Route::delete('/{customField}', [CustomFieldController::class, 'destroy'])->name('destroy')->middleware('permission:delete-custom_fields');
+        });
+
+        // 3. Ban Manager
+        Route::prefix('bans')->name('admin.bans.')->group(function () {
+            Route::get('/', [BanController::class, 'index'])->name('index')->middleware('permission:view-bans');
+            Route::post('/', [BanController::class, 'store'])->name('store')->middleware('permission:create-bans');
+            Route::put('/{id}/revoke', [BanController::class, 'revoke'])->name('revoke')->middleware('permission:revoke-bans');
+        });
+
+        // 4. Page Builder (Dynamic Pages)
+        Route::prefix('pages')->name('admin.pages.')->group(function () {
+            Route::get('/', [PageController::class, 'index'])->name('index')->middleware('permission:view-pages');
+            Route::get('/create', [PageController::class, 'create'])->name('create')->middleware('permission:create-pages');
+            Route::post('/', [PageController::class, 'store'])->name('store')->middleware('permission:create-pages');
+            Route::get('/{page}/edit', [PageController::class, 'edit'])->name('edit')->middleware('permission:edit-pages');
+            Route::put('/{page}', [PageController::class, 'update'])->name('update')->middleware('permission:edit-pages');
+            Route::delete('/{page}', [PageController::class, 'destroy'])->name('destroy')->middleware('permission:delete-pages');
+            Route::post('/upload-file', [PageController::class, 'uploadFile'])->name('upload_file')->middleware('permission:create-pages');
+        });
+
+        // 5. Menu Builder
+        Route::prefix('menus')->name('admin.menus.')->group(function () {
+            Route::get('/', [MenuController::class, 'index'])->name('index')->middleware('permission:view-menus');
+            Route::get('/create', [MenuController::class, 'create'])->name('create')->middleware('permission:create-menus');
+            Route::post('/', [MenuController::class, 'store'])->name('store')->middleware('permission:create-menus');
+            Route::get('/{menu}/edit', [MenuController::class, 'edit'])->name('edit')->middleware('permission:edit-menus');
+            Route::put('/{menu}', [MenuController::class, 'update'])->name('update')->middleware('permission:edit-menus');
+            Route::delete('/{menu}', [MenuController::class, 'destroy'])->name('destroy')->middleware('permission:delete-menus');
+        });
+
+        // 6. Blog Posts
+        Route::prefix('posts')->name('admin.posts.')->group(function () {
+            Route::get('/', [PostController::class, 'index'])->name('index')->middleware('permission:view-posts');
+            Route::get('/create', [PostController::class, 'create'])->name('create')->middleware('permission:create-posts');
+            Route::post('/', [PostController::class, 'store'])->name('store')->middleware('permission:create-posts');
+            Route::get('/{post}/edit', [PostController::class, 'edit'])->name('edit')->middleware('permission:edit-posts');
+            Route::put('/{post}', [PostController::class, 'update'])->name('update')->middleware('permission:edit-posts');
+            Route::delete('/{post}', [PostController::class, 'destroy'])->name('destroy')->middleware('permission:delete-posts');
+        });
+
+        // 7. HR Careers Resumes Manager
+        Route::prefix('resumes')->name('admin.resumes.')->group(function () {
+            Route::get('/', [ResumeController::class, 'index'])->name('index')->middleware('permission:view-resumes');
+            Route::get('/{id}/download', [ResumeController::class, 'download'])->name('download')->middleware('permission:download-resumes');
+            Route::put('/{id}/status', [ResumeController::class, 'updateStatus'])->name('status')->middleware('permission:manage-resumes');
+            Route::delete('/{id}', [ResumeController::class, 'destroy'])->name('destroy')->middleware('permission:manage-resumes');
+        });
+
+        // 8. Social Content Planner
+        Route::prefix('live-data')->name('admin.live_data.')->group(function () {
+            Route::get('/', [LiveDataPlanController::class, 'index'])->name('index')->middleware('permission:view-live_data_plans');
+            Route::get('/create', [LiveDataPlanController::class, 'create'])->name('create')->middleware('permission:create-live_data_plans');
+            Route::post('/', [LiveDataPlanController::class, 'store'])->name('store')->middleware('permission:create-live_data_plans');
+            Route::get('/{id}/edit', [LiveDataPlanController::class, 'edit'])->name('edit')->middleware('permission:edit-live_data_plans');
+            Route::put('/{id}', [LiveDataPlanController::class, 'update'])->name('update')->middleware('permission:edit-live_data_plans');
+            Route::delete('/{id}', [LiveDataPlanController::class, 'destroy'])->name('destroy')->middleware('permission:delete-live_data_plans');
+            Route::post('/{id}/execute', [LiveDataPlanController::class, 'executePost'])->name('execute')->middleware('permission:execute-live_data_plans');
+        });
+
+        // 9. Generic CRUD Route (Sliders, Notices, Banners, Footer, Contact Config, Subscribers, Submissions, Circulars, Galleries)
+        // AuthorizePermission middleware dynamically parses module name and method
+        Route::prefix('crud/{module}')->name('admin.crud.')->middleware('permission:dynamic')->group(function () {
+            Route::get('/', [CrudController::class, 'index'])->name('index');
+            Route::get('/create', [CrudController::class, 'create'])->name('create');
+            Route::post('/', [CrudController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [CrudController::class, 'edit'])->name('edit');
+            Route::put('/{id}', [CrudController::class, 'update'])->name('update');
+            Route::delete('/{id}', [CrudController::class, 'destroy'])->name('destroy');
+        });
+        
+    });
+});
+
+// --- Public Site Frontend Routes ---
+Route::post('/subscribe', [HomeController::class, 'subscribe'])->name('site.subscribe');
+Route::get('/contact', [HomeController::class, 'contact'])->name('site.contact');
+Route::post('/contact/submit', [HomeController::class, 'submitContact'])->name('site.contact.submit');
+Route::get('/careers', [HomeController::class, 'careers'])->name('site.careers');
+Route::get('/careers/{id}', [HomeController::class, 'careerDetail'])->name('site.careers.show');
+Route::post('/careers/{id}/apply', [HomeController::class, 'submitResume'])->name('site.careers.apply');
+
+// Dynamic Page slug catch-all (Must be last!)
+Route::get('/{slug}', [HomeController::class, 'showPage'])->name('site.page');
