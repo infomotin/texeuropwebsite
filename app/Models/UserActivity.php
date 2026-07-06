@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class UserActivity extends Model
 {
+    protected $table = 'user_activity_logs';
+
     protected $fillable = [
         'user_id',
         'action',

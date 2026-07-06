@@ -120,14 +120,14 @@ class DatabaseSeeder extends Seeder
         $superAdmin = User::create([
             'name' => 'Super Admin',
             'email' => 'admin@texeurop.com',
-            'password' => Hash::make('admin123'),
+            'password' => Hash::make('password'),
             'email_verified_at' => now(),
         ]);
         $superAdmin->roles()->attach($superAdminRole);
 
         $editorUser = User::create([
             'name' => 'John Editor',
-            'email' => 'editor@texeurop.com',
+            'email' => 'editor@gmail.com',
             'password' => Hash::make('editor123'),
             'email_verified_at' => now(),
         ]);
@@ -135,7 +135,7 @@ class DatabaseSeeder extends Seeder
 
         $moderatorUser = User::create([
             'name' => 'Sarah Moderator',
-            'email' => 'moderator@texeurop.com',
+            'email' => 'moderator@gmail.com',
             'password' => Hash::make('moderator123'),
             'email_verified_at' => now(),
         ]);
