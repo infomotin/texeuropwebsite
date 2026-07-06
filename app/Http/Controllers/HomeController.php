@@ -21,6 +21,7 @@ use App\Models\Product;
 use App\Models\DownloadableDocument;
 use App\Models\HomepageSection;
 use App\Models\SiteSetting;
+use App\Models\ContentBlock;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -87,7 +88,9 @@ class HomeController extends Controller
      */
     public function sustainability()
     {
-        return view('site.sustainability');
+        $pillars = ContentBlock::active()->group('sustainability_pillar')->ordered()->get();
+        $certifications = ContentBlock::active()->group('certification')->ordered()->get();
+        return view('site.sustainability', compact('pillars', 'certifications'));
     }
 
     /**
@@ -128,7 +131,8 @@ class HomeController extends Controller
     public function contact()
     {
         $contact = ContactConfig::first();
-        return view('site.contact', compact('contact'));
+        $offices = ContentBlock::active()->group('office_location')->ordered()->get();
+        return view('site.contact', compact('contact', 'offices'));
     }
 
     /**

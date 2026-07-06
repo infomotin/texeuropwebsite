@@ -90,21 +90,27 @@
             <nav>
                 <ul class="nav-menu">
                     @if($navMenu && is_array($navMenu->items))
-                        @foreach($navMenu->items as $item)
-                            @php $hasChildren = !empty($item['children']); @endphp
+                        @foreach($navMenu->items as $itemIdx => $item)
+                            @php
+                                $hasChildren = !empty($item['children']);
+                                $itemTitle = __t('content.menu.' . $navMenu->id . '.item_' . $itemIdx . '.title', $item['title'] ?? '');
+                            @endphp
                             <li class="nav-item">
                                 <a href="{{ $item['url'] }}" target="{{ $item['target'] ?? '_self' }}"
                                    class="nav-link {{ ($item['url'] === '/' ? Request::is('/') : Request::is(trim($item['url'], '/'))) ? 'active' : '' }}">
-                                    {{ $item['title'] }}
+                                    {{ $itemTitle }}
                                     @if($hasChildren)
                                         <i class="fa-solid fa-chevron-down" style="font-size: 9px;"></i>
                                     @endif
                                 </a>
                                 @if($hasChildren)
                                     <ul class="dropdown-menu">
-                                        @foreach($item['children'] as $child)
+                                        @foreach($item['children'] as $childIdx => $child)
+                                            @php
+                                                $childTitle = __t('content.menu.' . $navMenu->id . '.item_' . $itemIdx . '.child_' . $childIdx . '.title', $child['title'] ?? '');
+                                            @endphp
                                             <li class="dropdown-item">
-                                                <a href="{{ $child['url'] }}" target="{{ $child['target'] ?? '_self' }}">{{ $child['title'] }}</a>
+                                                <a href="{{ $child['url'] }}" target="{{ $child['target'] ?? '_self' }}">{{ $childTitle }}</a>
                                             </li>
                                         @endforeach
                                     </ul>
@@ -171,8 +177,8 @@
                     <h4>{{ __('footer.quick_links') }}</h4>
                     <ul class="footer-links">
                         @if($navMenu && is_array($navMenu->items))
-                            @foreach($navMenu->items as $item)
-                                <li><a href="{{ $item['url'] }}">{{ $item['title'] }}</a></li>
+                            @foreach($navMenu->items as $itemIdx => $item)
+                                <li><a href="{{ $item['url'] }}">{{ __t('content.menu.' . $navMenu->id . '.item_' . $itemIdx . '.title', $item['title'] ?? '') }}</a></li>
                             @endforeach
                         @endif
                     </ul>

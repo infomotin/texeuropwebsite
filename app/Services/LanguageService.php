@@ -150,6 +150,7 @@ class LanguageService
             'App\Models\JobCircular' => 'content.job_circular',
             'App\Models\Notice' => 'content.notice',
             'App\Models\Slider' => 'content.slider',
+            'App\Models\ContentBlock' => 'content.content_block',
         ];
 
         return $map[$modelClass] ?? 'content.' . class_basename($modelClass);

@@ -125,23 +125,15 @@
         </div>
 
         <div class="why-grid">
+            @forelse($offices as $office)
             <div class="why-card">
-                <div class="why-card-icon"><i class="fa-solid fa-building"></i></div>
-                <h3>Head Office - Bangladesh</h3>
-                <p>Plot 12, Sector 3, Uttara, Dhaka-1230, Bangladesh<br>Phone: +880 2 8932456</p>
+                <div class="why-card-icon"><i class="fa-solid {{ $office->icon }}"></i></div>
+                <h3>{{ $office->trans('title') }}</h3>
+                <p>{!! nl2br(e($office->trans('content'))) !!}</p>
             </div>
-
-            <div class="why-card">
-                <div class="why-card-icon"><i class="fa-solid fa-earth-americas"></i></div>
-                <h3>USA Representative</h3>
-                <p>New York Office, 5th Avenue, Manhattan<br>Phone: +1 (212) 555-0123</p>
-            </div>
-
-            <div class="why-card">
-                <div class="why-card-icon"><i class="fa-solid fa-earth-europe"></i></div>
-                <h3>Europe Representative</h3>
-                <p>London Office, Oxford Street, UK<br>Phone: +44 20 7946 0958</p>
-            </div>
+            @empty
+            <p style="color: var(--text-muted);">No office locations configured yet.</p>
+            @endforelse
         </div>
     </div>
 </section>

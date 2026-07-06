@@ -12,6 +12,8 @@ class ContentBlock extends Model
         'is_active' => 'boolean',
     ];
 
+    public array $translatable = ['title', 'content', 'subtitle'];
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true);
@@ -25,5 +27,15 @@ class ContentBlock extends Model
     public function scopeOrdered($query)
     {
         return $query->orderBy('sort_order');
+    }
+
+    public function trans(string $field): string
+    {
+        if (!in_array($field, $this->translatable)) {
+            return $this->$field ?? '';
+        }
+        $key = 'content.content_block.' . $this->id . '.' . $field;
+        $translated = __($key);
+        return $translated !== $key ? $translated : ($this->$field ?? '');
     }
 }

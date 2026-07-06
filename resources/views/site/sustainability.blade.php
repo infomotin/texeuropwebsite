@@ -62,59 +62,20 @@
         </div>
 
         <div class="divisions-grid" style="grid-template-columns: repeat(3, 1fr);">
+            @forelse($pillars as $pillar)
             <div class="division-card" style="border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.06);">
                 <div class="division-card-body" style="padding: 40px 30px; text-align: center;">
-                    <div class="division-card-icon" style="position: relative; top: 0; left: 0; margin: 0 auto 20px; background: linear-gradient(135deg, #0ea5e9, #0284c7);"><i class="fa-solid fa-droplet"></i></div>
-                    <h3>Water Management</h3>
-                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">Biological ETP treating 100% of industrial wastewater with advanced membrane technology, achieving zero liquid discharge and 85% water recycling.</p>
-                    <span class="division-card-tag" style="margin-top: 15px;">Zero Liquid Discharge</span>
+                    <div class="division-card-icon" style="position: relative; top: 0; left: 0; margin: 0 auto 20px; background: linear-gradient(135deg, #0ea5e9, #0284c7);"><i class="fa-solid {{ $pillar->icon }}"></i></div>
+                    <h3>{{ $pillar->trans('title') }}</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">{{ $pillar->trans('content') }}</p>
+                    @if($pillar->subtitle)
+                        <span class="division-card-tag" style="margin-top: 15px;">{{ $pillar->trans('subtitle') }}</span>
+                    @endif
                 </div>
             </div>
-
-            <div class="division-card" style="border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.06);">
-                <div class="division-card-body" style="padding: 40px 30px; text-align: center;">
-                    <div class="division-card-icon" style="position: relative; top: 0; left: 0; margin: 0 auto 20px; background: linear-gradient(135deg, #f59e0b, #d97706);"><i class="fa-solid fa-solar-panel"></i></div>
-                    <h3>Renewable Energy</h3>
-                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">1.5MW rooftop solar arrays generating clean electricity, reducing 2,800 tonnes of CO2 emissions annually while powering 40% of our operations.</p>
-                    <span class="division-card-tag" style="margin-top: 15px;">1.5MW Solar Capacity</span>
-                </div>
-            </div>
-
-            <div class="division-card" style="border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.06);">
-                <div class="division-card-body" style="padding: 40px 30px; text-align: center;">
-                    <div class="division-card-icon" style="position: relative; top: 0; left: 0; margin: 0 auto 20px; background: linear-gradient(135deg, #22c55e, #16a34a);"><i class="fa-solid fa-recycle"></i></div>
-                    <h3>Waste Reduction</h3>
-                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">Comprehensive waste management with fabric recycling, paperless operations, and partnerships ensuring zero waste goes to landfill from our facilities.</p>
-                    <span class="division-card-tag" style="margin-top: 15px;">Zero Landfill Waste</span>
-                </div>
-            </div>
-
-            <div class="division-card" style="border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.06);">
-                <div class="division-card-body" style="padding: 40px 30px; text-align: center;">
-                    <div class="division-card-icon" style="position: relative; top: 0; left: 0; margin: 0 auto 20px; background: linear-gradient(135deg, #8b5cf6, #7c3aed);"><i class="fa-solid fa-flask"></i></div>
-                    <h3>Chemical Management</h3>
-                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">ZDHC compliant chemical management system with MRSL adherence, ensuring safer chemistry throughout our dyeing and finishing operations.</p>
-                    <span class="division-card-tag" style="margin-top: 15px;">ZDHC Compliant</span>
-                </div>
-            </div>
-
-            <div class="division-card" style="border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.06);">
-                <div class="division-card-body" style="padding: 40px 30px; text-align: center;">
-                    <div class="division-card-icon" style="position: relative; top: 0; left: 0; margin: 0 auto 20px; background: linear-gradient(135deg, #ec4899, #db2777);"><i class="fa-solid fa-users"></i></div>
-                    <h3>Social Compliance</h3>
-                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">Fair wages, safe working conditions, women empowerment programs, and community health initiatives benefiting 2,500+ workers and their families.</p>
-                    <span class="division-card-tag" style="margin-top: 15px;">WRAP & BSCI Certified</span>
-                </div>
-            </div>
-
-            <div class="division-card" style="border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.06);">
-                <div class="division-card-body" style="padding: 40px 30px; text-align: center;">
-                    <div class="division-card-icon" style="position: relative; top: 0; left: 0; margin: 0 auto 20px; background: linear-gradient(135deg, #06b6d4, #0891b2);"><i class="fa-solid fa-building"></i></div>
-                    <h3>Green Building</h3>
-                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">LEED certified factory buildings with energy-efficient HVAC, natural lighting, rainwater harvesting, and green landscaping throughout our campus.</p>
-                    <span class="division-card-tag" style="margin-top: 15px;">LEED Certified</span>
-                </div>
-            </div>
+            @empty
+            <p style="color: var(--text-muted);">No sustainability pillars configured yet.</p>
+            @endforelse
         </div>
     </div>
 </section>
@@ -210,29 +171,15 @@
         </div>
 
         <div class="divisions-grid" style="grid-template-columns: repeat(4, 1fr);">
+            @forelse($certifications as $cert)
             <div class="why-card" style="padding: 35px 25px;">
-                <div class="why-card-icon" style="width: 70px; height: 70px; font-size: 28px;"><i class="fa-solid fa-certificate"></i></div>
-                <h3 style="font-size: 16px;">OEKO-TEX Standard 100</h3>
-                <p style="font-size: 13px;">Products tested for harmful substances, safe for human use.</p>
+                <div class="why-card-icon" style="width: 70px; height: 70px; font-size: 28px;"><i class="fa-solid {{ $cert->icon }}"></i></div>
+                <h3 style="font-size: 16px;">{{ $cert->trans('title') }}</h3>
+                <p style="font-size: 13px;">{{ $cert->trans('content') }}</p>
             </div>
-
-            <div class="why-card" style="padding: 35px 25px;">
-                <div class="why-card-icon" style="width: 70px; height: 70px; font-size: 28px;"><i class="fa-solid fa-leaf"></i></div>
-                <h3 style="font-size: 16px;">GOTS Certified</h3>
-                <p style="font-size: 13px;">Global Organic Textile Standard for organic fibers and eco-processing.</p>
-            </div>
-
-            <div class="why-card" style="padding: 35px 25px;">
-                <div class="why-card-icon" style="width: 70px; height: 70px; font-size: 28px;"><i class="fa-solid fa-shield-halved"></i></div>
-                <h3 style="font-size: 16px;">WRAP Certified</h3>
-                <p style="font-size: 13px;">Worldwide Responsible Accredited Production for ethical manufacturing.</p>
-            </div>
-
-            <div class="why-card" style="padding: 35px 25px;">
-                <div class="why-card-icon" style="width: 70px; height: 70px; font-size: 28px;"><i class="fa-solid fa-building"></i></div>
-                <h3 style="font-size: 16px;">LEED Green Building</h3>
-                <p style="font-size: 13px;">Energy-efficient factory design with sustainable building practices.</p>
-            </div>
+            @empty
+            <p style="color: var(--text-muted);">No certifications configured yet.</p>
+            @endforelse
         </div>
     </div>
 </section>
