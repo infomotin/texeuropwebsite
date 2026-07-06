@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 
 class SiteSetting extends Model
 {
@@ -10,6 +11,9 @@ class SiteSetting extends Model
 
     public static function get(string $key, $default = null)
     {
+        if (!Schema::hasTable('site_settings')) {
+            return $default;
+        }
         $setting = static::where('key', $key)->first();
         return $setting ? $setting->value : $default;
     }

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\SiteSetting;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -15,6 +16,10 @@ class SiteSettingsServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if (!Schema::hasTable('site_settings')) {
+            return;
+        }
+
         View::composer('*', function ($view) {
             $view->with('siteColors', SiteSetting::getColors());
             $view->with('siteSettings', [

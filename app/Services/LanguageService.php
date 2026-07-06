@@ -139,6 +139,45 @@ class LanguageService
         return $missing;
     }
 
+    public function scanAll(): array
+    {
+        $synced = [];
+        $models = [
+            \App\Models\Post::class => ['title', 'content'],
+            \App\Models\Page::class => ['title', 'content'],
+            \App\Models\Menu::class => ['title'],
+            \App\Models\Product::class => ['name', 'description'],
+            \App\Models\ProductCategory::class => ['name', 'description'],
+            \App\Models\JobCircular::class => ['title', 'description', 'requirements'],
+            \App\Models\Notice::class => ['title', 'content'],
+            \App\Models\Slider::class => ['title'],
+            \App\Models\ContentBlock::class => ['title', 'content', 'subtitle'],
+        ];
+
+        foreach ($models as $modelClass => $translatable) {
+            $records = $modelClass::all();
+            foreach ($records as $model) {
+                $model->translatable = $translatable;
+                $prefix = $this->getModelPrefix($modelClass);
+                foreach ($translatable as $field) {
+                    if (!empty($model->$field)) {
+                        $key = "{$prefix}.{$model->id}.{$field}";
+                        $this->updateKey($key, $model->$field, 'en');
+                        foreach (array_diff($this->locales, ['en']) as $locale) {
+                            $existing = $this->getKey($key, $locale);
+                            if ($existing === null || $existing === '') {
+                                $this->updateKey($key, '', $locale);
+                            }
+                        }
+                        $synced[] = $key;
+                    }
+                }
+            }
+        }
+
+        return $synced;
+    }
+
     protected function getModelPrefix(string $modelClass): string
     {
         $map = [

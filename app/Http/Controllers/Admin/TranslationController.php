@@ -95,4 +95,11 @@ class TranslationController extends Controller
 
         return view('admin.translations.missing', compact('missingByLocale', 'locales'));
     }
+
+    public function scan()
+    {
+        $this->languageService->scanAll();
+        return redirect()->route('admin.translations.missing')
+            ->with('success', 'All translatable models scanned and synced into language files.');
+    }
 }
