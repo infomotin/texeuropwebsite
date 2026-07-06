@@ -72,6 +72,9 @@
                     <i class="fa-solid fa-bullhorn"></i> Notices
                 </a>
                 @endif
+                <a href="{{ route('admin.translations.index') }}" class="menu-item {{ Route::is('admin.translations.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-language"></i> Translation Manager
+                </a>
 
                 <!-- Group 3: Design & Layout -->
                 <div class="menu-section" style="margin-top: 15px;">Appearance</div>

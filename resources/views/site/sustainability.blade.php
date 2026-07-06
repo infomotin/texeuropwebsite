@@ -1,16 +1,16 @@
 @extends('layouts/site')
 
-@section('title', 'Sustainability')
+@section('title', __('sustainability_page.title'))
 
 @section('content')
 <!-- Page Hero -->
 <div class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1600');">
     <div class="page-hero-overlay"></div>
     <div class="page-hero-content">
-        <h1>Sustainability</h1>
-        <p>Building a greener future through responsible manufacturing, renewable energy, and environmental stewardship.</p>
+        <h1>{{ __('sustainability_page.title') }}</h1>
+        <p>{{ __('sustainability_page.subtitle') }}</p>
         <div class="breadcrumb">
-            <a href="/">Home</a> <span>/</span> <span>Sustainability</span>
+            <a href="/">{{ __('breadcrumb.home') }}</a> <span>/</span> <span>{{ __('sustainability_page.title') }}</span>
         </div>
     </div>
 </div>
@@ -20,27 +20,27 @@
     <div class="container">
         <div class="about-grid">
             <div class="about-content">
-                <div class="section-label">Our Vision</div>
-                <h2>Committed to Sustainable Manufacturing</h2>
+                <div class="section-label">{{ __('sustainability_page.vision_label') }}</div>
+                <h2>{{ __('sustainability_page.vision_heading') }}</h2>
                 <p>At TexEurop, sustainability is not just a policy — it is the foundation of everything we do. As a vertically integrated textile manufacturer in Bangladesh, we recognize our responsibility to protect the environment while delivering world-class garments.</p>
                 <p>Our sustainability strategy encompasses water conservation, renewable energy, waste reduction, chemical management, and community development across all our manufacturing facilities.</p>
 
                 <div class="about-features">
                     <div class="about-feature-item">
                         <i class="fa-solid fa-droplet"></i>
-                        <span>100% Water Recycling</span>
+                        <span>{{ __('sustainability_page.feature_water') }}</span>
                     </div>
                     <div class="about-feature-item">
                         <i class="fa-solid fa-solar-panel"></i>
-                        <span>1.5MW Solar Power</span>
+                        <span>{{ __('sustainability_page.feature_solar') }}</span>
                     </div>
                     <div class="about-feature-item">
                         <i class="fa-solid fa-recycle"></i>
-                        <span>Zero Waste to Landfill</span>
+                        <span>{{ __('sustainability_page.feature_waste') }}</span>
                     </div>
                     <div class="about-feature-item">
                         <i class="fa-solid fa-tree"></i>
-                        <span>Carbon Neutral by 2030</span>
+                        <span>{{ __('sustainability_page.feature_carbon') }}</span>
                     </div>
                 </div>
             </div>
@@ -56,8 +56,8 @@
 <section class="section section-bg">
     <div class="container">
         <div class="section-header">
-            <div class="section-label">Our Pillars</div>
-            <h2 class="section-title">Sustainability Pillars</h2>
+            <div class="section-label">{{ __('sustainability_page.pillars_label') }}</div>
+            <h2 class="section-title">{{ __('sustainability_page.pillars_heading') }}</h2>
             <p class="section-subtitle">Six core focus areas driving our environmental and social responsibility initiatives.</p>
         </div>
 
@@ -123,8 +123,8 @@
 <section class="section">
     <div class="container">
         <div class="section-header">
-            <div class="section-label">Documentation</div>
-            <h2 class="section-title">Reports & Policy Library</h2>
+            <div class="section-label">{{ __('sustainability_page.reports_label') }}</div>
+            <h2 class="section-title">{{ __('sustainability_page.reports_heading') }}</h2>
             <p class="section-subtitle">Access our sustainability reports, environmental policies, and compliance documentation.</p>
         </div>
 
@@ -132,28 +132,28 @@
             <div class="report-card">
                 <div class="report-card-bg" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=800');"></div>
                 <div class="report-card-overlay">
-                    <a href="#" class="report-card-btn"><i class="fa-solid fa-file-pdf"></i> View Report</a>
+                    <a href="#" class="report-card-btn"><i class="fa-solid fa-file-pdf"></i> {{ __('sustainability_page.view_report') }}</a>
                 </div>
             </div>
 
             <div class="report-card">
                 <div class="report-card-bg" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800');"></div>
                 <div class="report-card-overlay">
-                    <a href="#" class="report-card-btn"><i class="fa-solid fa-file-pdf"></i> View Report</a>
+                    <a href="#" class="report-card-btn"><i class="fa-solid fa-file-pdf"></i> {{ __('sustainability_page.view_report') }}</a>
                 </div>
             </div>
 
             <div class="report-card">
                 <div class="report-card-bg" style="background-image: url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=800');"></div>
                 <div class="report-card-overlay">
-                    <a href="#" class="report-card-btn"><i class="fa-solid fa-file-pdf"></i> View Report</a>
+                    <a href="#" class="report-card-btn"><i class="fa-solid fa-file-pdf"></i> {{ __('sustainability_page.view_report') }}</a>
                 </div>
             </div>
         </div>
 
         <!-- Policy List -->
         <div style="margin-top: 60px;">
-            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 30px;">Environmental Policies</h3>
+            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 30px;">{{ __('sustainability_page.policies_heading') }}</h3>
 
             <div style="display: grid; gap: 15px;">
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
@@ -161,7 +161,7 @@
                         <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">Environmental Management Policy</h4>
                         <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Comprehensive policy covering water, energy, waste, and chemical management across all operations.</p>
                     </div>
-                    <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">Download</a>
+                    <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __('sustainability_page.download') }}</a>
                 </div>
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
@@ -169,7 +169,7 @@
                         <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">Carbon Footprint Reduction Strategy</h4>
                         <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Our roadmap to achieving carbon neutrality by 2030 through renewable energy and efficiency measures.</p>
                     </div>
-                    <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">Download</a>
+                    <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __('sustainability_page.download') }}</a>
                 </div>
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
@@ -177,7 +177,7 @@
                         <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">Water Stewardship Policy</h4>
                         <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Commitment to responsible water use, recycling, and zero liquid discharge from manufacturing.</p>
                     </div>
-                    <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">Download</a>
+                    <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __('sustainability_page.download') }}</a>
                 </div>
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
@@ -185,7 +185,7 @@
                         <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">Social Compliance & Worker Welfare Policy</h4>
                         <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Fair labor practices, health & safety standards, and community development programs.</p>
                     </div>
-                    <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">Download</a>
+                    <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __('sustainability_page.download') }}</a>
                 </div>
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
@@ -193,7 +193,7 @@
                         <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">ZDHC Chemical Management Policy</h4>
                         <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Zero Discharge of Hazardous Chemicals compliance and MRSL adherence across supply chain.</p>
                     </div>
-                    <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">Download</a>
+                    <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __('sustainability_page.download') }}</a>
                 </div>
             </div>
         </div>
@@ -204,8 +204,8 @@
 <section class="section section-bg">
     <div class="container">
         <div class="section-header">
-            <div class="section-label">Compliance</div>
-            <h2 class="section-title">Our Certifications</h2>
+            <div class="section-label">{{ __('sustainability_page.compliance_label') }}</div>
+            <h2 class="section-title">{{ __('sustainability_page.compliance_heading') }}</h2>
             <p class="section-subtitle">Internationally recognized certifications validating our commitment to quality and sustainability.</p>
         </div>
 
@@ -242,7 +242,7 @@
     <div class="container">
         <h2 style="font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 20px;">Partner With Us for Sustainable Fashion</h2>
         <p style="font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">Join leading global brands who choose TexEurop for responsible, sustainable, and premium quality garment manufacturing.</p>
-        <a href="/contact" class="btn btn-primary">Get In Touch</a>
+        <a href="/contact" class="btn btn-primary">{{ __('cta.get_in_touch') }}</a>
     </div>
 </section>
 @endsection

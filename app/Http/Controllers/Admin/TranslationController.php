@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Services\LanguageService;
+use Illuminate\Http\Request;
+
+class TranslationController extends Controller
+{
+    protected LanguageService $languageService;
+
+    public function __construct(LanguageService $languageService)
+    {
+        $this->languageService = $languageService;
+    }
+
+    public function index(Request $request)
+    {
+        $locale = $request->get('locale', 'en');
+        $search = $request->get('search', '');
+
+        $keys = $this->languageService->getKeys($locale);
+        if ($search) {
+            $keys = $this->languageService->searchKeys($search, $locale);
+        }
+
+        $locales = $this->languageService->getLocales();
+        $allKeys = [];
+
+        foreach ($keys as $key => $value) {
+            $translations = [];
+            foreach ($locales as $loc) {
+                $langKeys = $this->languageService->getKeys($loc);
+                $translations[$loc] = $langKeys[$key] ?? '';
+            }
+            $allKeys[] = [
+                'key' => $key,
+                'translations' => $translations,
+            ];
+        }
+
+        $missingCount = 0;
+        foreach ($locales as $loc) {
+            if ($loc !== 'en') {
+                $missingCount += count($this->languageService->getMissingKeys($loc));
+            }
+        }
+
+        return view('admin.translations.index', compact(
+            'allKeys', 'locales', 'locale', 'search', 'missingCount'
+        ));
+    }
+
+    public function update(Request $request)
+    {
+        $request->validate([
+            'key' => 'required|string',
+            'locale' => 'required|string|in:en,ru,de,fr,it',
+            'value' => 'nullable|string',
+        ]);
+
+        $this->languageService->updateKey(
+            $request->key,
+            $request->value ?? '',
+            $request->locale
+        );
+
+        return redirect()->back()->with('success', 'Translation updated successfully.');
+    }
+
+    public function bulkUpdate(Request $request)
+    {
+        $request->validate([
+            'translations' => 'required|array',
+        ]);
+
+        $this->languageService->bulkUpdate($request->translations);
+
+        return redirect()->back()->with('success', 'Translations saved successfully.');
+    }
+
+    public function missing()
+    {
+        $locales = $this->languageService->getLocales();
+        $missingByLocale = [];
+
+        foreach ($locales as $loc) {
+            if ($loc === 'en') continue;
+            $missing = $this->languageService->getMissingKeys($loc);
+            if (!empty($missing)) {
+                $missingByLocale[$loc] = $missing;
+            }
+        }
+
+        return view('admin.translations.missing', compact('missingByLocale', 'locales'));
+    }
+}

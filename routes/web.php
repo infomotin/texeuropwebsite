@@ -17,8 +17,13 @@ use App\Http\Controllers\Admin\CrudController;
 use App\Http\Controllers\Admin\SectionController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Admin\TemplateController;
+use App\Http\Controllers\Admin\TranslationController;
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LanguageController;
+
+// Language Switch (frontend only)
+Route::get('/lang/{locale}', [LanguageController::class, 'switch'])->name('lang.switch');
 
 // Frontpage Homepage
 Route::get('/', [HomeController::class, 'index'])->name('site.home');
@@ -168,6 +173,14 @@ Route::prefix('admin')->group(function () {
             Route::post('/custom', [TemplateController::class, 'storeCustom'])->name('storeCustom');
             Route::post('/{template}/activate', [TemplateController::class, 'activate'])->name('activate');
             Route::delete('/{template}', [TemplateController::class, 'destroy'])->name('destroy');
+        });
+
+        // 13. Translation Manager
+        Route::prefix('translations')->name('admin.translations.')->group(function () {
+            Route::get('/', [TranslationController::class, 'index'])->name('index');
+            Route::post('/update', [TranslationController::class, 'update'])->name('update');
+            Route::post('/bulk-update', [TranslationController::class, 'bulkUpdate'])->name('bulkUpdate');
+            Route::get('/missing', [TranslationController::class, 'missing'])->name('missing');
         });
 
         // 9. Generic CRUD Route (Sliders, Notices, Banners, Footer, Contact Config, Subscribers, Submissions, Circulars, Galleries)

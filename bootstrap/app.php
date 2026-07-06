@@ -15,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin.auth' => \App\Http\Middleware\AdminAuth::class,
             'permission' => \App\Http\Middleware\AuthorizePermission::class,
+            'detect.language' => \App\Http\Middleware\DetectLanguage::class,
+        ]);
+        $middleware->web(append: [
+            \App\Http\Middleware\DetectLanguage::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

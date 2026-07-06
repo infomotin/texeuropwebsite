@@ -95,13 +95,30 @@ class TemplateController extends Controller
     {
         $template = HomepageTemplate::findOrFail($id);
 
-        // Clear existing sections and recreate from template
-        HomepageSection::truncate();
-        foreach ($template->sections_config as $sectionData) {
-            HomepageSection::create($sectionData);
-        }
+        \Illuminate\Support\Facades\DB::transaction(function () use ($template) {
+            // Deactivate all templates first
+            HomepageTemplate::query()->update(['is_active' => false]);
 
-        $template->activate();
+            // Clear existing sections
+            HomepageSection::query()->delete();
+
+            // Recreate sections from template config
+            foreach ($template->sections_config as $index => $sectionData) {
+                HomepageSection::create([
+                    'key' => $sectionData['key'],
+                    'title' => $sectionData['title'],
+                    'sort_order' => $sectionData['sort_order'] ?? $index,
+                    'is_active' => (bool) ($sectionData['is_active'] ?? true),
+                    'bg_type' => $sectionData['bg_type'] ?? 'default',
+                    'padding_top' => $sectionData['padding_top'] ?? '100',
+                    'padding_bottom' => $sectionData['padding_bottom'] ?? '100',
+                    'config' => $sectionData['config'] ?? null,
+                ]);
+            }
+
+            // Mark this template as active
+            $template->update(['is_active' => true]);
+        });
 
         return redirect()->route('admin.templates.index')->with('success', "Template '{$template->name}' activated and applied to homepage.");
     }
