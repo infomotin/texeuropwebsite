@@ -1101,6 +1101,9 @@ class DatabaseSeeder extends Seeder
             'status' => 'active',
         ]);
 
+        // === IMAGE ALBUMS ===
+        $this->call(AlbumSeeder::class);
+
         // === CALL OTHER SEEDERS ===
         $this->call(PageSeeder::class);
         $this->call(HomepageTemplateSeeder::class);
