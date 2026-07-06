@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ResumeController;
 use App\Http\Controllers\Admin\LiveDataPlanController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\CrudController;
 
 use App\Http\Controllers\HomeController;
@@ -44,6 +45,19 @@ Route::prefix('admin')->group(function () {
             Route::get('/{role}/edit', [RoleController::class, 'edit'])->name('edit')->middleware('permission:edit-roles');
             Route::put('/{role}', [RoleController::class, 'update'])->name('update')->middleware('permission:edit-roles');
             Route::delete('/{role}', [RoleController::class, 'destroy'])->name('destroy')->middleware('permission:delete-roles');
+        });
+
+        // 1b. User Management
+        Route::prefix('users')->name('admin.users.')->group(function () {
+            Route::get('/', [UserController::class, 'index'])->name('index')->middleware('permission:view-users');
+            Route::get('/create', [UserController::class, 'create'])->name('create')->middleware('permission:create-users');
+            Route::post('/', [UserController::class, 'store'])->name('store')->middleware('permission:create-users');
+            Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit')->middleware('permission:edit-users');
+            Route::put('/{user}', [UserController::class, 'update'])->name('update')->middleware('permission:edit-users');
+            Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy')->middleware('permission:delete-users');
+            Route::get('/{user}/activities', [UserController::class, 'activities'])->name('activities')->middleware('permission:edit-users');
+            Route::get('/{user}/reset-password', [UserController::class, 'resetPasswordForm'])->name('reset-password')->middleware('permission:edit-users');
+            Route::put('/{user}/reset-password', [UserController::class, 'resetPassword'])->name('reset-password.submit')->middleware('permission:edit-users');
         });
 
         // 2. Form Builder (Custom Fields definitions)

@@ -37,6 +37,7 @@ class DatabaseSeeder extends Seeder
         // --- 1. Create Permissions ---
         $modules = [
             'roles' => ['view', 'create', 'edit', 'delete'],
+            'users' => ['view', 'create', 'edit', 'delete'],
             'custom_fields' => ['view', 'create', 'edit', 'delete'],
             'posts' => ['view', 'create', 'edit', 'delete', 'publish'],
             'pages' => ['view', 'create', 'edit', 'delete', 'publish'],

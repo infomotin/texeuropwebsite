@@ -29,6 +29,11 @@
                 <a href="{{ route('admin.dashboard') }}" class="menu-item {{ Route::is('admin.dashboard') ? 'active' : '' }}">
                     <i class="fa-solid fa-chart-line"></i> Dashboard
                 </a>
+                @if(Auth::user()->hasPermission('view-users'))
+                <a href="{{ route('admin.users.index') }}" class="menu-item {{ Route::is('admin.users.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-users-gear"></i> User Management
+                </a>
+                @endif
                 @if(Auth::user()->hasPermission('view-roles'))
                 <a href="{{ route('admin.roles.index') }}" class="menu-item {{ Route::is('admin.roles.*') ? 'active' : '' }}">
                     <i class="fa-solid fa-user-shield"></i> Roles & RBAC

@@ -96,8 +96,15 @@
                     <li><a href="/contact" class="nav-link {{ Request::is('contact*') ? 'active' : '' }}">Contact</a></li>
                 </ul>
             </nav>
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
 
     <!-- Main Content -->
     <main>
@@ -210,5 +217,73 @@
     </footer>
 
     @yield('scripts')
+
+    <!-- Dark Mode Toggle Button -->
+    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle Dark Mode">
+        <span class="icon-moon"><i class="fa-solid fa-moon"></i></span>
+        <span class="icon-sun"><i class="fa-solid fa-sun"></i></span>
+    </button>
+
+    <script>
+        (function() {
+            // Dark mode toggle
+            const toggle = document.getElementById('darkModeToggle');
+            const body = document.body;
+            const STORAGE_KEY = 'texeurop-dark-mode';
+
+            if (localStorage.getItem(STORAGE_KEY) === 'true') {
+                body.classList.add('dark-mode');
+            }
+
+            toggle.addEventListener('click', function() {
+                body.classList.toggle('dark-mode');
+                localStorage.setItem(STORAGE_KEY, body.classList.contains('dark-mode'));
+            });
+
+            // Mobile menu toggle
+            const mobileToggle = document.getElementById('mobileMenuToggle');
+            const nav = document.querySelector('nav');
+            const overlay = document.getElementById('navOverlay');
+
+            function closeNav() {
+                mobileToggle.classList.remove('active');
+                nav.classList.remove('open');
+                overlay.classList.remove('active');
+                body.style.overflow = '';
+            }
+
+            function openNav() {
+                mobileToggle.classList.add('active');
+                nav.classList.add('open');
+                overlay.classList.add('active');
+                body.style.overflow = 'hidden';
+            }
+
+            mobileToggle.addEventListener('click', function() {
+                nav.classList.contains('open') ? closeNav() : openNav();
+            });
+
+            overlay.addEventListener('click', closeNav);
+
+            // Mobile dropdown toggle
+            document.querySelectorAll('.nav-item').forEach(function(item) {
+                const link = item.querySelector('.nav-link');
+                const dropdown = item.querySelector('.dropdown-menu');
+                if (dropdown) {
+                    link.addEventListener('click', function(e) {
+                        if (window.innerWidth <= 768) {
+                            e.preventDefault();
+                            item.classList.toggle('dropdown-open');
+                        }
+                    });
+                }
+            });
+
+            // Close nav on resize to desktop
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) closeNav();
+            });
+        })();
+    </script>
 </body>
 </html>
