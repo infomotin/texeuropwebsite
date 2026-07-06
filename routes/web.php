@@ -192,6 +192,8 @@ Route::prefix('admin')->group(function () {
             Route::post('/update', [TranslationController::class, 'update'])->name('update');
             Route::post('/bulk-update', [TranslationController::class, 'bulkUpdate'])->name('bulkUpdate');
             Route::get('/missing', [TranslationController::class, 'missing'])->name('missing');
+            Route::post('/scan', [TranslationController::class, 'scan'])->name('scan');
+            Route::post('/fill-missing', [TranslationController::class, 'fillMissing'])->name('fillMissing');
         });
 
         // 9. Generic CRUD Route (Sliders, Notices, Banners, Footer, Contact Config, Subscribers, Submissions, Circulars, Galleries)

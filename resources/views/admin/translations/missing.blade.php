@@ -23,9 +23,23 @@
         <h2 style="font-weight: 600; color: #ffffff;"><i class="fa-solid fa-circle-exclamation" style="color: var(--primary);"></i> Missing Translations</h2>
         <p style="color: var(--text-muted); font-size: 14px;">Translation keys that exist in English but are empty or missing in other locales.</p>
     </div>
-    <a href="{{ route('admin.translations.index') }}" class="btn btn-secondary" style="background: var(--border-color);">
-        <i class="fa-solid fa-arrow-left"></i> Back to Manager
-    </a>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <form method="POST" action="{{ route('admin.translations.scan') }}" style="display: inline;">
+            @csrf
+            <button type="submit" class="btn btn-secondary" style="background: var(--accent); border: none;">
+                <i class="fa-solid fa-magnifying-glass"></i> Scan & Sync All Models
+            </button>
+        </form>
+        <form method="POST" action="{{ route('admin.translations.fillMissing') }}" style="display: inline;">
+            @csrf
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-copy"></i> Fill Missing with English
+            </button>
+        </form>
+        <a href="{{ route('admin.translations.index') }}" class="btn btn-secondary" style="background: var(--border-color);">
+            <i class="fa-solid fa-arrow-left"></i> Back to Manager
+        </a>
+    </div>
 </div>
 
 @if(empty($missingByLocale))

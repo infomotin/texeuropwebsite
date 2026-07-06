@@ -145,7 +145,6 @@ class LanguageService
         $models = [
             \App\Models\Post::class => ['title', 'content'],
             \App\Models\Page::class => ['title', 'content'],
-            \App\Models\Menu::class => ['title'],
             \App\Models\Product::class => ['name', 'description'],
             \App\Models\ProductCategory::class => ['name', 'description'],
             \App\Models\JobCircular::class => ['title', 'description', 'requirements'],
@@ -175,7 +174,55 @@ class LanguageService
             }
         }
 
+        // Sync menus: each menu item title becomes a key
+        $menus = \App\Models\Menu::all();
+        foreach ($menus as $menu) {
+            $prefix = $this->getModelPrefix(\App\Models\Menu::class);
+            if (!empty($menu->items) && is_array($menu->items)) {
+                $this->syncMenuItems($menu->items, $prefix, $menu->id, $synced);
+            }
+        }
+
         return $synced;
+    }
+
+    public function fillMissingFromEnglish(): int
+    {
+        $filled = 0;
+        $enKeys = $this->getKeys('en');
+
+        foreach (array_diff($this->locales, ['en']) as $locale) {
+            $localeKeys = $this->getKeys($locale);
+            foreach ($enKeys as $key => $enValue) {
+                if ((!isset($localeKeys[$key]) || $localeKeys[$key] === '') && !empty($enValue)) {
+                    $localeKeys[$key] = $enValue;
+                    $filled++;
+                }
+            }
+            $this->saveKeys($locale, $localeKeys);
+        }
+
+        return $filled;
+    }
+
+    protected function syncMenuItems(array $items, string $prefix, int $menuId, array &$synced, int $depth = 0): void
+    {
+        foreach ($items as $index => $item) {
+            if (!empty($item['title'])) {
+                $key = "{$prefix}.{$menuId}.item_{$index}.title";
+                $this->updateKey($key, $item['title'], 'en');
+                foreach (array_diff($this->locales, ['en']) as $locale) {
+                    $existing = $this->getKey($key, $locale);
+                    if ($existing === null || $existing === '') {
+                        $this->updateKey($key, '', $locale);
+                    }
+                }
+                $synced[] = $key;
+            }
+            if (!empty($item['children']) && is_array($item['children'])) {
+                $this->syncMenuItems($item['children'], $prefix, $menuId, $synced, $depth + 1);
+            }
+        }
     }
 
     protected function getModelPrefix(string $modelClass): string

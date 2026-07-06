@@ -102,4 +102,11 @@ class TranslationController extends Controller
         return redirect()->route('admin.translations.missing')
             ->with('success', 'All translatable models scanned and synced into language files.');
     }
+
+    public function fillMissing()
+    {
+        $count = $this->languageService->fillMissingFromEnglish();
+        return redirect()->route('admin.translations.missing')
+            ->with('success', "{$count} missing translations filled with English content as fallback.");
+    }
 }

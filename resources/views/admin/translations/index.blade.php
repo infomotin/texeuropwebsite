@@ -37,9 +37,15 @@ table.translations-table tr:hover td { background: rgba(255,255,255,0.02); }
             <h2 style="font-weight: 600; color: #ffffff;"><i class="fa-solid fa-language" style="color: var(--primary);"></i> Translation Manager</h2>
             <p style="color: var(--text-muted); font-size: 14px;">Manage all frontend translation keys across {{ count($locales) }} languages.</p>
         </div>
-        <div>
+        <div style="display: flex; gap: 8px;">
+            <form method="POST" action="{{ route('admin.translations.scan') }}" style="display: inline;">
+                @csrf
+                <button type="submit" class="btn btn-secondary" style="background: var(--accent); border: none;">
+                    <i class="fa-solid fa-magnifying-glass"></i> Scan All
+                </button>
+            </form>
             <a href="{{ route('admin.translations.missing') }}" class="btn btn-primary">
-                <i class="fa-solid fa-circle-exclamation"></i> Missing Translations ({{ $missingCount }})
+                <i class="fa-solid fa-circle-exclamation"></i> Missing ({{ $missingCount }})
             </a>
         </div>
     </div>
@@ -96,7 +102,13 @@ table.translations-table tr:hover td { background: rgba(255,255,255,0.02); }
             <div class="card-body" style="text-align: center; padding: 60px 30px;">
                 <i class="fa-solid fa-language" style="font-size: 48px; color: var(--border-color); margin-bottom: 15px;"></i>
                 <h3 style="color: #fff; margin-bottom: 10px;">No Translation Keys Found</h3>
-                <p style="color: var(--text-muted); font-size: 14px;">Load the frontend pages to generate translation keys, or add them manually in the language JSON files.</p>
+                <p style="color: var(--text-muted); font-size: 14px;">Click "Scan All" to sync all model content into translation files, or load the frontend pages to generate keys.</p>
+                <form method="POST" action="{{ route('admin.translations.scan') }}" style="margin-top: 15px;">
+                    @csrf
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-magnifying-glass"></i> Scan & Sync All Models
+                    </button>
+                </form>
             </div>
         </div>
     @else
