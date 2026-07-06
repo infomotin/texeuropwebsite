@@ -4,18 +4,19 @@ namespace App\Csp;
 
 use Spatie\Csp\Directive;
 use Spatie\Csp\Keyword;
+use Spatie\Csp\Policy;
 use Spatie\Csp\Preset;
 
-class SitePolicy extends Preset
+class SitePolicy implements Preset
 {
-    public function configure(): void
+    public function configure(Policy $policy): void
     {
-        $this
-            ->addDirective(Directive::BASE, Keyword::SELF)
-            ->addDirective(Directive::CONNECT, Keyword::SELF)
-            ->addDirective(Directive::DEFAULT, Keyword::SELF)
-            ->addDirective(Directive::FORM_ACTION, Keyword::SELF)
-            ->addDirective(Directive::IMG, [
+        $policy
+            ->add(Directive::BASE, Keyword::SELF)
+            ->add(Directive::CONNECT, Keyword::SELF)
+            ->add(Directive::DEFAULT, Keyword::SELF)
+            ->add(Directive::FORM_ACTION, Keyword::SELF)
+            ->add(Directive::IMG, [
                 Keyword::SELF,
                 'data:',
                 'https://via.placeholder.com',
@@ -23,27 +24,27 @@ class SitePolicy extends Preset
                 'https://cdnjs.cloudflare.com',
                 'https:',
             ])
-            ->addDirective(Directive::SCRIPT, [
+            ->add(Directive::SCRIPT, [
                 Keyword::SELF,
                 Keyword::UNSAFE_INLINE,
                 'https://cdnjs.cloudflare.com',
             ])
-            ->addDirective(Directive::STYLE, [
+            ->add(Directive::STYLE, [
                 Keyword::SELF,
                 Keyword::UNSAFE_INLINE,
                 'https://cdnjs.cloudflare.com',
                 'https://fonts.googleapis.com',
             ])
-            ->addDirective(Directive::FONT, [
+            ->add(Directive::FONT, [
                 Keyword::SELF,
                 'https://cdnjs.cloudflare.com',
                 'https://fonts.gstatic.com',
                 'data:',
             ])
-            ->addDirective(Directive::FRAME, Keyword::SELF)
-            ->addDirective(Directive::MEDIA, Keyword::SELF)
-            ->addDirective(Directive::OBJECT, Keyword::NONE)
-            ->addNonceForDirective(Directive::SCRIPT)
-            ->addNonceForDirective(Directive::STYLE);
+            ->add(Directive::FRAME, Keyword::SELF)
+            ->add(Directive::MEDIA, Keyword::SELF)
+            ->add(Directive::OBJECT, Keyword::NONE)
+            ->addNonce(Directive::SCRIPT)
+            ->addNonce(Directive::STYLE);
     }
 }
