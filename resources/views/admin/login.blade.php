@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login | TexEurop Control Panel</title>
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Custom Theme CSS -->
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
 <body style="background-color: var(--bg-darker);">
@@ -20,34 +18,57 @@
             </div>
 
             @if(session('error'))
-                <div class="alert alert-danger" style="padding: 10px; font-size: 12px; margin-bottom: 20px;">
+                <div class="alert alert-danger">
                     <i class="fa-solid fa-circle-exclamation"></i> {{ session('error') }}
                 </div>
             @endif
 
             @if(session('success'))
-                <div class="alert alert-success" style="padding: 10px; font-size: 12px; margin-bottom: 20px;">
+                <div class="alert alert-success">
                     <i class="fa-solid fa-circle-check"></i> {{ session('success') }}
                 </div>
             @endif
 
             <form action="{{ route('admin.login.submit') }}" method="POST">
                 @csrf
+
+                {{-- Honeypot hidden field --}}
+                @if($honeypotField ?? false)
+                    <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                        <input type="text" name="{{ $honeypotField }}" tabindex="-1" autocomplete="off">
+                    </div>
+                @endif
+
                 <div class="form-group">
-                    <label for="email" class="form-label">Email Address</label>
-                    <input type="email" id="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" placeholder="admin@texeurop.com" required autofocus>
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control @error('email') is-invalid @enderror"
+                           value="{{ old('email') }}" placeholder="admin@texeurop.com" required autofocus>
                     @error('email')
                         <div style="color: var(--danger); font-size: 11px; margin-top: 5px;">{{ $message }}</div>
                     @enderror
                 </div>
 
                 <div class="form-group" style="margin-bottom: 25px;">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="........" required>
                     @error('password')
                         <div style="color: var(--danger); font-size: 11px; margin-top: 5px;">{{ $message }}</div>
                     @enderror
                 </div>
+
+                {{-- CAPTCHA --}}
+                @if($captchaQuestion ?? false)
+                    <div class="form-group">
+                        <label for="captcha">
+                            <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> {{ $captchaQuestion }}
+                        </label>
+                        <input type="text" id="captcha" name="captcha" class="form-control @error('captcha') is-invalid @enderror"
+                               placeholder="Your answer" inputmode="numeric" pattern="[0-9]*" required>
+                        @error('captcha')
+                            <div style="color: var(--danger); font-size: 11px; margin-top: 5px;">{{ $message }}</div>
+                        @enderror
+                    </div>
+                @endif
 
                 <div class="form-group" style="display: flex; align-items: center; gap: 8px; margin-bottom: 25px;">
                     <input type="checkbox" id="remember" name="remember" style="accent-color: var(--primary); cursor: pointer;">
@@ -60,7 +81,7 @@
             </form>
 
             <div style="text-align: center; margin-top: 30px; font-size: 11px; color: var(--text-muted);">
-                TexEurop Admin System v1.0.0
+                TexEurop Admin System v{{ \App\Models\SiteSetting::get('app_version', '1.0.0') }}
             </div>
         </div>
     </div>

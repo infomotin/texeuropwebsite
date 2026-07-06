@@ -185,6 +185,9 @@
                 <a href="{{ route('admin.optimization.index') }}" class="menu-item {{ Route::is('admin.optimization.*') ? 'active' : '' }}">
                     <i class="fa-solid fa-gauge-high"></i> Image Optimization
                 </a>
+                <a href="{{ route('admin.developer.index') }}" class="menu-item {{ Route::is('admin.developer.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-code"></i> Developer Dashboard
+                </a>
                 <a href="{{ route('admin.templates.index') }}" class="menu-item {{ Route::is('admin.templates.*') ? 'active' : '' }}">
                     <i class="fa-solid fa-layer-group"></i> Layout Templates
                 </a>

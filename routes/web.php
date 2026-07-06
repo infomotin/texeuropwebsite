@@ -37,6 +37,8 @@ Route::prefix('admin')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('login', [LoginController::class, 'showLoginForm'])->name('admin.login');
         Route::post('login', [LoginController::class, 'login'])->name('admin.login.submit');
+        Route::get('login/2fa', [LoginController::class, 'showTwoFactorForm'])->name('admin.login.2fa');
+        Route::post('login/2fa', [LoginController::class, 'verifyTwoFactor'])->name('admin.login.2fa.verify');
     });
 
     // Authenticated admin routes
@@ -174,6 +176,20 @@ Route::prefix('admin')->group(function () {
             Route::post('/update', [OptimizationController::class, 'update'])->name('update');
             Route::post('/scan', [OptimizationController::class, 'scanAll'])->name('scan');
             Route::get('/reset', [OptimizationController::class, 'reset'])->name('reset');
+        });
+
+        // 11c. Developer Dashboard
+        Route::prefix('developer')->name('admin.developer.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\DeveloperController::class, 'index'])->name('index');
+            Route::post('/migrate', [\App\Http\Controllers\Admin\DeveloperController::class, 'runMigrations'])->name('migrate');
+            Route::post('/seed', [\App\Http\Controllers\Admin\DeveloperController::class, 'runSeeders'])->name('seed');
+            Route::post('/migrate-fresh', [\App\Http\Controllers\Admin\DeveloperController::class, 'migrateFresh'])->name('migrate-fresh');
+            Route::post('/backup', [\App\Http\Controllers\Admin\DeveloperController::class, 'backupDatabase'])->name('backup');
+            Route::get('/backup/{filename}', [\App\Http\Controllers\Admin\DeveloperController::class, 'downloadBackup'])->name('backup-download');
+            Route::post('/security', [\App\Http\Controllers\Admin\DeveloperController::class, 'updateSecurity'])->name('security');
+            Route::post('/version', [\App\Http\Controllers\Admin\DeveloperController::class, 'updateVersion'])->name('version');
+            Route::post('/maintenance', [\App\Http\Controllers\Admin\DeveloperController::class, 'toggleMaintenance'])->name('maintenance');
+            Route::post('/deploy-export', [\App\Http\Controllers\Admin\DeveloperController::class, 'exportDeployment'])->name('deploy-export');
         });
 
         // 12. Homepage Templates

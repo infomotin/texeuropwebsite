@@ -16,9 +16,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin.auth' => \App\Http\Middleware\AdminAuth::class,
             'permission' => \App\Http\Middleware\AuthorizePermission::class,
             'detect.language' => \App\Http\Middleware\DetectLanguage::class,
+            'security.guard' => \App\Http\Middleware\SecurityGuard::class,
         ]);
         $middleware->web(append: [
             \App\Http\Middleware\DetectLanguage::class,
+            \App\Http\Middleware\RequestLogger::class,
+            \App\Http\Middleware\SecurityGuard::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

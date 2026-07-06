@@ -123,6 +123,14 @@ return [
             'handler' => NullHandler::class,
         ],
 
+        'request_log' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/request.log'),
+            'level' => 'info',
+            'days' => 14,
+            'replace_placeholders' => false,
+        ],
+
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
         ],
