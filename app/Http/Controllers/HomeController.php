@@ -49,8 +49,9 @@ class HomeController extends Controller
         })->inRandomOrder()->limit(9)->get();
 
         $clients = \App\Models\Client::where('status', 'active')->orderBy('sort_order')->get();
+        $awards = \App\Models\AwardCertification::where('status', 'active')->orderBy('sort_order')->get();
 
-        return view('site.home', compact('sliders', 'notices', 'posts', 'images', 'videos', 'albums', 'allImages', 'clients'));
+        return view('site.home', compact('sliders', 'notices', 'posts', 'images', 'videos', 'albums', 'allImages', 'clients', 'awards'));
     }
 
     /**

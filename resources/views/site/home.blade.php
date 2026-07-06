@@ -337,26 +337,75 @@
         @if(!$clients->isEmpty())
             <div class="clients-grid">
                 @foreach($clients as $client)
-                    @if($client->website_url)
-                        <a href="{{ $client->website_url }}" target="_blank" rel="noopener" class="client-logo" title="{{ $client->name }}">
-                    @else
+                    <div class="client-logo-wrapper" data-description="{{ $client->description }}" data-url="{{ $client->url_link ?: $client->website_url ?: '/' }}">
                         <div class="client-logo" title="{{ $client->name }}">
-                    @endif
-                        @if($client->logo)
-                            <img src="{{ $client->logo_url }}" alt="{{ $client->name }}">
-                        @else
-                            <span style="font-weight: 600; color: var(--text-muted); font-size: 14px;">{{ $client->name }}</span>
-                        @endif
-                    @if($client->website_url)
-                        </a>
-                    @else
+                            @if($client->logo)
+                                <img src="{{ $client->logo_url }}" alt="{{ $client->name }}">
+                            @else
+                                <span style="font-weight: 600; color: var(--text-muted); font-size: 14px;">{{ $client->name }}</span>
+                            @endif
                         </div>
-                    @endif
+                        <div class="client-logo-desc">{{ $client->description ?: $client->name }}</div>
+                    </div>
                 @endforeach
             </div>
         @endif
     </div>
 </section>
+
+<!-- Awards & Certifications Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Our Credentials</div>
+            <h2 class="section-title">Awards & Certifications</h2>
+            <p class="section-subtitle">Internationally recognized certifications and awards validating our quality, sustainability, and ethical manufacturing standards.</p>
+        </div>
+        @if(!$awards->isEmpty())
+            <div class="awards-track-wrapper">
+                <div class="awards-track" id="awardsTrack">
+                    @foreach($awards as $award)
+                        <div class="award-card" data-name="{{ $award->name }}" data-description="{{ $award->description }}" data-link="{{ $award->extranet_link ?: '/' }}">
+                            <div class="award-logo">
+                                @if($award->logo)
+                                    <img src="{{ $award->logo_url }}" alt="{{ $award->name }}">
+                                @else
+                                    <i class="fa-solid fa-award" style="font-size: 36px; color: var(--accent);"></i>
+                                @endif
+                            </div>
+                            <div class="award-name">{{ $award->name }}</div>
+                        </div>
+                    @endforeach
+                    @foreach($awards as $award)
+                        <div class="award-card" data-name="{{ $award->name }}" data-description="{{ $award->description }}" data-link="{{ $award->extranet_link ?: '/' }}">
+                            <div class="award-logo">
+                                @if($award->logo)
+                                    <img src="{{ $award->logo_url }}" alt="{{ $award->name }}">
+                                @else
+                                    <i class="fa-solid fa-award" style="font-size: 36px; color: var(--accent);"></i>
+                                @endif
+                            </div>
+                            <div class="award-name">{{ $award->name }}</div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+    </div>
+</section>
+
+<!-- Award Popup Modal -->
+<div class="award-popup-overlay" id="awardPopup">
+    <div class="award-popup-content">
+        <button class="award-popup-close" id="awardPopupClose">&times;</button>
+        <div class="award-popup-logo" id="awardPopupLogo"></div>
+        <h3 id="awardPopupName"></h3>
+        <p id="awardPopupDesc"></p>
+        <a id="awardPopupLink" href="" target="_blank" rel="noopener" class="btn btn-dark">
+            <i class="fa-solid fa-external-link-alt"></i> Visit Extranet
+        </a>
+    </div>
+</div>
 
 <!-- Media Gallery -->
 <section class="section">
@@ -458,16 +507,133 @@
 @section('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        // Hero slider auto-rotation
         const slides = document.querySelectorAll('.slide-item');
-        if (slides.length <= 1) return;
+        if (slides.length > 1) {
+            let activeIndex = 0;
+            setInterval(function() {
+                slides[activeIndex].classList.remove('active');
+                activeIndex = (activeIndex + 1) % slides.length;
+                slides[activeIndex].classList.add('active');
+            }, 5000);
+        }
 
-        let activeIndex = 0;
+        // Awards popup
+        const awardCards = document.querySelectorAll('.award-card');
+        const popup = document.getElementById('awardPopup');
+        const popupClose = document.getElementById('awardPopupClose');
+        const popupLogo = document.getElementById('awardPopupLogo');
+        const popupName = document.getElementById('awardPopupName');
+        const popupDesc = document.getElementById('awardPopupDesc');
+        const popupLink = document.getElementById('awardPopupLink');
 
-        setInterval(function() {
-            slides[activeIndex].classList.remove('active');
-            activeIndex = (activeIndex + 1) % slides.length;
-            slides[activeIndex].classList.add('active');
-        }, 5000);
+        if (popup) {
+            awardCards.forEach(function(card) {
+                card.addEventListener('click', function(e) {
+                    var name = card.getAttribute('data-name');
+                    var description = card.getAttribute('data-description');
+                    var link = card.getAttribute('data-link');
+                    var logoImg = card.querySelector('.award-logo img');
+
+                    popupName.textContent = name;
+                    popupDesc.textContent = description;
+
+                    if (logoImg) {
+                        popupLogo.innerHTML = '<img src="' + logoImg.src + '" alt="' + name + '">';
+                    } else {
+                        popupLogo.innerHTML = '<i class="fa-solid fa-award" style="font-size: 48px; color: var(--accent);"></i>';
+                    }
+
+                    popupLink.href = link;
+                    if (link === '/') {
+                        popupLink.innerHTML = '<i class="fa-solid fa-house"></i> Visit Homepage';
+                    } else {
+                        popupLink.innerHTML = '<i class="fa-solid fa-external-link-alt"></i> Visit Extranet';
+                    }
+
+                    popup.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            popupClose.addEventListener('click', function() {
+                popup.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            popup.addEventListener('click', function(e) {
+                if (e.target === popup) {
+                    popup.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && popup.classList.contains('active')) {
+                    popup.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        }
+
+        // Clients description popups (already handled by CSS)
+
+        // Awards track drag-to-scroll
+        const trackWrapper = document.querySelector('.awards-track-wrapper');
+        if (trackWrapper) {
+            const track = document.getElementById('awardsTrack');
+            let isDown = false;
+            let startX = 0;
+            let scrollLeft = 0;
+
+            trackWrapper.addEventListener('mousedown', function(e) {
+                isDown = true;
+                trackWrapper.classList.add('active');
+                startX = e.pageX - trackWrapper.offsetLeft;
+                scrollLeft = trackWrapper.scrollLeft;
+                track.style.animationPlayState = 'paused';
+            });
+
+            trackWrapper.addEventListener('mouseleave', function() {
+                isDown = false;
+                trackWrapper.classList.remove('active');
+                track.style.animationPlayState = '';
+            });
+
+            trackWrapper.addEventListener('mouseup', function() {
+                isDown = false;
+                trackWrapper.classList.remove('active');
+                track.style.animationPlayState = '';
+            });
+
+            trackWrapper.addEventListener('mousemove', function(e) {
+                if (!isDown) return;
+                e.preventDefault();
+                var x = e.pageX - trackWrapper.offsetLeft;
+                var walk = (x - startX) * 1.5;
+                trackWrapper.scrollLeft = scrollLeft - walk;
+            });
+
+            // Touch support
+            trackWrapper.addEventListener('touchstart', function(e) {
+                isDown = true;
+                startX = e.touches[0].pageX - trackWrapper.offsetLeft;
+                scrollLeft = trackWrapper.scrollLeft;
+                track.style.animationPlayState = 'paused';
+            });
+
+            trackWrapper.addEventListener('touchend', function() {
+                isDown = false;
+                track.style.animationPlayState = '';
+            });
+
+            trackWrapper.addEventListener('touchmove', function(e) {
+                if (!isDown) return;
+                var x = e.touches[0].pageX - trackWrapper.offsetLeft;
+                var walk = (x - startX) * 1.5;
+                trackWrapper.scrollLeft = scrollLeft - walk;
+            });
+        }
     });
 </script>
 @endsection

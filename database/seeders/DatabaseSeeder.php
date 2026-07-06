@@ -59,6 +59,7 @@ class DatabaseSeeder extends Seeder
             'products' => ['view', 'create', 'edit', 'delete'],
             'downloadable_documents' => ['view', 'create', 'edit', 'delete'],
             'clients' => ['view', 'create', 'edit', 'delete'],
+            'award_certifications' => ['view', 'create', 'edit', 'delete'],
         ];
 
         $permissionInstances = [];
@@ -115,6 +116,8 @@ class DatabaseSeeder extends Seeder
         // Also give view access to standard content for reference
         $moderatorRole->permissions()->attach($permissionInstances['view-posts']);
         $moderatorRole->permissions()->attach($permissionInstances['view-pages']);
+        $moderatorRole->permissions()->attach($permissionInstances['view-clients']);
+        $moderatorRole->permissions()->attach($permissionInstances['view-award_certifications']);
 
         // --- 4. Create Default Users ---
         $superAdmin = User::create([
@@ -715,6 +718,218 @@ class DatabaseSeeder extends Seeder
             'category' => 'general',
             'icon' => 'fa-solid fa-book-open',
             'order' => 4,
+            'status' => 'active',
+        ]);
+
+        // === CLIENTS & PARTNERS ===
+        \App\Models\Client::create([
+            'name' => 'H&M Group',
+            'description' => 'Leading Swedish fashion retailer with global presence, sourcing sustainable garments from Bangladesh.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/H%26M-Logo.svg/1200px-H%26M-Logo.svg.png',
+            'website_url' => 'https://www.hm.com',
+            'url_link' => 'https://www.hm.com/sustainability',
+            'sort_order' => 1,
+            'status' => 'active',
+        ]);
+
+        \App\Models\Client::create([
+            'name' => 'Zara (Inditex)',
+            'description' => 'Spanish fashion giant, one of the world\'s largest clothing retailers with fast-fashion supply chain.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Zara_Logo.svg/1200px-Zara_Logo.svg.png',
+            'website_url' => 'https://www.zara.com',
+            'url_link' => 'https://www.inditex.com',
+            'sort_order' => 2,
+            'status' => 'active',
+        ]);
+
+        \App\Models\Client::create([
+            'name' => 'Primark',
+            'description' => 'Irish-British fast-fashion retailer with strong presence in Europe and the US.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Primark_logo.svg/1200px-Primark_logo.svg.png',
+            'website_url' => 'https://www.primark.com',
+            'url_link' => 'https://www.primark.com/en/our-values',
+            'sort_order' => 3,
+            'status' => 'active',
+        ]);
+
+        \App\Models\Client::create([
+            'name' => 'C&A',
+            'description' => 'European fashion retail chain with commitment to sustainable and organic cotton sourcing.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/C%26A_Logo_2019.svg/1200px-C%26A_Logo_2019.svg.png',
+            'website_url' => 'https://www.c-and-a.com',
+            'url_link' => 'https://www.c-and-a.com/sustainability',
+            'sort_order' => 4,
+            'status' => 'active',
+        ]);
+
+        \App\Models\Client::create([
+            'name' => 'Decathlon',
+            'description' => 'French sporting goods retailer, one of the largest in the world with extensive sourcing from Bangladesh.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Decathlon_logo.svg/1200px-Decathlon_logo.svg.png',
+            'website_url' => 'https://www.decathlon.com',
+            'url_link' => 'https://sustainability.decathlon.com',
+            'sort_order' => 5,
+            'status' => 'active',
+        ]);
+
+        \App\Models\Client::create([
+            'name' => 'Puma SE',
+            'description' => 'German multinational sportswear brand manufacturing performance apparel and footwear.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Puma_logo.svg/1200px-Puma_logo.svg.png',
+            'website_url' => 'https://www.puma.com',
+            'url_link' => 'https://about.puma.com/en/sustainability',
+            'sort_order' => 6,
+            'status' => 'active',
+        ]);
+
+        \App\Models\Client::create([
+            'name' => 'Adidas AG',
+            'description' => 'German sportswear giant sourcing high-performance apparel and footwear from Bangladesh factories.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Adidas_logo.svg/1200px-Adidas_logo.svg.png',
+            'website_url' => 'https://www.adidas.com',
+            'url_link' => 'https://www.adidas-group.com/en/sustainability',
+            'sort_order' => 7,
+            'status' => 'active',
+        ]);
+
+        \App\Models\Client::create([
+            'name' => 'Marks & Spencer',
+            'description' => 'British multinational retailer specializing in clothing, home products, and luxury food.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/M%26S_logo.svg/1200px-M%26S_logo.svg.png',
+            'website_url' => 'https://www.marksandspencer.com',
+            'url_link' => 'https://corporate.marksandspencer.com/sustainability',
+            'sort_order' => 8,
+            'status' => 'active',
+        ]);
+
+        \App\Models\Client::create([
+            'name' => 'Next PLC',
+            'description' => 'British fashion and homeware retailer sourcing quality garments from Bangladesh.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Next_plc_logo.svg/1200px-Next_plc_logo.svg.png',
+            'website_url' => 'https://www.next.co.uk',
+            'url_link' => 'https://www.nextplc.co.uk/sustainability',
+            'sort_order' => 9,
+            'status' => 'active',
+        ]);
+
+        \App\Models\Client::create([
+            'name' => 'Tommy Hilfiger',
+            'description' => 'American premium fashion brand sourcing apparel from Bangladesh for global markets.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Tommy_Hilfiger_logo.svg/1200px-Tommy_Hilfiger_logo.svg.png',
+            'website_url' => 'https://www.tommy.com',
+            'url_link' => 'https://pvh.com/sustainability',
+            'sort_order' => 10,
+            'status' => 'active',
+        ]);
+
+        \App\Models\Client::create([
+            'name' => 'Calvin Klein (PVH)',
+            'description' => 'American lifestyle fashion brand, part of PVH Corp, sourcing from Bangladesh.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Calvin_Klein_logo.svg/1200px-Calvin_Klein_logo.svg.png',
+            'website_url' => 'https://www.calvinklein.com',
+            'url_link' => 'https://www.pvh.com/sustainability',
+            'sort_order' => 11,
+            'status' => 'active',
+        ]);
+
+        \App\Models\Client::create([
+            'name' => 'Tesco F&F',
+            'description' => 'British multinational grocery retailer with in-house F&F clothing brand sourcing from Bangladesh.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Tesco_Logo.svg/1200px-Tesco_Logo.svg.png',
+            'website_url' => 'https://www.tesco.com',
+            'url_link' => 'https://www.tesco.com/sustainability',
+            'sort_order' => 12,
+            'status' => 'active',
+        ]);
+
+        // === AWARDS & CERTIFICATIONS ===
+        \App\Models\AwardCertification::create([
+            'name' => 'OEKO-TEX Standard 100',
+            'description' => 'International certification ensuring textiles are free from harmful substances. TexEurop\'s entire production chain is OEKO-TEX Standard 100 certified, guaranteeing consumer safety and product quality.',
+            'logo' => 'https://www.oeko-tex.com/static/images/oeko-tex-standard-100-logo.svg',
+            'extranet_link' => 'https://www.oeko-tex.com/en/apply-here/standard-100',
+            'sort_order' => 1,
+            'status' => 'active',
+        ]);
+
+        \App\Models\AwardCertification::create([
+            'name' => 'GOTS Certification',
+            'description' => 'Global Organic Textile Standard certification for organic fiber processing. TexEurop meets strict ecological and social criteria throughout the entire textile supply chain.',
+            'logo' => 'https://www.global-standard.org/images/GOTS_Logo_RGB.jpg',
+            'extranet_link' => 'https://www.global-standard.org',
+            'sort_order' => 2,
+            'status' => 'active',
+        ]);
+
+        \App\Models\AwardCertification::create([
+            'name' => 'ISO 9001:2015',
+            'description' => 'International quality management standard ensuring consistent product quality and continuous improvement across all manufacturing operations at TexEurop.',
+            'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/ISO_9001_logo.svg/1200px-ISO_9001_logo.svg.png',
+            'extranet_link' => 'https://www.iso.org/iso-9001-quality-management.html',
+            'sort_order' => 3,
+            'status' => 'active',
+        ]);
+
+        \App\Models\AwardCertification::create([
+            'name' => 'WRAP Certification',
+            'description' => 'Worldwide Responsible Accredited Production certification demonstrating TexEurop\'s commitment to ethical manufacturing, fair labor practices, and workplace safety.',
+            'logo' => 'https://wrapcompliance.org/wp-content/uploads/2020/01/WRAP-Logo.png',
+            'extranet_link' => 'https://wrapcompliance.org',
+            'sort_order' => 4,
+            'status' => 'active',
+        ]);
+
+        \App\Models\AwardCertification::create([
+            'name' => 'BSCI Certification',
+            'description' => 'Business Social Compliance Initiative certification ensuring ethical supply chain management and socially responsible manufacturing at TexEurop facilities.',
+            'logo' => 'https://www.amfori.org/sites/default/files/amfori-bSCI-logo.png',
+            'extranet_link' => 'https://www.amfori.org/content/bsci',
+            'sort_order' => 5,
+            'status' => 'active',
+        ]);
+
+        \App\Models\AwardCertification::create([
+            'name' => 'SEDEX Certification',
+            'description' => 'Supplier Ethical Data Exchange membership demonstrating TexEurop\'s ethical trade practices, labor standards, health & safety, and environmental performance.',
+            'logo' => 'https://www.sedex.com/wp-content/uploads/2020/05/Sedex-Logo.png',
+            'extranet_link' => 'https://www.sedex.com',
+            'sort_order' => 6,
+            'status' => 'active',
+        ]);
+
+        \App\Models\AwardCertification::create([
+            'name' => 'LEED Green Building',
+            'description' => 'Leadership in Energy and Environmental Design certification for TexEurop\'s eco-friendly factory complex featuring solar panels, rainwater harvesting, and natural lighting.',
+            'logo' => 'https://www.usgbc.org/sites/default/files/2020-08/LEED_logo.png',
+            'extranet_link' => 'https://www.usgbc.org/leed',
+            'sort_order' => 7,
+            'status' => 'active',
+        ]);
+
+        \App\Models\AwardCertification::create([
+            'name' => 'BSTI Certification',
+            'description' => 'Bangladesh Standards and Testing Institution certification confirming TexEurop products meet national quality and safety standards for textile products.',
+            'logo' => 'https://www.bsti.gov.bd/sites/default/files/bsti-logo.png',
+            'extranet_link' => 'https://www.bsti.gov.bd',
+            'sort_order' => 8,
+            'status' => 'active',
+        ]);
+
+        \App\Models\AwardCertification::create([
+            'name' => 'BGMEA Member',
+            'description' => 'Bangladesh Garment Manufacturers and Exporters Association membership, representing the country\'s leading RMG sector manufacturers and exporters.',
+            'logo' => 'https://www.bgmea.com.bd/img/bgmea-logo.png',
+            'extranet_link' => 'https://www.bgmea.com.bd',
+            'sort_order' => 9,
+            'status' => 'active',
+        ]);
+
+        \App\Models\AwardCertification::create([
+            'name' => 'EPB Registration',
+            'description' => 'Export Promotion Bureau registration authorizing TexEurop as an approved garment exporter from Bangladesh to international markets.',
+            'logo' => 'https://epb.gov.bd/sites/default/files/epb-logo.png',
+            'extranet_link' => 'https://epb.gov.bd',
+            'sort_order' => 10,
             'status' => 'active',
         ]);
 

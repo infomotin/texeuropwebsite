@@ -100,7 +100,8 @@
                 </table>
             </div>
             
-            <div style="padding: 20px; border-top: 1px solid var(--border-color);">
+            <div class="pagination-wrapper">
+                <div class="pagination-info">Showing {{ $records->firstItem() }} to {{ $records->lastItem() }} of {{ $records->total() }} records</div>
                 {{ $records->links() }}
             </div>
         @endif

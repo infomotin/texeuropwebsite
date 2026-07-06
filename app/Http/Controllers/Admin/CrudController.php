@@ -200,11 +200,27 @@ class CrudController extends Controller
             'model' => \App\Models\Client::class,
             'title' => 'Clients & Partners',
             'singular' => 'Client',
-            'columns' => ['name', 'logo', 'website_url', 'sort_order', 'status'],
+            'columns' => ['name', 'logo', 'description', 'website_url', 'url_link', 'sort_order', 'status'],
             'fields' => [
                 'name' => ['type' => 'text', 'label' => 'Client Name', 'rules' => 'required|string|max:255'],
+                'description' => ['type' => 'textarea', 'label' => 'Description', 'rules' => 'nullable|string|max:1000'],
                 'logo' => ['type' => 'file', 'label' => 'Client Logo', 'rules' => 'nullable|image|max:2048'],
                 'website_url' => ['type' => 'text', 'label' => 'Website URL', 'rules' => 'nullable|url|max:500'],
+                'url_link' => ['type' => 'text', 'label' => 'External Link', 'rules' => 'nullable|url|max:500'],
+                'sort_order' => ['type' => 'number', 'label' => 'Display Order', 'rules' => 'required|integer|min:0'],
+                'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
+            ]
+        ],
+        'award_certifications' => [
+            'model' => \App\Models\AwardCertification::class,
+            'title' => 'Awards & Certifications',
+            'singular' => 'Award/Certification',
+            'columns' => ['name', 'logo', 'description', 'extranet_link', 'sort_order', 'status'],
+            'fields' => [
+                'name' => ['type' => 'text', 'label' => 'Award/Certification Name', 'rules' => 'required|string|max:255'],
+                'description' => ['type' => 'textarea', 'label' => 'Description', 'rules' => 'nullable|string|max:1000'],
+                'logo' => ['type' => 'file', 'label' => 'Logo Image', 'rules' => 'nullable|image|max:2048'],
+                'extranet_link' => ['type' => 'text', 'label' => 'Extranet Link', 'rules' => 'nullable|url|max:500'],
                 'sort_order' => ['type' => 'number', 'label' => 'Display Order', 'rules' => 'required|integer|min:0'],
                 'status' => ['type' => 'select', 'label' => 'Status', 'options' => ['active', 'inactive'], 'rules' => 'required'],
             ]

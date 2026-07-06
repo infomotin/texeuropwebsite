@@ -134,6 +134,11 @@
                     <i class="fa-solid fa-handshake"></i> Clients & Partners
                 </a>
                 @endif
+                @if(Auth::user()->hasPermission('view-award_certifications'))
+                <a href="{{ route('admin.crud.index', 'award_certifications') }}" class="menu-item {{ request()->is('admin/crud/award_certifications*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-award"></i> Awards & Certifications
+                </a>
+                @endif
                 @if(Auth::user()->hasPermission('view-contact_configs'))
                 <a href="{{ route('admin.crud.index', 'contact_configs') }}" class="menu-item {{ request()->is('admin/crud/contact_configs*') ? 'active' : '' }}">
                     <i class="fa-regular fa-address-card"></i> Contact Details
