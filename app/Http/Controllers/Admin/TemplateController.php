@@ -9,11 +9,26 @@ use Illuminate\Http\Request;
 
 class TemplateController extends Controller
 {
+    const AVAILABLE_SECTIONS = [
+        'hero_slider' => 'Hero Slider',
+        'statistics' => 'Statistics Bar',
+        'about' => 'About / Corporate At Glance',
+        'divisions' => 'Business Divisions',
+        'why_choose_us' => 'Why Choose Us',
+        'sustainability' => 'Sustainability Preview',
+        'news_notices' => 'News & Notices',
+        'clients' => 'Clients & Partners',
+        'awards' => 'Awards & Certifications',
+        'gallery' => 'Media Gallery',
+        'cta' => 'Call To Action',
+    ];
+
     public function index()
     {
         $templates = HomepageTemplate::orderBy('created_at', 'desc')->get();
         $sections = HomepageSection::orderBy('sort_order')->get();
-        return view('admin.templates.index', compact('templates', 'sections'));
+        $availableSections = self::AVAILABLE_SECTIONS;
+        return view('admin.templates.index', compact('templates', 'sections', 'availableSections'));
     }
 
     public function store(Request $request)
@@ -41,6 +56,39 @@ class TemplateController extends Controller
         ]);
 
         return redirect()->route('admin.templates.index')->with('success', 'Template saved.');
+    }
+
+    public function storeCustom(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'section_key' => 'required|array',
+            'section_key.*' => 'required|string',
+        ]);
+
+        $sectionsConfig = [];
+        $sortOrder = 0;
+
+        foreach ($request->section_key as $index => $key) {
+            $isActive = in_array($key, $request->input('section_active', []));
+            $sectionsConfig[] = [
+                'key' => $key,
+                'title' => $request->input("section_title.{$key}", $key),
+                'is_active' => $isActive,
+                'sort_order' => $sortOrder++,
+                'bg_type' => $request->input("section_bg.{$key}", 'default'),
+                'padding_top' => $request->input("section_pt.{$key}", '100'),
+                'padding_bottom' => $request->input("section_pb.{$key}", '100'),
+            ];
+        }
+
+        HomepageTemplate::create([
+            'name' => $request->name,
+            'description' => $request->description,
+            'sections_config' => $sectionsConfig,
+        ]);
+
+        return redirect()->route('admin.templates.index')->with('success', "Template '{$request->name}' created successfully.");
     }
 
     public function activate($id)

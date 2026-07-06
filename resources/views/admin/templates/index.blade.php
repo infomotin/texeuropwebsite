@@ -23,6 +23,29 @@
 .template-section-item .sec-status.on { color: var(--primary); }
 .template-section-item .sec-status.off { color: var(--danger); }
 .template-footer { padding: 15px 20px; border-top: 1px solid var(--border-color); display: flex; gap: 8px; }
+
+/* Section Builder */
+.section-builder-list { display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow-y: auto; padding-right: 5px; }
+.section-builder-list::-webkit-scrollbar { width: 4px; }
+.section-builder-list::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 2px; }
+.section-builder-row { display: grid; grid-template-columns: 24px 1fr 50px 90px 70px 70px 36px; align-items: center; gap: 8px; padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; transition: all 0.2s; }
+.section-builder-row:hover { border-color: var(--primary); }
+.section-builder-row .drag-handle { cursor: grab; color: var(--text-muted); font-size: 14px; text-align: center; }
+.section-builder-row .drag-handle:active { cursor: grabbing; }
+.section-builder-row .sec-label { font-size: 13px; color: #fff; font-weight: 500; }
+.section-builder-row input[type="text"],
+.section-builder-row input[type="number"] { background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px; padding: 5px 8px; font-size: 12px; width: 100%; }
+.section-builder-row select { background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px; padding: 5px 6px; font-size: 11px; width: 100%; }
+.toggle-switch { position: relative; width: 36px; height: 20px; display: inline-block; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; cursor: pointer; inset: 0; background: var(--border-color); border-radius: 20px; transition: 0.3s; }
+.toggle-slider::before { content: ''; position: absolute; height: 14px; width: 14px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.3s; }
+.toggle-switch input:checked + .toggle-slider { background: var(--primary); }
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(16px); }
+.btn-remove-section { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 14px; padding: 4px; border-radius: 4px; transition: 0.2s; }
+.btn-remove-section:hover { background: rgba(239,68,68,0.15); }
+.builder-header { display: grid; grid-template-columns: 24px 1fr 50px 90px 70px 70px 36px; gap: 8px; padding: 0 12px 8px; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.builder-header span:first-child { text-align: center; }
 </style>
 @endsection
 
@@ -32,9 +55,14 @@
         <h2 style="font-weight: 600; color: #ffffff;">Homepage Layout Templates</h2>
         <p style="color: var(--text-muted); font-size: 14px;">Save, activate, and manage homepage layout configurations. Switch layouts instantly.</p>
     </div>
-    <button onclick="document.getElementById('saveTemplateModal').classList.add('active')" class="btn btn-primary">
-        <i class="fa-solid fa-plus"></i> Save Current as Template
-    </button>
+    <div style="display: flex; gap: 10px;">
+        <button onclick="document.getElementById('createTemplateModal').classList.add('active')" class="btn btn-primary" style="background: #6366f1;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Create New Template
+        </button>
+        <button onclick="document.getElementById('saveTemplateModal').classList.add('active')" class="btn btn-primary">
+            <i class="fa-solid fa-copy"></i> Save Current as Template
+        </button>
+    </div>
 </div>
 
 @if($templates->isEmpty())
@@ -98,7 +126,71 @@
     </div>
 @endif
 
-<!-- Save Template Modal -->
+<!-- Create New Template Modal -->
+<div class="modal-overlay" id="createTemplateModal">
+    <div class="modal-content" style="max-width: 700px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--border-color);">
+            <h3 style="font-weight: 600; color: #fff;"><i class="fa-solid fa-wand-magic-sparkles" style="color: #6366f1;"></i> Create New Template</h3>
+            <button onclick="document.getElementById('createTemplateModal').classList.remove('active')" style="background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer;">&times;</button>
+        </div>
+        <form action="{{ route('admin.templates.storeCustom') }}" method="POST" id="createTemplateForm">
+            @csrf
+            <div style="padding: 20px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">Template Name <span style="color: var(--danger);">*</span></label>
+                        <input type="text" name="name" class="form-control" placeholder="e.g. Product Focus Layout" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <input type="text" name="description" class="form-control" placeholder="Brief description of this layout...">
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <label class="form-label" style="margin: 0; font-weight: 600;">Section Layout</label>
+                    <button type="button" onclick="addAllSections()" class="btn btn-sm" style="background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-color); font-size: 11px; padding: 4px 10px;">
+                        <i class="fa-solid fa-plus"></i> Add All Sections
+                    </button>
+                </div>
+
+                <div class="builder-header">
+                    <span><i class="fa-solid fa-grip-vertical"></i></span>
+                    <span>Section</span>
+                    <span>On</span>
+                    <span>Background</span>
+                    <span>Pad Top</span>
+                    <span>Pad Bot</span>
+                    <span></span>
+                </div>
+
+                <div class="section-builder-list" id="sectionBuilderList">
+                    <!-- Sections will be added dynamically -->
+                </div>
+
+                <div style="margin-top: 15px; padding: 12px; background: var(--bg-card); border-radius: 6px; border: 1px dashed var(--border-color); text-align: center;">
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Add a section to your template</p>
+                    <select id="addSectionSelect" style="background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 4px; padding: 6px 12px; font-size: 12px; min-width: 250px;">
+                        <option value="">-- Select a section --</option>
+                        @foreach($availableSections as $key => $title)
+                            <option value="{{ $key }}" data-title="{{ $title }}">{{ $title }}</option>
+                        @endforeach
+                    </select>
+                    <button type="button" onclick="addSelectedSection()" class="btn btn-primary btn-sm" style="margin-left: 8px; padding: 6px 14px;">
+                        <i class="fa-solid fa-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end; padding: 15px 20px; border-top: 1px solid var(--border-color);">
+                <button type="button" onclick="document.getElementById('createTemplateModal').classList.remove('active')" class="btn btn-secondary" style="background: var(--border-color);">Cancel</button>
+                <button type="submit" class="btn btn-primary" style="background: #6366f1;"><i class="fa-solid fa-floppy-disk"></i> Create Template</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Save Current as Template Modal -->
 <div class="modal-overlay" id="saveTemplateModal">
     <div class="modal-content">
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--border-color);">
@@ -138,4 +230,114 @@
         </form>
     </div>
 </div>
+@endsection
+
+@section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<script>
+const availableSections = @json($availableSections);
+let addedKeys = [];
+let sortCounter = 0;
+
+function addSectionRow(key, title, isActive, bgType, padTop, padBottom) {
+    if (addedKeys.includes(key)) return;
+    addedKeys.push(key);
+    sortCounter++;
+
+    const list = document.getElementById('sectionBuilderList');
+    const row = document.createElement('div');
+    row.className = 'section-builder-row';
+    row.setAttribute('data-key', key);
+    row.innerHTML = `
+        <span class="drag-handle" title="Drag to reorder"><i class="fa-solid fa-grip-vertical"></i></span>
+        <span class="sec-label">${title}</span>
+        <label class="toggle-switch">
+            <input type="checkbox" name="section_active[]" value="${key}" ${isActive ? 'checked' : ''}>
+            <span class="toggle-slider"></span>
+        </label>
+        <select name="section_bg[${key}]">
+            <option value="default" ${bgType === 'default' ? 'selected' : ''}>Default</option>
+            <option value="alt" ${bgType === 'alt' ? 'selected' : ''}>Alt</option>
+            <option value="dark" ${bgType === 'dark' ? 'selected' : ''}>Dark</option>
+        </select>
+        <input type="number" name="section_pt[${key}]" value="${padTop}" min="0" max="200" step="10">
+        <input type="number" name="section_pb[${key}]" value="${padBottom}" min="0" max="200" step="10">
+        <button type="button" class="btn-remove-section" onclick="removeSection('${key}')" title="Remove"><i class="fa-solid fa-xmark"></i></button>
+    `;
+
+    // Hidden inputs for key and title
+    const hiddenKey = document.createElement('input');
+    hiddenKey.type = 'hidden';
+    hiddenKey.name = 'section_key[]';
+    hiddenKey.value = key;
+    row.appendChild(hiddenKey);
+
+    const hiddenTitle = document.createElement('input');
+    hiddenTitle.type = 'hidden';
+    hiddenTitle.name = `section_title[${key}]`;
+    hiddenTitle.value = title;
+    row.appendChild(hiddenTitle);
+
+    list.appendChild(row);
+    updateSelectOptions();
+}
+
+function addSelectedSection() {
+    const sel = document.getElementById('addSectionSelect');
+    const key = sel.value;
+    if (!key) return;
+    const title = sel.options[sel.selectedIndex].getAttribute('data-title');
+    addSectionRow(key, title, true, 'default', '100', '100');
+    sel.value = '';
+}
+
+function addAllSections() {
+    for (const [key, title] of Object.entries(availableSections)) {
+        addSectionRow(key, title, true, 'default', '100', '100');
+    }
+}
+
+function removeSection(key) {
+    const row = document.querySelector(`.section-builder-row[data-key="${key}"]`);
+    if (row) row.remove();
+    addedKeys = addedKeys.filter(k => k !== key);
+    updateSelectOptions();
+}
+
+function updateSelectOptions() {
+    const sel = document.getElementById('addSectionSelect');
+    for (const opt of sel.options) {
+        if (opt.value === '') continue;
+        opt.disabled = addedKeys.includes(opt.value);
+    }
+}
+
+// Init SortableJS on the builder list
+document.addEventListener('DOMContentLoaded', function() {
+    const list = document.getElementById('sectionBuilderList');
+    if (list) {
+        new Sortable(list, {
+            handle: '.drag-handle',
+            animation: 150,
+            ghostClass: 'sortable-ghost',
+            onEnd: function() {
+                // Update hidden section_key[] inputs to match new order
+                const rows = list.querySelectorAll('.section-builder-row');
+                const container = list;
+                // Remove existing hidden key inputs and re-add in new order
+                rows.forEach(row => {
+                    const key = row.getAttribute('data-key');
+                    let hiddenInput = row.querySelector('input[name="section_key[]"]');
+                    if (hiddenInput) hiddenInput.remove();
+                    const newHidden = document.createElement('input');
+                    newHidden.type = 'hidden';
+                    newHidden.name = 'section_key[]';
+                    newHidden.value = key;
+                    row.appendChild(newHidden);
+                });
+            }
+        });
+    }
+});
+</script>
 @endsection

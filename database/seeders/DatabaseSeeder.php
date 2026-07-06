@@ -977,5 +977,8 @@ class DatabaseSeeder extends Seeder
 
         // === 20 PAGE BUILDER PAGES ===
         $this->call(PageSeeder::class);
+
+        // === 15 HOMEPAGE LAYOUT TEMPLATES ===
+        $this->call(HomepageTemplateSeeder::class);
     }
 }

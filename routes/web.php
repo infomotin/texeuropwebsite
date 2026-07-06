@@ -165,6 +165,7 @@ Route::prefix('admin')->group(function () {
         Route::prefix('templates')->name('admin.templates.')->group(function () {
             Route::get('/', [TemplateController::class, 'index'])->name('index');
             Route::post('/', [TemplateController::class, 'store'])->name('store');
+            Route::post('/custom', [TemplateController::class, 'storeCustom'])->name('storeCustom');
             Route::post('/{template}/activate', [TemplateController::class, 'activate'])->name('activate');
             Route::delete('/{template}', [TemplateController::class, 'destroy'])->name('destroy');
         });
