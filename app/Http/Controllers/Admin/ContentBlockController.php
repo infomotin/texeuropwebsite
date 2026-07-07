@@ -52,7 +52,10 @@ class ContentBlockController extends Controller
     public function edit(ContentBlock $content_block)
     {
         $group = $content_block->group;
-        return view('admin.content-blocks.form', compact('content_block', 'group'));
+        return view('admin.content-blocks.form', [
+            'block' => $content_block,
+            'group' => $group
+        ]);
     }
 
     public function update(Request $request, ContentBlock $content_block)
