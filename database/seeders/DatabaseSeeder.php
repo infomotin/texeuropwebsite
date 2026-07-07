@@ -1108,5 +1108,6 @@ class DatabaseSeeder extends Seeder
         $this->call(PageSeeder::class);
         $this->call(HomepageTemplateSeeder::class);
         $this->call(ContentBlockSeeder::class);
+        $this->call(GarmentPostSeeder::class);
     }
 }

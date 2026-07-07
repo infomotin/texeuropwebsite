@@ -362,5 +362,15 @@
     "why.supply_chain": "Global Supply Chain",
     "why.supply_chain_desc": "Strategic partnerships with logistics providers ensuring on-time delivery to major fashion markets across Europe, USA, and Asia.",
     "why.workforce": "Skilled Workforce",
-    "why.workforce_desc": "2,500+ trained professionals with ongoing skill development programs ensuring precision craftsmanship and operational excellence."
+    "why.workforce_desc": "2,500+ trained professionals with ongoing skill development programs ensuring precision craftsmanship and operational excellence.",
+    "content.menu.2.item_0.title": "Company Profile",
+    "content.menu.2.item_1.title": "Our Legacy",
+    "content.menu.2.item_2.title": "Sustainability Report",
+    "content.menu.2.item_3.title": "Careers Listing",
+    "content.menu.2.item_4.title": "Contact Headquarters",
+    "content.menu.3.item_0.title": "Apparel Manufacturing",
+    "content.menu.3.item_1.title": "Textiles & Spinning",
+    "content.menu.3.item_2.title": "R&D Innovation Lab",
+    "content.menu.3.item_3.title": "Wet Dyeing & Processing",
+    "content.menu.3.item_4.title": "Quality Assurance Lab"
 }
