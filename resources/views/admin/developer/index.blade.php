@@ -47,6 +47,7 @@
         <button type="button" class="tab-btn {{ $tab === 'request' ? 'active' : '' }}" onclick="switchTab('request',this)"><i class="fa-solid fa-receipt"></i> Request Logs</button>
         <button type="button" class="tab-btn {{ $tab === 'audit' ? 'active' : '' }}" onclick="switchTab('audit',this)"><i class="fa-solid fa-clock-rotate-left"></i> Audit Trail</button>
         <button type="button" class="tab-btn {{ $tab === 'security' ? 'active' : '' }}" onclick="switchTab('security',this)"><i class="fa-solid fa-shield-halved"></i> Security</button>
+        <button type="button" class="tab-btn {{ $tab === 'mail_sms' ? 'active' : '' }}" onclick="switchTab('mail_sms',this)"><i class="fa-solid fa-envelope"></i> Mail & SMS</button>
         <button type="button" class="tab-btn {{ $tab === 'version' ? 'active' : '' }}" onclick="switchTab('version',this)"><i class="fa-solid fa-code-branch"></i> Version</button>
         <button type="button" class="tab-btn {{ $tab === 'deploy' ? 'active' : '' }}" onclick="switchTab('deploy',this)"><i class="fa-solid fa-upload"></i> Deployment</button>
     </div>
@@ -337,6 +338,131 @@
 
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Security Settings</button>
             </form>
+         </div>
+
+        <!-- ======== MAIL & SMS TAB ======== -->
+        <div class="tab-content {{ $tab === 'mail_sms' ? 'active' : '' }}" id="tab-mail_sms">
+            <form action="{{ route('admin.developer.mail-sms') }}" method="POST">
+                @csrf
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px">
+                    <!-- Mail Server Configurations -->
+                    <div class="card" style="background:var(--bg-dark);border:1px solid var(--border-color);padding:20px;border-radius:8px">
+                        <h4 style="color:#fff;font-size:14px;font-weight:600;margin-bottom:16px;border-bottom:1px solid var(--border-color);padding-bottom:8px"><i class="fa-solid fa-paper-plane" style="color:var(--primary)"></i> Mail Server Configuration</h4>
+                        
+                        <div class="form-group" style="margin-bottom:12px">
+                            <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">Mail Mailer (Driver)</label>
+                            <select name="mail_mailer" class="form-control" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                                <option value="smtp" {{ ($settings['mail_mailer']->value ?? '') === 'smtp' ? 'selected' : '' }}>SMTP</option>
+                                <option value="log" {{ ($settings['mail_mailer']->value ?? 'log') === 'log' ? 'selected' : '' }}>Log (Local Debug)</option>
+                                <option value="sendmail" {{ ($settings['mail_mailer']->value ?? '') === 'sendmail' ? 'selected' : '' }}>Sendmail</option>
+                                <option value="mailgun" {{ ($settings['mail_mailer']->value ?? '') === 'mailgun' ? 'selected' : '' }}>Mailgun</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:12px">
+                            <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">SMTP Host</label>
+                            <input type="text" name="mail_host" class="form-control" value="{{ $settings['mail_host']->value ?? '127.0.0.1' }}" placeholder="smtp.mailtrap.io" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                            <div class="form-group">
+                                <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">SMTP Port</label>
+                                <input type="text" name="mail_port" class="form-control" value="{{ $settings['mail_port']->value ?? '2525' }}" placeholder="2525" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">Encryption</label>
+                                <select name="mail_encryption" class="form-control" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                                    <option value="null" {{ ($settings['mail_encryption']->value ?? 'null') === 'null' ? 'selected' : '' }}>None</option>
+                                    <option value="tls" {{ ($settings['mail_encryption']->value ?? '') === 'tls' ? 'selected' : '' }}>TLS</option>
+                                    <option value="ssl" {{ ($settings['mail_encryption']->value ?? '') === 'ssl' ? 'selected' : '' }}>SSL</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:12px">
+                            <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">SMTP Username</label>
+                            <input type="text" name="mail_username" class="form-control" value="{{ $settings['mail_username']->value ?? '' }}" placeholder="username" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:12px">
+                            <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">SMTP Password</label>
+                            <input type="password" name="mail_password" class="form-control" value="{{ $settings['mail_password']->value ?? '' }}" placeholder="••••••••••••" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:12px">
+                            <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">From Email Address</label>
+                            <input type="email" name="mail_from_address" class="form-control" value="{{ $settings['mail_from_address']->value ?? 'hello@texeurop.com' }}" placeholder="no-reply@texeurop.com" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">From Name</label>
+                            <input type="text" name="mail_from_name" class="form-control" value="{{ $settings['mail_from_name']->value ?? 'TexEurop Group' }}" placeholder="TexEurop Group" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                        </div>
+                    </div>
+
+                    <!-- SMS Gateway Configurations -->
+                    <div class="card" style="background:var(--bg-dark);border:1px solid var(--border-color);padding:20px;border-radius:8px">
+                        <h4 style="color:#fff;font-size:14px;font-weight:600;margin-bottom:16px;border-bottom:1px solid var(--border-color);padding-bottom:8px"><i class="fa-solid fa-comment-sms" style="color:var(--primary)"></i> SMS Gateway Configuration</h4>
+                        
+                        <div class="form-group" style="margin-bottom:12px">
+                            <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">SMS Gateway Provider</label>
+                            <select name="sms_gateway" id="sms_gateway_select" class="form-control" onchange="toggleSmsFields()" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                                <option value="log" {{ ($settings['sms_gateway']->value ?? 'log') === 'log' ? 'selected' : '' }}>Log Driver (Local Debug)</option>
+                                <option value="twilio" {{ ($settings['sms_gateway']->value ?? '') === 'twilio' ? 'selected' : '' }}>Twilio Global SMS</option>
+                                <option value="sslwireless" {{ ($settings['sms_gateway']->value ?? '') === 'sslwireless' ? 'selected' : '' }}>SSL Wireless (Bangladesh)</option>
+                                <option value="greenweb" {{ ($settings['sms_gateway']->value ?? '') === 'greenweb' ? 'selected' : '' }}>Greenweb SMS (Bangladesh)</option>
+                            </select>
+                        </div>
+
+                        <!-- Twilio Specific Fields -->
+                        <div id="sms_twilio_fields" class="sms-fields" style="display:none">
+                            <div class="form-group" style="margin-bottom:12px">
+                                <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">Twilio Account SID</label>
+                                <input type="text" name="sms_twilio_sid" class="form-control" value="{{ $settings['sms_twilio_sid']->value ?? '' }}" placeholder="ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                            </div>
+                            <div class="form-group" style="margin-bottom:12px">
+                                <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">Twilio Auth Token</label>
+                                <input type="password" name="sms_twilio_token" class="form-control" value="{{ $settings['sms_twilio_token']->value ?? '' }}" placeholder="••••••••••••••••••••••••••••••••" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">Twilio From Number (Sender Phone)</label>
+                                <input type="text" name="sms_twilio_from" class="form-control" value="{{ $settings['sms_twilio_from']->value ?? '' }}" placeholder="+1234567890" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                            </div>
+                        </div>
+
+                        <!-- SSL Wireless Specific Fields -->
+                        <div id="sms_sslwireless_fields" class="sms-fields" style="display:none">
+                            <div class="form-group" style="margin-bottom:12px">
+                                <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">SSL Wireless API Token</label>
+                                <input type="text" name="sms_sslwireless_token" class="form-control" value="{{ $settings['sms_sslwireless_token']->value ?? '' }}" placeholder="API Token" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                            </div>
+                            <div class="form-group" style="margin-bottom:12px">
+                                <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">SSL Wireless SID (Sender ID)</label>
+                                <input type="text" name="sms_sslwireless_sid" class="form-control" value="{{ $settings['sms_sslwireless_sid']->value ?? '' }}" placeholder="TEXEUROPLTD" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">SSL Wireless Gateway Domain URL</label>
+                                <input type="text" name="sms_sslwireless_domain" class="form-control" value="{{ $settings['sms_sslwireless_domain']->value ?? 'https://smsplus.sslwireless.com' }}" placeholder="https://smsplus.sslwireless.com" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                            </div>
+                        </div>
+
+                        <!-- Greenweb Specific Fields -->
+                        <div id="sms_greenweb_fields" class="sms-fields" style="display:none">
+                            <div class="form-group" style="margin-bottom:12px">
+                                <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">Greenweb API Token</label>
+                                <input type="text" name="sms_greenweb_token" class="form-control" value="{{ $settings['sms_greenweb_token']->value ?? '' }}" placeholder="Greenweb Token" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="display:block;margin-bottom:4px;font-size:12px;color:var(--text-muted)">Greenweb Sender ID</label>
+                                <input type="text" name="sms_greenweb_sender_id" class="form-control" value="{{ $settings['sms_greenweb_sender_id']->value ?? '' }}" placeholder="Approved Sender ID" style="width:100%;padding:8px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Mail & SMS Configuration</button>
+            </form>
         </div>
 
         <!-- ======== VERSION TAB ======== -->
@@ -455,7 +581,25 @@ function switchTab(name, btn) {
     document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
     document.getElementById('tab-' + name).classList.add('active');
     if (btn) btn.classList.add('active');
+    
+    // update hash or selection state
+    if (name === 'mail_sms') {
+        toggleSmsFields();
+    }
 }
+
+function toggleSmsFields() {
+    const val = document.getElementById('sms_gateway_select').value;
+    document.querySelectorAll('.sms-fields').forEach(el => el.style.display = 'none');
+    const target = document.getElementById('sms_' + val + '_fields');
+    if (target) {
+        target.style.display = 'block';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    toggleSmsFields();
+});
 // Activate tab from URL hash
 const hash = window.location.hash.replace('#', '');
 if (hash && document.getElementById('tab-' + hash)) {

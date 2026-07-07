@@ -31,7 +31,7 @@ class DeveloperController extends Controller
      */
     public function index(Request $request)
     {
-        $tab = $request->get('tab', 'database');
+        $tab = $request->get('tab', session('tab', 'database'));
         $settings = SiteSetting::all()->keyBy('key');
 
         // Database info
@@ -237,6 +237,35 @@ class DeveloperController extends Controller
         SiteSetting::set('security_blocked_ips', $request->input('security_blocked_ips', ''), 'security', 'textarea');
 
         return back()->with('success', 'Security settings saved.');
+    }
+
+    public function updateMailSms(Request $request)
+    {
+        $keys = [
+            'mail_mailer',
+            'mail_host',
+            'mail_port',
+            'mail_username',
+            'mail_password',
+            'mail_encryption',
+            'mail_from_address',
+            'mail_from_name',
+            'sms_gateway',
+            'sms_twilio_sid',
+            'sms_twilio_token',
+            'sms_twilio_from',
+            'sms_sslwireless_token',
+            'sms_sslwireless_domain',
+            'sms_sslwireless_sid',
+            'sms_greenweb_token',
+            'sms_greenweb_sender_id',
+        ];
+
+        foreach ($keys as $key) {
+            \App\Models\SiteSetting::set($key, $request->input($key, ''), 'mail_sms', 'text');
+        }
+
+        return back()->with('success', 'Mail and SMS configuration settings saved.')->with('tab', 'mail_sms');
     }
 
     // ---- Version Actions ----

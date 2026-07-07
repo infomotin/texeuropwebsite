@@ -187,6 +187,7 @@ Route::prefix('admin')->group(function () {
             Route::post('/backup', [\App\Http\Controllers\Admin\DeveloperController::class, 'backupDatabase'])->name('backup');
             Route::get('/backup/{filename}', [\App\Http\Controllers\Admin\DeveloperController::class, 'downloadBackup'])->name('backup-download');
             Route::post('/security', [\App\Http\Controllers\Admin\DeveloperController::class, 'updateSecurity'])->name('security');
+            Route::post('/mail-sms', [\App\Http\Controllers\Admin\DeveloperController::class, 'updateMailSms'])->name('mail-sms');
             Route::post('/version', [\App\Http\Controllers\Admin\DeveloperController::class, 'updateVersion'])->name('version');
             Route::post('/maintenance', [\App\Http\Controllers\Admin\DeveloperController::class, 'toggleMaintenance'])->name('maintenance');
             Route::post('/deploy-export', [\App\Http\Controllers\Admin\DeveloperController::class, 'exportDeployment'])->name('deploy-export');

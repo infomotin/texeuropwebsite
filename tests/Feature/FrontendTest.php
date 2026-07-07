@@ -21,13 +21,18 @@ class FrontendTest extends TestCase
     {
         parent::setUp();
 
-        // Seed contact configs
-        ContactConfig::create([
-            'title' => 'TexEurop Headquarters',
-            'address' => 'Uttara, Dhaka, Bangladesh',
-            'phone' => '+880 2 8932456',
-            'email' => 'info@texeurop.com'
-        ]);
+        // Run default database seeders
+        $this->seed();
+
+        // Seed contact configs if not already done (prevent duplicate if seeded)
+        if (!ContactConfig::exists()) {
+            ContactConfig::create([
+                'title' => 'TexEurop Headquarters',
+                'address' => 'Uttara, Dhaka, Bangladesh',
+                'phone' => '+880 2 8932456',
+                'email' => 'info@texeurop.com'
+            ]);
+        }
     }
 
     /**
