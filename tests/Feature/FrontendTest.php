@@ -57,6 +57,8 @@ class FrontendTest extends TestCase
 
     public function test_contact_submission_saves_in_database(): void
     {
+        \Illuminate\Support\Facades\Mail::fake();
+
         $response = $this->post(route('site.contact.submit'), [
             'name' => 'Jane Client',
             'email' => 'jane@buyer.com',
@@ -72,6 +74,8 @@ class FrontendTest extends TestCase
             'email' => 'jane@buyer.com',
             'status' => 'unread',
         ]);
+
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\ContactAcknowledgmentMail::class);
     }
 
     /**
@@ -79,6 +83,8 @@ class FrontendTest extends TestCase
      */
     public function test_newsletter_subscription_saves_email(): void
     {
+        \Illuminate\Support\Facades\Mail::fake();
+
         $response = $this->post(route('site.subscribe'), [
             'email' => 'subscriber@test.com',
         ]);
@@ -90,6 +96,8 @@ class FrontendTest extends TestCase
             'email' => 'subscriber@test.com',
             'status' => 'subscribed',
         ]);
+
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\WelcomeSubscriberMail::class);
     }
 
     /**

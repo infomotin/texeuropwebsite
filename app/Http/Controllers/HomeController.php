@@ -147,13 +147,19 @@ class HomeController extends Controller
             'message' => 'required|string|max:5000',
         ]);
 
-        ContactSubmission::create([
+        $submission = ContactSubmission::create([
             'name' => $request->name,
             'email' => $request->email,
             'subject' => $request->subject ?: 'General Inquiry',
             'message' => $request->message,
             'status' => 'unread',
         ]);
+
+        try {
+            \Illuminate\Support\Facades\Mail::to($submission->email)->send(new \App\Mail\ContactAcknowledgmentMail($submission));
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::warning("Failed to send contact acknowledgment email to {$submission->email}: " . $e->getMessage());
+        }
 
         return back()->with('success', 'Thank you! Your message has been sent to our representatives.');
     }
@@ -169,10 +175,16 @@ class HomeController extends Controller
             'email.unique' => 'This email address is already subscribed to our newsletter.'
         ]);
 
-        Subscriber::create([
+        $subscriber = Subscriber::create([
             'email' => $request->email,
             'status' => 'subscribed',
         ]);
+
+        try {
+            \Illuminate\Support\Facades\Mail::to($subscriber->email)->send(new \App\Mail\WelcomeSubscriberMail($subscriber->email));
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::warning("Failed to send welcome subscriber email to {$subscriber->email}: " . $e->getMessage());
+        }
 
         return back()->with('success', 'Subscription successful! Thank you for subscribing.');
     }

@@ -425,6 +425,53 @@ class CrudController extends Controller
     }
 
     /**
+     * Send email to selected or all subscribers/contact senders.
+     */
+    public function sendEmail(Request $request, string $module)
+    {
+        $request->validate([
+            'recipients_type' => 'required|in:selected,all',
+            'emails' => 'nullable|array',
+            'emails.*' => 'email',
+            'subject' => 'required|string|max:255',
+            'message' => 'required|string',
+        ]);
+
+        $subject = $request->input('subject');
+        $body = $request->input('message');
+        $recipients = [];
+
+        if ($request->input('recipients_type') === 'all') {
+            $config = $this->getModuleConfig($module);
+            $modelClass = $config['model'];
+            
+            if ($module === 'subscribers') {
+                $recipients = $modelClass::where('status', 'subscribed')->pluck('email')->toArray();
+            } else {
+                $recipients = $modelClass::pluck('email')->unique()->toArray();
+            }
+        } else {
+            $recipients = $request->input('emails', []);
+        }
+
+        if (empty($recipients)) {
+            return back()->with('error', 'No recipients selected or found.');
+        }
+
+        $sentCount = 0;
+        foreach ($recipients as $recipient) {
+            try {
+                \Illuminate\Support\Facades\Mail::to($recipient)->send(new \App\Mail\ManualBulkMail($subject, $body));
+                $sentCount++;
+            } catch (\Exception $e) {
+                \Illuminate\Support\Facades\Log::warning("Failed to send manual bulk mail to {$recipient}: " . $e->getMessage());
+            }
+        }
+
+        return back()->with('success', "Email successfully sent to {$sentCount} recipient(s).");
+    }
+
+    /**
      * Delete record.
      */
     public function destroy(string $module, $id)

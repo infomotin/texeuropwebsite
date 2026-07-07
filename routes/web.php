@@ -226,6 +226,7 @@ Route::prefix('admin')->group(function () {
         // AuthorizePermission middleware dynamically parses module name and method
         Route::prefix('crud/{module}')->name('admin.crud.')->middleware('permission:dynamic')->group(function () {
             Route::get('/', [CrudController::class, 'index'])->name('index');
+            Route::post('/send-email', [CrudController::class, 'sendEmail'])->name('send_email');
             Route::get('/create', [CrudController::class, 'create'])->name('create');
             Route::post('/', [CrudController::class, 'store'])->name('store');
             Route::get('/{id}/edit', [CrudController::class, 'edit'])->name('edit');
