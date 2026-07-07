@@ -29,7 +29,7 @@
                     <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
                     <div class="contact-item-details">
                         <h4>{{ __('contact_page.office_address') }}</h4>
-                        <p>{{ $contact ? $contact->address : 'Plot 12, Sector 3, Uttara, Dhaka-1230, Bangladesh' }}</p>
+                        <p>{{ $siteBasic['contact_address'] ?: ($contact ? $contact->address : 'Plot 22-25, Adamjee Export Processing Zone, Siddhirganj, Narayanganj-1431, Dhaka, Bangladesh') }}</p>
                     </div>
                 </div>
 
@@ -37,7 +37,7 @@
                     <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
                     <div class="contact-item-details">
                         <h4>{{ __('contact_page.phone') }}</h4>
-                        <p>{{ $contact ? $contact->phone : '+880 2 8932456' }}</p>
+                        <p>{{ $siteBasic['contact_phone'] ?: ($contact ? $contact->phone : '+880 2 8932456') }}</p>
                     </div>
                 </div>
 
@@ -45,7 +45,7 @@
                     <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
                     <div class="contact-item-details">
                         <h4>{{ __('contact_page.email') }}</h4>
-                        <p>{{ $contact ? $contact->email : 'info@texeurop.com' }}</p>
+                        <p>{{ $siteBasic['contact_email'] ?: ($contact ? $contact->email : 'info@texeurop.com') }}</p>
                     </div>
                 </div>
 
@@ -57,7 +57,11 @@
                     </div>
                 </div>
 
-                @if($contact && $contact->map_iframe)
+                @if(!empty($siteBasic['google_map_embed']))
+                    <div style="border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+                        {!! $siteBasic['google_map_embed'] !!}
+                    </div>
+                @elseif($contact && $contact->map_iframe)
                     <div style="border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
                         {!! $contact->map_iframe !!}
                     </div>

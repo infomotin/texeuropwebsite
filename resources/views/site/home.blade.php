@@ -126,7 +126,7 @@
                     $thumbUrl = $firstVid && $firstVid->thumbnail_path ? asset('storage/' . $firstVid->thumbnail_path) : ($youtubeId ? "https://img.youtube.com/vi/{$youtubeId}/maxresdefault.jpg" : 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=800');
                     $videoLink = $firstVid ? $firstVid->video_url : 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
                 @endphp
-                <img src="{{ $thumbUrl }}" alt="TexEurop Factory Tour" style="width: 100%; display: block;">
+                <img src="{{ $thumbUrl }}" alt="{{ $siteBasic['website_name'] }} Factory Tour" style="width: 100%; display: block;">
                 <a href="{{ $videoLink }}" target="_blank" class="video-play-btn">
                     <i class="fa-solid fa-play"></i>
                 </a>

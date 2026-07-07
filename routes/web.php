@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\TemplateController;
 use App\Http\Controllers\Admin\TranslationController;
 use App\Http\Controllers\Admin\ContentBlockController;
 use App\Http\Controllers\Admin\OptimizationController;
+use App\Http\Controllers\Admin\BasicSettingsController;
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
@@ -178,6 +179,13 @@ Route::prefix('admin')->group(function () {
             Route::post('/update', [OptimizationController::class, 'update'])->name('update');
             Route::post('/scan', [OptimizationController::class, 'scanAll'])->name('scan');
             Route::get('/reset', [OptimizationController::class, 'reset'])->name('reset');
+        });
+
+        // 11c. Website Basic Settings
+        Route::prefix('basic-settings')->name('admin.basic-settings.')->group(function () {
+            Route::get('/', [BasicSettingsController::class, 'index'])->name('index');
+            Route::put('/', [BasicSettingsController::class, 'update'])->name('update');
+            Route::get('/reset-logo/{type}', [BasicSettingsController::class, 'resetLogo'])->name('reset-logo');
         });
 
         // 11c. Developer Dashboard

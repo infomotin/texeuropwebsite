@@ -51,6 +51,24 @@ class SiteSettingsServiceProvider extends ServiceProvider
                 'hero_height' => $hasTable ? SiteSetting::get('hero_height', '600') : '600',
                 'section_spacing' => $hasTable ? SiteSetting::get('section_spacing', '100') : '100',
             ]);
+
+            // Website basic settings (company identity, contact, branding)
+            $view->with('siteBasic', [
+                'website_name' => $hasTable ? SiteSetting::get('website_name', 'TexEurop') : 'TexEurop',
+                'website_tagline' => $hasTable ? SiteSetting::get('website_tagline', 'Global Textile & Apparel') : 'Global Textile & Apparel',
+                'industry_name' => $hasTable ? SiteSetting::get('industry_name', '') : '',
+                'motto' => $hasTable ? SiteSetting::get('motto', '') : '',
+                'company_description' => $hasTable ? SiteSetting::get('company_description', '') : '',
+                'logo' => $hasTable ? SiteSetting::get('logo', '') : '',
+                'footer_logo' => $hasTable ? SiteSetting::get('footer_logo', '') : '',
+                'favicon' => $hasTable ? SiteSetting::get('favicon', '') : '',
+                'contact_phone' => $hasTable ? SiteSetting::get('contact_phone', '') : '',
+                'contact_email' => $hasTable ? SiteSetting::get('contact_email', '') : '',
+                'contact_address' => $hasTable ? SiteSetting::get('contact_address', '') : '',
+                'google_map_address' => $hasTable ? SiteSetting::get('google_map_address', '') : '',
+                'google_map_embed' => $hasTable ? SiteSetting::get('google_map_embed', '') : '',
+                'copyright_text' => $hasTable ? SiteSetting::get('copyright_text', 'TexEurop Ltd.') : 'TexEurop Ltd.',
+            ]);
         });
 
         // Dynamically override mail configuration at runtime if table exists

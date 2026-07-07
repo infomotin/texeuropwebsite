@@ -22,7 +22,7 @@
             <div class="about-content">
                 <div class="section-label">{{ __('sustainability_page.vision_label') }}</div>
                 <h2>{{ __('sustainability_page.vision_heading') }}</h2>
-                <p>At TexEurop, sustainability is not just a policy — it is the foundation of everything we do. As a vertically integrated textile manufacturer in Bangladesh, we recognize our responsibility to protect the environment while delivering world-class garments.</p>
+                <p>At {{ $siteBasic['website_name'] ?: 'TexEurop' }}, sustainability is not just a policy — it is the foundation of everything we do. As a vertically integrated textile manufacturer in Bangladesh, we recognize our responsibility to protect the environment while delivering world-class garments.</p>
                 <p>Our sustainability strategy encompasses water conservation, renewable energy, waste reduction, chemical management, and community development across all our manufacturing facilities.</p>
 
                 <div class="about-features">
@@ -188,7 +188,7 @@
 <section class="section-dark section" style="text-align: center;">
     <div class="container">
         <h2 style="font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 20px;">Partner With Us for Sustainable Fashion</h2>
-        <p style="font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">Join leading global brands who choose TexEurop for responsible, sustainable, and premium quality garment manufacturing.</p>
+        <p style="font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">Join leading global brands who choose {{ $siteBasic['website_name'] ?: 'TexEurop' }} for responsible, sustainable, and premium quality garment manufacturing.</p>
         <a href="/contact" class="btn btn-primary">{{ __('cta.get_in_touch') }}</a>
     </div>
 </section>

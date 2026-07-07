@@ -18,7 +18,7 @@
 <!-- Catalog Logo Banner -->
 <section class="section" style="padding-bottom: 0;">
     <div class="container" style="text-align: center;">
-        <img src="https://urmigroup.com/wp-content/uploads/2019/12/URMI-CATATLOG-e1577788491959.jpg" alt="TexEurop Catalog" style="max-width: 500px; width: 100%; height: auto;">
+        <img src="https://urmigroup.com/wp-content/uploads/2019/12/URMI-CATATLOG-e1577788491959.jpg" alt="{{ $siteBasic['website_name'] ?: 'TexEurop' }} Catalog" style="max-width: 500px; width: 100%; height: auto;">
     </div>
 </section>
 

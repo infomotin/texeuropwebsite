@@ -82,6 +82,9 @@
 
                 <!-- Group 3: Design & Layout -->
                 <div class="menu-section" style="margin-top: 15px;">Appearance</div>
+                <a href="{{ route('admin.basic-settings.index') }}" class="menu-item {{ Route::is('admin.basic-settings.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-globe"></i> Website Setup
+                </a>
                 @if(Auth::user()->hasPermission('view-sliders'))
                 <a href="{{ route('admin.crud.index', 'sliders') }}" class="menu-item {{ request()->is('admin/crud/sliders*') ? 'active' : '' }}">
                     <i class="fa-solid fa-images"></i> Sliders Carousel

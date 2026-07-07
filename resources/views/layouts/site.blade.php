@@ -3,9 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', __('nav.home')) | TexEurop</title>
+    <title>@yield('title', __('nav.home')) | {{ $siteBasic['website_name'] }}</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+    @if(!empty($siteBasic['favicon']))
+        <link rel="icon" type="image/x-icon" href="{{ asset('storage/' . $siteBasic['favicon']) }}">
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .lang-bar { position: fixed; top: 50%; right: 0; transform: translateY(-50%); z-index: 9999; display: flex; flex-direction: column; border-radius: 8px 0 0 8px; overflow: hidden; box-shadow: -2px 0 12px rgba(0,0,0,0.15); }
@@ -46,9 +49,9 @@
     <div class="top-bar">
         <div class="container">
             <div class="top-bar-left">
-                <span><i class="fa-solid fa-phone"></i> {{ $contactInfo ? $contactInfo->phone : '+880 2-XXXXXXX' }}</span>
-                <span><i class="fa-solid fa-envelope"></i> {{ $contactInfo ? $contactInfo->email : 'info@texeurop.com' }}</span>
-                <span><i class="fa-solid fa-location-dot"></i> {{ $contactInfo ? $contactInfo->address : __('footer.headquarters') }}</span>
+                <span><i class="fa-solid fa-phone"></i> {{ $siteBasic['contact_phone'] ?: ($contactInfo ? $contactInfo->phone : '+880 2 8932456') }}</span>
+                <span><i class="fa-solid fa-envelope"></i> {{ $siteBasic['contact_email'] ?: ($contactInfo ? $contactInfo->email : 'info@texeurop.com') }}</span>
+                <span><i class="fa-solid fa-location-dot"></i> {{ $siteBasic['contact_address'] ?: ($contactInfo ? $contactInfo->address : 'Dhaka, Bangladesh') }}</span>
             </div>
             <div class="top-bar-right">
                 @if($footerConfig && !empty($footerConfig->content_json['facebook_link']))
@@ -81,10 +84,25 @@
     <!-- Primary Navigation -->
     <header class="site-header">
         <div class="header-container">
-            <a href="/" class="logo">
+            <a href="/" class="logo" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                @if(!empty($siteBasic['logo']))
+                    <img src="{{ asset('storage/' . $siteBasic['logo']) }}" alt="{{ $siteBasic['website_name'] }}" style="height: 45px; max-width: 150px; object-fit: contain;">
+                @endif
                 <div>
-                    <div class="logo-text">TEX<span>EUROP</span></div>
-                    <div style="font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: -2px;">{{ __('topbar.logo_subtitle') }}</div>
+                    <div class="logo-text" style="font-size: 24px; line-height: 1.2; display: inline-block;">
+                        @if(!empty($siteBasic['website_name']))
+                            @php
+                                $name = $siteBasic['website_name'];
+                                $parts = explode(' ', $name, 2);
+                                $firstPart = $parts[0] ?? 'TEX';
+                                $secondPart = $parts[1] ?? 'EUROP';
+                            @endphp
+                            {{ $firstPart }}@if($secondPart)<span style="color: var(--accent);"> {{ $secondPart }}</span>@endif
+                        @else
+                            TEX<span style="color: var(--accent);">EUROP</span>
+                        @endif
+                    </div>
+                    <div style="font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 1px;">{{ $siteBasic['website_tagline'] ?: __('topbar.logo_subtitle') }}</div>
                 </div>
             </a>
 
@@ -157,8 +175,11 @@
             <div class="footer-grid">
                 <!-- About Column -->
                 <div class="footer-column footer-about">
-                    <h4>{{ __('footer.about_title') }}</h4>
-                    <p>{{ __('footer.about_text') }}</p>
+                    <h4>{{ $siteBasic['website_name'] ?: __('footer.about_title') }}</h4>
+                    <p>{{ $siteBasic['company_description'] ?: __('footer.about_text') }}</p>
+                    @if(!empty($siteBasic['footer_logo']))
+                        <img src="{{ asset('storage/' . $siteBasic['footer_logo']) }}" alt="{{ $siteBasic['website_name'] }}" style="height: 30px; max-width: 120px; object-fit: contain; margin-top: 10px;">
+                    @endif
                     <div class="social-links">
                         @if($footerConfig && !empty($footerConfig->content_json['facebook_link']))
                             <a href="{{ $footerConfig->content_json['facebook_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
@@ -189,23 +210,23 @@
                 <div class="footer-column">
                     <h4>{{ __('footer.headquarters') }}</h4>
                     <ul class="footer-links">
-                        @if($contactInfo)
-                            <li style="display: flex; gap: 10px; align-items: flex-start;">
-                                <i class="fa-solid fa-location-dot" style="color: var(--accent); margin-top: 4px;"></i>
-                                <span>{{ $contactInfo->address }}</span>
-                            </li>
-                            <li style="display: flex; gap: 10px; align-items: center;">
-                                <i class="fa-solid fa-phone" style="color: var(--accent);"></i>
-                                <span>{{ $contactInfo->phone }}</span>
-                            </li>
-                            <li style="display: flex; gap: 10px; align-items: center;">
-                                <i class="fa-solid fa-envelope" style="color: var(--accent);"></i>
-                                <span>{{ $contactInfo->email }}</span>
-                            </li>
-                        @else
-                            <li>Uttara, Dhaka, Bangladesh</li>
-                            <li>info@texeurop.com</li>
-                        @endif
+                        @php
+                            $address = $siteBasic['contact_address'] ?: ($contactInfo ? $contactInfo->address : 'Plot 22-25, Adamjee Export Processing Zone, Siddhirganj, Narayanganj-1431, Dhaka, Bangladesh');
+                            $phone = $siteBasic['contact_phone'] ?: ($contactInfo ? $contactInfo->phone : '+880 2 8932456');
+                            $email = $siteBasic['contact_email'] ?: ($contactInfo ? $contactInfo->email : 'info@texeurop.com');
+                        @endphp
+                        <li style="display: flex; gap: 10px; align-items: flex-start;">
+                            <i class="fa-solid fa-location-dot" style="color: var(--accent); margin-top: 4px;"></i>
+                            <span>{{ $address }}</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: center;">
+                            <i class="fa-solid fa-phone" style="color: var(--accent);"></i>
+                            <span>{{ $phone }}</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; align-items: center;">
+                            <i class="fa-solid fa-envelope" style="color: var(--accent);"></i>
+                            <span>{{ $email }}</span>
+                        </li>
                     </ul>
                 </div>
 
@@ -227,7 +248,7 @@
             <!-- Footer Bottom -->
             <div class="footer-bottom">
                 <div>
-                    {{ $footerConfig ? ($footerConfig->content_json['copyright'] ?? '') : '© ' . date('Y') . ' TexEurop Ltd. ' . __('footer.all_rights') }}
+                    {{ $footerConfig ? ($footerConfig->content_json['copyright'] ?? '') : '© ' . date('Y') . ' ' . ($siteBasic['copyright_text'] ?: 'TexEurop Ltd.') . ' ' . __('footer.all_rights') }}
                 </div>
                 <div>
                     <a href="/admin/login">{{ __('nav.admin') }}</a>
