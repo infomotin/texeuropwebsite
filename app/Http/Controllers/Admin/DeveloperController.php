@@ -62,7 +62,7 @@ class DeveloperController extends Controller
             ->take(100)
             ->get();
 
-        // Request logs from file
+        // Request logs from file (paginated)
         $requestLogs = $this->getRequestLogs();
 
         // Security settings
@@ -85,6 +85,13 @@ class DeveloperController extends Controller
         $deploymentService = app(DeploymentService::class);
         $changedFiles = $deploymentService->getChangedFiles('HEAD');
 
+        // Seeders list
+        $seeders = $this->getSeedersList();
+
+        // MySQL status
+        $mysqlStatus = $this->getMysqlStatus();
+        $runningQueries = $this->getRunningQueries();
+
         return view('admin.developer.index', compact(
             'tab', 'settings',
             'dbTables', 'dbSize', 'pendingMigrations',
@@ -92,7 +99,8 @@ class DeveloperController extends Controller
             'captchaEnabled', 'twoFactorEnabled', 'honeypotEnabled',
             'ipBlockingEnabled', 'macBindingEnabled', 'requestLoggingEnabled',
             'securityHeadersEnabled', 'cspEnabled',
-            'blockedIps', 'appVersion', 'siteMaintenance', 'changedFiles'
+            'blockedIps', 'appVersion', 'siteMaintenance', 'changedFiles',
+            'seeders', 'mysqlStatus', 'runningQueries'
         ));
     }
 
@@ -307,7 +315,259 @@ class DeveloperController extends Controller
         }
     }
 
+    // ---- Database Table Data (Inline CRUD) ----
+
+    public function showTable(Request $request, string $tableName)
+    {
+        // Validate table exists
+        $tables = DB::select('SHOW TABLES');
+        $dbName = config('database.connections.mysql.database');
+        $key = 'Tables_in_' . $dbName;
+        $validTables = array_map(fn($t) => $t->$key, $tables);
+
+        if (!in_array($tableName, $validTables)) {
+            return back()->with('error', 'Table not found.');
+        }
+
+        $columns = Schema::getColumnListing($tableName);
+        $primaryKey = $this->getPrimaryKey($tableName);
+
+        $page = $request->get('page', 1);
+        $perPage = 20;
+        $total = DB::table($tableName)->count();
+        $rows = DB::table($tableName)->orderBy($primaryKey ?? $columns[0])->skip(($page - 1) * $perPage)->take($perPage)->get();
+        $totalPages = ceil($total / $perPage);
+
+        return view('admin.developer.table-data', compact(
+            'tableName', 'columns', 'rows', 'primaryKey', 'total', 'perPage', 'page', 'totalPages', 'validTables'
+        ));
+    }
+
+    public function updateRow(Request $request, string $tableName, $id)
+    {
+        $columns = Schema::getColumnListing($tableName);
+        $primaryKey = $this->getPrimaryKey($tableName);
+
+        $data = $request->only($columns);
+        // Remove primary key from update data
+        if ($primaryKey) {
+            unset($data[$primaryKey]);
+        }
+
+        DB::table($tableName)->where($primaryKey, $id)->update($data);
+
+        return back()->with('success', "Row #{$id} updated successfully.");
+    }
+
+    public function insertRow(Request $request, string $tableName)
+    {
+        $columns = Schema::getColumnListing($tableName);
+        $data = $request->only($columns);
+
+        // Remove empty values
+        $data = array_filter($data, fn($v) => $v !== null && $v !== '');
+
+        DB::table($tableName)->insert($data);
+
+        return back()->with('success', 'Row inserted successfully.');
+    }
+
+    public function deleteRow(string $tableName, $id)
+    {
+        $primaryKey = $this->getPrimaryKey($tableName);
+        DB::table($tableName)->where($primaryKey, $id)->delete();
+
+        return back()->with('success', "Row #{$id} deleted successfully.");
+    }
+
+    // ---- Seeder Management ----
+
+    public function runSpecificSeeder(Request $request)
+    {
+        $request->validate([
+            'seeder_class' => 'required|string',
+        ]);
+
+        $seederClass = $request->input('seeder_class');
+        $fullClass = "Database\\Seeders\\{$seederClass}";
+
+        if (!class_exists($fullClass)) {
+            return back()->with('error', "Seeder class {$seederClass} not found.");
+        }
+
+        try {
+            Artisan::call('db:seed', ['--class' => $seederClass, '--force' => true]);
+            $output = Artisan::output();
+            return back()->with('success', "Seeder {$seederClass} executed successfully. " . $output);
+        } catch (\Exception $e) {
+            return back()->with('error', 'Seeding failed: ' . $e->getMessage());
+        }
+    }
+
+    // ---- MySQL Status & Optimization ----
+
+    public function mysqlStatusPage()
+    {
+        return view('admin.developer.mysql-status', [
+            'mysqlStatus' => $this->getMysqlStatus(),
+            'runningQueries' => $this->getRunningQueries(),
+            'tableStatus' => $this->getTableStatus(),
+        ]);
+    }
+
+    public function optimizeTable(Request $request)
+    {
+        $table = $request->input('table');
+        try {
+            DB::statement("OPTIMIZE TABLE `{$table}`");
+            return back()->with('success', "Table {$table} optimized successfully.");
+        } catch (\Exception $e) {
+            return back()->with('error', 'Optimize failed: ' . $e->getMessage());
+        }
+    }
+
+    public function optimizeAllTables()
+    {
+        $tables = DB::select('SHOW TABLES');
+        $dbName = config('database.connections.mysql.database');
+        $key = 'Tables_in_' . $dbName;
+        $optimized = 0;
+
+        foreach ($tables as $table) {
+            try {
+                DB::statement("OPTIMIZE TABLE `{$table->$key}`");
+                $optimized++;
+            } catch (\Exception $e) {
+                continue;
+            }
+        }
+
+        return back()->with('success', "{$optimized} tables optimized successfully.");
+    }
+
+    public function killQuery(Request $request)
+    {
+        $processId = $request->input('process_id');
+        try {
+            DB::statement("KILL {$processId}");
+            return back()->with('success', "Query process #{$processId} killed.");
+        } catch (\Exception $e) {
+            return back()->with('error', 'Failed to kill query: ' . $e->getMessage());
+        }
+    }
+
     // ---- Private helpers ----
+
+    private function getPrimaryKey(string $tableName): ?string
+    {
+        try {
+            $indexes = DB::select("SHOW INDEX FROM `{$tableName}` WHERE Key_name = 'PRIMARY'");
+            return $indexes[0]->Column_name ?? null;
+        } catch (\Exception $e) {
+            return null;
+        }
+    }
+
+    private function getSeedersList(): array
+    {
+        $seedersPath = database_path('seeders');
+        $files = File::files($seedersPath);
+        $seeders = [];
+
+        foreach ($files as $file) {
+            if ($file->getExtension() !== 'php') continue;
+            $content = file_get_contents($file->getPathname());
+            if (preg_match('/class\s+(\w+)\s+extends\s+Seeder/', $content, $matches)) {
+                $className = $matches[1];
+                $seeders[] = [
+                    'class' => $className,
+                    'file' => $file->getFilename(),
+                    'name' => ucwords(str_replace(['Seeder', '_'], ['', ' '], $className)),
+                ];
+            }
+        }
+
+        return $seeders;
+    }
+
+    private function getMysqlStatus(): array
+    {
+        try {
+            $status = [];
+            $rows = DB::select('SHOW GLOBAL STATUS');
+            foreach ($rows as $row) {
+                $status[$row->Variable_name] = $row->Value;
+            }
+
+            $variables = [];
+            $varRows = DB::select('SHOW GLOBAL VARIABLES');
+            foreach ($varRows as $row) {
+                $variables[$row->Variable_name] = $row->Value;
+            }
+
+            return [
+                'status' => $status,
+                'variables' => $variables,
+                'uptime' => $status['Uptime'] ?? 0,
+                'threads_connected' => $status['Threads_connected'] ?? 0,
+                'threads_running' => $status['Threads_running'] ?? 0,
+                'queries_per_second' => isset($status['Questions']) && isset($status['Uptime']) ? round($status['Questions'] / $status['Uptime'], 2) : 0,
+                'total_queries' => $status['Questions'] ?? 0,
+                'slow_queries' => $status['Slow_queries'] ?? 0,
+                'bytes_received' => $status['Bytes_received'] ?? 0,
+                'bytes_sent' => $status['Bytes_sent'] ?? 0,
+                'innodb_buffer_pool_size' => $variables['innodb_buffer_pool_size'] ?? 0,
+                'max_connections' => $variables['max_connections'] ?? 0,
+                'open_tables' => $status['Open_tables'] ?? 0,
+                'table_locks_waited' => $status['Table_locks_waited'] ?? 0,
+            ];
+        } catch (\Exception $e) {
+            return [];
+        }
+    }
+
+    private function getRunningQueries(): array
+    {
+        try {
+            $queries = DB::select('SHOW PROCESSLIST');
+            return array_map(fn($q) => [
+                'id' => $q->Id,
+                'user' => $q->User,
+                'host' => $q->Host,
+                'db' => $q->db ?? '—',
+                'command' => $q->Command,
+                'time' => $q->Time,
+                'state' => $q->State ?? '—',
+                'info' => $q->Info ?? '—',
+            ], $queries);
+        } catch (\Exception $e) {
+            return [];
+        }
+    }
+
+    private function getTableStatus(): array
+    {
+        try {
+            $tables = DB::select('SHOW TABLE STATUS');
+            $result = [];
+            foreach ($tables as $table) {
+                $result[] = [
+                    'name' => $table->Name,
+                    'engine' => $table->Engine ?? '?',
+                    'rows' => $table->Rows ?? 0,
+                    'data_size' => round(($table->Data_length) / 1024 / 1024, 2),
+                    'index_size' => round(($table->Index_length) / 1024 / 1024, 2),
+                    'total_size' => round(($table->Data_length + $table->Index_length) / 1024 / 1024, 2),
+                    'fragmented' => $table->Data_free > 0 ? round($table->Data_free / 1024 / 1024, 2) : 0,
+                    'auto_increment' => $table->Auto_increment ?? '—',
+                    'collation' => $table->Collation ?? '?',
+                ];
+            }
+            return $result;
+        } catch (\Exception $e) {
+            return [];
+        }
+    }
 
     private function getPendingMigrations(): array
     {
@@ -330,24 +590,41 @@ class DeveloperController extends Controller
 
     private function getRequestLogs(): array
     {
-        $logFile = storage_path('logs/request.log');
-        if (!file_exists($logFile)) {
+        $logDir = storage_path('logs');
+        $logs = [];
+
+        // Find all request log files (request.log, request-*.log)
+        $files = glob($logDir . '/request*.log');
+        if (empty($files)) {
             return [];
         }
 
+        // Sort by modification time descending
+        usort($files, fn($a, $b) => filemtime($b) - filemtime($a));
+
+        // Read from the most recent file
+        $logFile = $files[0];
         $lines = file($logFile);
         $total = count($lines);
-        // Get last 100 lines
-        $lines = array_slice($lines, max(0, $total - 100));
+        // Get last 200 lines
+        $lines = array_slice($lines, max(0, $total - 200));
 
-        $logs = [];
         foreach ($lines as $line) {
-            $data = json_decode($line, true);
-            if ($data) {
-                $logs[] = $data;
-            } else {
-                $logs[] = ['raw' => trim($line)];
+            $line = trim($line);
+            if (empty($line)) continue;
+
+            // Strip the Monolog timestamp prefix: [2026-07-07 09:43:08] local.INFO:
+            $jsonStart = strpos($line, '{');
+            if ($jsonStart !== false) {
+                $jsonPart = substr($line, $jsonStart);
+                $data = json_decode($jsonPart, true);
+                if ($data) {
+                    $logs[] = $data;
+                    continue;
+                }
             }
+
+            $logs[] = ['raw' => $line];
         }
 
         return array_reverse($logs);

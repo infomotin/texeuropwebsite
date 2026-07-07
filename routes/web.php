@@ -201,6 +201,21 @@ Route::prefix('admin')->group(function () {
             Route::post('/version', [\App\Http\Controllers\Admin\DeveloperController::class, 'updateVersion'])->name('version');
             Route::post('/maintenance', [\App\Http\Controllers\Admin\DeveloperController::class, 'toggleMaintenance'])->name('maintenance');
             Route::post('/deploy-export', [\App\Http\Controllers\Admin\DeveloperController::class, 'exportDeployment'])->name('deploy-export');
+
+            // Database Table Data (Inline CRUD)
+            Route::get('/table/{tableName}', [\App\Http\Controllers\Admin\DeveloperController::class, 'showTable'])->name('show-table');
+            Route::post('/table/{tableName}/update/{id}', [\App\Http\Controllers\Admin\DeveloperController::class, 'updateRow'])->name('update-row');
+            Route::post('/table/{tableName}/insert', [\App\Http\Controllers\Admin\DeveloperController::class, 'insertRow'])->name('insert-row');
+            Route::post('/table/{tableName}/delete/{id}', [\App\Http\Controllers\Admin\DeveloperController::class, 'deleteRow'])->name('delete-row');
+
+            // Seeder Management
+            Route::post('/run-seeder', [\App\Http\Controllers\Admin\DeveloperController::class, 'runSpecificSeeder'])->name('run-seeder');
+
+            // MySQL Status & Optimization
+            Route::get('/mysql-status', [\App\Http\Controllers\Admin\DeveloperController::class, 'mysqlStatusPage'])->name('mysql-status');
+            Route::post('/optimize-table', [\App\Http\Controllers\Admin\DeveloperController::class, 'optimizeTable'])->name('optimize-table');
+            Route::post('/optimize-all', [\App\Http\Controllers\Admin\DeveloperController::class, 'optimizeAllTables'])->name('optimize-all');
+            Route::post('/kill-query', [\App\Http\Controllers\Admin\DeveloperController::class, 'killQuery'])->name('kill-query');
         });
 
         // 12. Homepage Templates

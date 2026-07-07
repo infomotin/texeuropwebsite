@@ -43,8 +43,10 @@
 <div class="card" style="margin-bottom:24px">
     <div style="display:flex;gap:0;border-bottom:1px solid var(--border-color);padding:0 16px;overflow-x:auto">
         <button type="button" class="tab-btn {{ $tab === 'database' ? 'active' : '' }}" onclick="switchTab('database',this)"><i class="fa-solid fa-database"></i> Database</button>
-        <button type="button" class="tab-btn {{ $tab === 'backup' ? 'active' : '' }}" onclick="switchTab('backup',this)"><i class="fa-solid fa-hard-drive"></i> Backup</button>
+        <button type="button" class="tab-btn {{ $tab === 'seeder' ? 'active' : '' }}" onclick="switchTab('seeder',this)"><i class="fa-solid fa-seedling"></i> Seeder</button>
         <button type="button" class="tab-btn {{ $tab === 'request' ? 'active' : '' }}" onclick="switchTab('request',this)"><i class="fa-solid fa-receipt"></i> Request Logs</button>
+        <button type="button" class="tab-btn {{ $tab === 'mysql' ? 'active' : '' }}" onclick="switchTab('mysql',this)"><i class="fa-solid fa-server"></i> MySQL Status</button>
+        <button type="button" class="tab-btn {{ $tab === 'backup' ? 'active' : '' }}" onclick="switchTab('backup',this)"><i class="fa-solid fa-hard-drive"></i> Backup</button>
         <button type="button" class="tab-btn {{ $tab === 'audit' ? 'active' : '' }}" onclick="switchTab('audit',this)"><i class="fa-solid fa-clock-rotate-left"></i> Audit Trail</button>
         <button type="button" class="tab-btn {{ $tab === 'security' ? 'active' : '' }}" onclick="switchTab('security',this)"><i class="fa-solid fa-shield-halved"></i> Security</button>
         <button type="button" class="tab-btn {{ $tab === 'mail_sms' ? 'active' : '' }}" onclick="switchTab('mail_sms',this)"><i class="fa-solid fa-envelope"></i> Mail & SMS</button>
@@ -98,19 +100,27 @@
                             <th>Collation</th>
                             <th style="text-align:right">Rows</th>
                             <th style="text-align:right">Size (KB)</th>
+                            <th style="text-align:center">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse($dbTables as $tbl)
                         <tr>
-                            <td><code>{{ $tbl['name'] }}</code></td>
+                            <td>
+                                <a href="{{ route('admin.developer.show-table', $tbl['name']) }}" style="color:var(--primary);text-decoration:none;font-weight:600;font-family:monospace">
+                                    <i class="fa-solid fa-table" style="font-size:10px"></i> {{ $tbl['name'] }}
+                                </a>
+                            </td>
                             <td>{{ $tbl['engine'] }}</td>
                             <td style="font-size:11px">{{ $tbl['collation'] }}</td>
                             <td style="text-align:right">{{ number_format($tbl['rows']) }}</td>
                             <td style="text-align:right">{{ number_format($tbl['size'], 1) }}</td>
+                            <td style="text-align:center">
+                                <a href="{{ route('admin.developer.show-table', $tbl['name']) }}" class="btn btn-sm btn-outline" style="padding:2px 8px;font-size:10px;text-decoration:none"><i class="fa-solid fa-eye"></i> View</a>
+                            </td>
                         </tr>
                         @empty
-                        <tr><td colspan="5" style="text-align:center;color:var(--text-muted)">Could not read table status.</td></tr>
+                        <tr><td colspan="6" style="text-align:center;color:var(--text-muted)">Could not read table status.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -137,6 +147,123 @@
             </div>
             @endif
             <p style="color:var(--text-muted);font-size:12px">Backups are stored in <code>storage/app/private/backups/database/</code>. Download and keep them in a safe place.</p>
+        </div>
+
+        <!-- ======== SEEDER TAB ======== -->
+        <div class="tab-content {{ $tab === 'seeder' ? 'active' : '' }}" id="tab-seeder">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                <h3 style="color:#fff;font-size:16px;font-weight:600"><i class="fa-solid fa-seedling"></i> Database Seeder Manager</h3>
+            </div>
+
+            <!-- Run All Seeders -->
+            <div style="background:var(--bg-dark);border:1px solid var(--border-color);border-radius:8px;padding:16px;margin-bottom:16px">
+                <h4 style="color:#fff;font-size:14px;margin-bottom:12px"><i class="fa-solid fa-play-circle" style="color:var(--success)"></i> Run All Seeders</h4>
+                <p style="color:var(--text-muted);font-size:12px;margin-bottom:12px">This will run the default DatabaseSeeder which calls all seeders.</p>
+                <form action="{{ route('admin.developer.seed') }}" method="POST" style="display:inline" onsubmit="return confirm('Run all database seeders?')">
+                    @csrf
+                    <button class="btn btn-warning"><i class="fa-solid fa-seedling"></i> Run All Seeders</button>
+                </form>
+            </div>
+
+            <!-- Run Specific Seeder -->
+            <div style="background:var(--bg-dark);border:1px solid var(--border-color);border-radius:8px;padding:16px;margin-bottom:16px">
+                <h4 style="color:#fff;font-size:14px;margin-bottom:12px"><i class="fa-solid fa-list-check" style="color:var(--primary)"></i> Run Specific Seeder</h4>
+                <form action="{{ route('admin.developer.run-seeder') }}" method="POST" onsubmit="return confirm('Run this specific seeder?')">
+                    @csrf
+                    <div style="display:flex;gap:12px;align-items:end">
+                        <div style="flex:1">
+                            <label style="display:block;font-size:12px;color:var(--text-muted);margin-bottom:4px">Select Seeder</label>
+                            <select name="seeder_class" class="form-control" style="width:100%;padding:10px;background:var(--bg-card);border:1px solid var(--border-color);color:#fff;border-radius:6px" required>
+                                <option value="">— Choose a seeder —</option>
+                                @foreach($seeders as $seeder)
+                                    <option value="{{ $seeder['class'] }}">{{ $seeder['name'] }} ({{ $seeder['file'] }})</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-play"></i> Run Seeder</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Available Seeders List -->
+            <div style="background:var(--bg-dark);border:1px solid var(--border-color);border-radius:8px;padding:16px">
+                <h4 style="color:#fff;font-size:14px;margin-bottom:12px"><i class="fa-solid fa-folder-open" style="color:var(--warning)"></i> Available Seeders ({{ count($seeders) }})</h4>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px">
+                    @foreach($seeders as $seeder)
+                    <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:6px;font-size:12px">
+                        <i class="fa-solid fa-file-code" style="color:var(--primary)"></i>
+                        <div style="flex:1">
+                            <div style="color:#fff;font-weight:600">{{ $seeder['class'] }}</div>
+                            <div style="color:var(--text-muted);font-size:10px">{{ $seeder['file'] }}</div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+
+        <!-- ======== MYSQL STATUS TAB ======== -->
+        <div class="tab-content {{ $tab === 'mysql' ? 'active' : '' }}" id="tab-mysql">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                <h3 style="color:#fff;font-size:16px;font-weight:600"><i class="fa-solid fa-server"></i> MySQL Server Status</h3>
+                <a href="{{ route('admin.developer.mysql-status') }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-external-link"></i> Full Status</a>
+            </div>
+
+            <!-- Quick Stats -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px">
+                <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:16px;text-align:center">
+                    <div style="font-size:22px;font-weight:700;color:var(--primary)">{{ $mysqlStatus['threads_connected'] ?? 0 }}</div>
+                    <div style="font-size:10px;color:var(--text-muted);margin-top:4px">CONNECTIONS</div>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:16px;text-align:center">
+                    <div style="font-size:22px;font-weight:700;color:{{ ($mysqlStatus['threads_running'] ?? 0) > 10 ? 'var(--danger)' : 'var(--success)' }}">{{ $mysqlStatus['threads_running'] ?? 0 }}</div>
+                    <div style="font-size:10px;color:var(--text-muted);margin-top:4px">RUNNING</div>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:16px;text-align:center">
+                    <div style="font-size:22px;font-weight:700;color:#fff">{{ $mysqlStatus['queries_per_second'] ?? 0 }}</div>
+                    <div style="font-size:10px;color:var(--text-muted);margin-top:4px">QUERIES/SEC</div>
+                </div>
+                <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:16px;text-align:center">
+                    <div style="font-size:22px;font-weight:700;color:{{ ($mysqlStatus['slow_queries'] ?? 0) > 100 ? 'var(--danger)' : '#fff' }}">{{ number_format($mysqlStatus['slow_queries'] ?? 0) }}</div>
+                    <div style="font-size:10px;color:var(--text-muted);margin-top:4px">SLOW QUERIES</div>
+                </div>
+            </div>
+
+            <!-- Running Queries Preview -->
+            <div style="background:var(--bg-dark);border:1px solid var(--border-color);border-radius:8px;padding:16px;margin-bottom:16px">
+                <h4 style="color:#fff;font-size:14px;margin-bottom:12px"><i class="fa-solid fa-list-check" style="color:var(--warning)"></i> Running Queries ({{ count($runningQueries) }})</h4>
+                @if(count($runningQueries) > 0)
+                    @foreach(array_slice($runningQueries, 0, 10) as $q)
+                    <div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border-color);font-size:12px">
+                        <span style="color:var(--text-muted);min-width:30px">#{{ $q['id'] }}</span>
+                        <span style="min-width:80px">{{ $q['user'] }}</span>
+                        <span style="color:{{ $q['time'] > 10 ? 'var(--danger)' : 'var(--success)' }};min-width:40px">{{ $q['time'] }}s</span>
+                        <span style="flex:1;font-family:monospace;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ $q['info'] }}</span>
+                        @if($q['command'] !== 'Sleep')
+                        <form action="{{ route('admin.developer.kill-query') }}" method="POST" style="display:inline" onsubmit="return confirm('Kill this query?')">
+                            @csrf
+                            <input type="hidden" name="process_id" value="{{ $q['id'] }}">
+                            <button class="btn btn-danger btn-sm" style="padding:2px 6px;font-size:10px"><i class="fa-solid fa-xmark"></i></button>
+                        </form>
+                        @endif
+                    </div>
+                    @endforeach
+                    @if(count($runningQueries) > 10)
+                    <a href="{{ route('admin.developer.mysql-status') }}" style="display:block;text-align:center;padding:8px;color:var(--primary);font-size:12px;text-decoration:none">View all {{ count($runningQueries) }} queries &rarr;</a>
+                    @endif
+                @else
+                    <p style="color:var(--text-muted);font-size:12px;text-align:center;padding:10px">No running queries.</p>
+                @endif
+            </div>
+
+            <!-- Quick Actions -->
+            <div style="display:flex;gap:8px">
+                <form action="{{ route('admin.developer.optimize-all') }}" method="POST" style="display:inline" onsubmit="return confirm('Optimize ALL tables?')">
+                    @csrf
+                    <button class="btn btn-warning"><i class="fa-solid fa-broom"></i> Optimize All Tables</button>
+                </form>
+                <a href="{{ route('admin.developer.mysql-status') }}" class="btn btn-primary"><i class="fa-solid fa-chart-line"></i> Full MySQL Status</a>
+            </div>
         </div>
 
         <!-- ======== REQUEST LOGS TAB ======== -->
