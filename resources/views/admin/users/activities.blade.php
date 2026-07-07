@@ -115,7 +115,7 @@
 
 @if($activities->hasPages())
     <div style="margin-top: 20px; display: flex; justify-content: center;">
-        {{ $activities->withQueryString()->links() }}
+        <x-admin-pagination :paginator="$activities" />
     </div>
 @endif
 @endsection

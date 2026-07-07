@@ -141,7 +141,7 @@
 
 @if($users->hasPages())
     <div style="margin-top: 20px; display: flex; justify-content: center;">
-        {{ $users->withQueryString()->links() }}
+        <x-admin-pagination :paginator="$users" />
     </div>
 @endif
 @endsection

@@ -594,3 +594,57 @@ a {
     margin-bottom: 30px;
     letter-spacing: 1px;
 }
+
+/* Admin Pagination */
+.admin-pagination-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-color);
+}
+.admin-pagination-info {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+.admin-pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.admin-pagination a,
+.admin-pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+    text-decoration: none;
+    cursor: pointer;
+}
+.admin-pagination a:hover {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+.admin-pagination .active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+.admin-pagination .disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+.admin-pagination i {
+    font-size: 11px;
+}

@@ -80,9 +80,7 @@
                 </table>
             </div>
             
-            <div style="padding: 20px; border-top: 1px solid var(--border-color);">
-                {{ $pages->links() }}
-            </div>
+            <x-admin-pagination :paginator="$pages" />
         @endif
     </div>
 </div>

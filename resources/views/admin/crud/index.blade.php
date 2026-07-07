@@ -101,7 +101,7 @@
             </div>
             
             <div style="padding: 20px; border-top: 1px solid var(--border-color);">
-                {{ $records->links() }}
+                <x-admin-pagination :paginator="$records" />
             </div>
         @endif
     </div>

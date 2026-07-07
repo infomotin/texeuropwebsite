@@ -109,7 +109,7 @@
             </div>
 
             <div style="padding: 20px; border-top: 1px solid var(--border-color);">
-                {{ $plans->links() }}
+                <x-admin-pagination :paginator="$plans" />
             </div>
         @endif
     </div>

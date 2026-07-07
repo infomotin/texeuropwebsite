@@ -83,7 +83,7 @@
             </div>
             
             <div style="padding: 20px; border-top: 1px solid var(--border-color);">
-                {{ $posts->links() }}
+                <x-admin-pagination :paginator="$posts" />
             </div>
         @endif
     </div>

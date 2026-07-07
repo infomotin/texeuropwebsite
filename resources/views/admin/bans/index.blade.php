@@ -149,7 +149,7 @@
                 </div>
 
                 <div style="padding: 20px; border-top: 1px solid var(--border-color);">
-                    {{ $bans->links() }}
+                    <x-admin-pagination :paginator="$bans" />
                 </div>
             @endif
         </div>
