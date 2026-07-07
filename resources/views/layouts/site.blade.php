@@ -6,6 +6,7 @@
     <title>@yield('title', __('nav.home')) | TexEurop</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .lang-bar { position: fixed; top: 50%; right: 0; transform: translateY(-50%); z-index: 9999; display: flex; flex-direction: column; border-radius: 8px 0 0 8px; overflow: hidden; box-shadow: -2px 0 12px rgba(0,0,0,0.15); }
         .lang-bar a { display: flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: 11px; font-weight: 600; text-decoration: none; color: #fff; background: var(--primary, #003849); border-bottom: 1px solid rgba(255,255,255,0.1); transition: all 0.2s; white-space: nowrap; }
