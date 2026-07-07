@@ -15,10 +15,47 @@ class BanController extends Controller
     /**
      * Display a listing of banned users and content.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $bans = BanLog::with('bannedBy')->latest()->paginate(10);
-        return view('admin.bans.index', compact('bans'));
+        $query = BanLog::with('bannedBy');
+
+        // Filter by type
+        if ($request->filled('type')) {
+            $typeMap = [
+                'user' => User::class,
+                'post' => Post::class,
+                'page' => Page::class,
+            ];
+            if (isset($typeMap[$request->type])) {
+                $query->where('banable_type', $typeMap[$request->type]);
+            }
+        }
+
+        // Filter by status
+        if ($request->filled('status')) {
+            if ($request->status === 'active') {
+                $query->active();
+            } elseif ($request->status === 'revoked') {
+                $query->where('status', 'revoked');
+            } elseif ($request->status === 'expired') {
+                $query->where('status', 'active')
+                    ->whereNotNull('expires_at')
+                    ->where('expires_at', '<=', now());
+            }
+        }
+
+        $bans = $query->latest()->paginate(10)->withQueryString();
+
+        // Pass all users, posts, pages for autocomplete datalist
+        $users = User::select('id', 'name', 'email')->orderBy('name')->get();
+        $posts = Post::select('id', 'title', 'slug')->orderBy('title')->get();
+        $pages = Page::select('id', 'title', 'slug')->orderBy('title')->get();
+
+        // Support pre-fill from query params (e.g. quick-ban from user list)
+        $prefillType = $request->get('prefill_type');
+        $prefillIdentifier = $request->get('prefill_identifier');
+
+        return view('admin.bans.index', compact('bans', 'users', 'posts', 'pages', 'prefillType', 'prefillIdentifier'));
     }
 
     /**

@@ -72,6 +72,12 @@
                     <i class="fa-solid fa-bullhorn"></i> Notices
                 </a>
                 @endif
+                <a href="{{ route('admin.translations.index') }}" class="menu-item {{ Route::is('admin.translations.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-language"></i> Translation Manager
+                </a>
+                <a href="{{ route('admin.content-blocks.index') }}" class="menu-item {{ Route::is('admin.content-blocks.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-cubes"></i> Content Blocks
+                </a>
 
                 <!-- Group 3: Design & Layout -->
                 <div class="menu-section" style="margin-top: 15px;">Appearance</div>
@@ -134,6 +140,11 @@
                     <i class="fa-solid fa-handshake"></i> Clients & Partners
                 </a>
                 @endif
+                @if(Auth::user()->hasPermission('view-award_certifications'))
+                <a href="{{ route('admin.crud.index', 'award_certifications') }}" class="menu-item {{ request()->is('admin/crud/award_certifications*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-award"></i> Awards & Certifications
+                </a>
+                @endif
                 @if(Auth::user()->hasPermission('view-contact_configs'))
                 <a href="{{ route('admin.crud.index', 'contact_configs') }}" class="menu-item {{ request()->is('admin/crud/contact_configs*') ? 'active' : '' }}">
                     <i class="fa-regular fa-address-card"></i> Contact Details
@@ -162,6 +173,24 @@
                     <i class="fa-regular fa-file-pdf"></i> Resumes / CVs
                 </a>
                 @endif
+
+                <!-- Group 8: Design & Layout -->
+                <div class="menu-section" style="margin-top: 15px;">Design & Layout</div>
+                <a href="{{ route('admin.sections.index') }}" class="menu-item {{ Route::is('admin.sections.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-grip"></i> Section Manager
+                </a>
+                <a href="{{ route('admin.theme.index') }}" class="menu-item {{ Route::is('admin.theme.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-palette"></i> Theme Customizer
+                </a>
+                <a href="{{ route('admin.optimization.index') }}" class="menu-item {{ Route::is('admin.optimization.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-gauge-high"></i> Image Optimization
+                </a>
+                <a href="{{ route('admin.developer.index') }}" class="menu-item {{ Route::is('admin.developer.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-code"></i> Developer Dashboard
+                </a>
+                <a href="{{ route('admin.templates.index') }}" class="menu-item {{ Route::is('admin.templates.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-layer-group"></i> Layout Templates
+                </a>
 
                 <!-- Group 7: Integrations -->
                 <div class="menu-section" style="margin-top: 15px;">Integrations</div>

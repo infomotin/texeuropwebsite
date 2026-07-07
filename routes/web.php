@@ -14,8 +14,18 @@ use App\Http\Controllers\Admin\LiveDataPlanController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\AlbumController;
 use App\Http\Controllers\Admin\CrudController;
+use App\Http\Controllers\Admin\SectionController;
+use App\Http\Controllers\Admin\ThemeController;
+use App\Http\Controllers\Admin\TemplateController;
+use App\Http\Controllers\Admin\TranslationController;
+use App\Http\Controllers\Admin\ContentBlockController;
+use App\Http\Controllers\Admin\OptimizationController;
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LanguageController;
+
+// Language Switch (frontend only)
+Route::get('/lang/{locale}', [LanguageController::class, 'switch'])->name('lang.switch');
 
 // Frontpage Homepage
 Route::get('/', [HomeController::class, 'index'])->name('site.home');
@@ -23,10 +33,12 @@ Route::get('/', [HomeController::class, 'index'])->name('site.home');
 // Admin Panel routes group
 Route::prefix('admin')->group(function () {
     
-    // Guest Auth routes
-    Route::middleware('guest')->group(function () {
+    // Guest Auth routes with rate limiting + honeypot
+    Route::middleware(['guest', 'throttle:5,10', 'honeypot'])->group(function () {
         Route::get('login', [LoginController::class, 'showLoginForm'])->name('admin.login');
         Route::post('login', [LoginController::class, 'login'])->name('admin.login.submit');
+        Route::get('login/2fa', [LoginController::class, 'showTwoFactorForm'])->name('admin.login.2fa');
+        Route::post('login/2fa', [LoginController::class, 'verifyTwoFactor'])->name('admin.login.2fa.verify');
     });
 
     // Authenticated admin routes
@@ -139,6 +151,74 @@ Route::prefix('admin')->group(function () {
             Route::put('/{id}', [LiveDataPlanController::class, 'update'])->name('update')->middleware('permission:edit-live_data_plans');
             Route::delete('/{id}', [LiveDataPlanController::class, 'destroy'])->name('destroy')->middleware('permission:delete-live_data_plans');
             Route::post('/{id}/execute', [LiveDataPlanController::class, 'executePost'])->name('execute')->middleware('permission:execute-live_data_plans');
+        });
+
+        // 10. Section Manager (Homepage Sections)
+        Route::prefix('sections')->name('admin.sections.')->group(function () {
+            Route::get('/', [SectionController::class, 'index'])->name('index');
+            Route::post('/', [SectionController::class, 'store'])->name('store');
+            Route::put('/{section}', [SectionController::class, 'update'])->name('update');
+            Route::delete('/{section}', [SectionController::class, 'destroy'])->name('destroy');
+            Route::post('/{section}/toggle', [SectionController::class, 'toggle'])->name('toggle');
+            Route::post('/reorder', [SectionController::class, 'reorder'])->name('reorder');
+        });
+
+        // 11. Theme Customizer
+        Route::prefix('theme')->name('admin.theme.')->group(function () {
+            Route::get('/', [ThemeController::class, 'index'])->name('index');
+            Route::post('/update-colors', [ThemeController::class, 'updateColors'])->name('update-colors');
+            Route::post('/reset', [ThemeController::class, 'resetTheme'])->name('reset');
+        });
+
+        // 11b. Image Optimization
+        Route::prefix('optimization')->name('admin.optimization.')->group(function () {
+            Route::get('/', [OptimizationController::class, 'index'])->name('index');
+            Route::post('/update', [OptimizationController::class, 'update'])->name('update');
+            Route::post('/scan', [OptimizationController::class, 'scanAll'])->name('scan');
+            Route::get('/reset', [OptimizationController::class, 'reset'])->name('reset');
+        });
+
+        // 11c. Developer Dashboard
+        Route::prefix('developer')->name('admin.developer.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\DeveloperController::class, 'index'])->name('index');
+            Route::post('/migrate', [\App\Http\Controllers\Admin\DeveloperController::class, 'runMigrations'])->name('migrate');
+            Route::post('/seed', [\App\Http\Controllers\Admin\DeveloperController::class, 'runSeeders'])->name('seed');
+            Route::post('/migrate-fresh', [\App\Http\Controllers\Admin\DeveloperController::class, 'migrateFresh'])->name('migrate-fresh');
+            Route::post('/backup', [\App\Http\Controllers\Admin\DeveloperController::class, 'backupDatabase'])->name('backup');
+            Route::get('/backup/{filename}', [\App\Http\Controllers\Admin\DeveloperController::class, 'downloadBackup'])->name('backup-download');
+            Route::post('/security', [\App\Http\Controllers\Admin\DeveloperController::class, 'updateSecurity'])->name('security');
+            Route::post('/version', [\App\Http\Controllers\Admin\DeveloperController::class, 'updateVersion'])->name('version');
+            Route::post('/maintenance', [\App\Http\Controllers\Admin\DeveloperController::class, 'toggleMaintenance'])->name('maintenance');
+            Route::post('/deploy-export', [\App\Http\Controllers\Admin\DeveloperController::class, 'exportDeployment'])->name('deploy-export');
+        });
+
+        // 12. Homepage Templates
+        Route::prefix('templates')->name('admin.templates.')->group(function () {
+            Route::get('/', [TemplateController::class, 'index'])->name('index');
+            Route::post('/', [TemplateController::class, 'store'])->name('store');
+            Route::post('/custom', [TemplateController::class, 'storeCustom'])->name('storeCustom');
+            Route::post('/{template}/activate', [TemplateController::class, 'activate'])->name('activate');
+            Route::delete('/{template}', [TemplateController::class, 'destroy'])->name('destroy');
+        });
+
+        // 13. Content Blocks Manager
+        Route::prefix('content-blocks')->name('admin.content-blocks.')->group(function () {
+            Route::get('/', [ContentBlockController::class, 'index'])->name('index');
+            Route::get('/create', [ContentBlockController::class, 'create'])->name('create');
+            Route::post('/', [ContentBlockController::class, 'store'])->name('store');
+            Route::get('/{content_block}/edit', [ContentBlockController::class, 'edit'])->name('edit');
+            Route::put('/{content_block}', [ContentBlockController::class, 'update'])->name('update');
+            Route::delete('/{content_block}', [ContentBlockController::class, 'destroy'])->name('destroy');
+        });
+
+        // 14. Translation Manager
+        Route::prefix('translations')->name('admin.translations.')->group(function () {
+            Route::get('/', [TranslationController::class, 'index'])->name('index');
+            Route::post('/update', [TranslationController::class, 'update'])->name('update');
+            Route::post('/bulk-update', [TranslationController::class, 'bulkUpdate'])->name('bulkUpdate');
+            Route::get('/missing', [TranslationController::class, 'missing'])->name('missing');
+            Route::post('/scan', [TranslationController::class, 'scan'])->name('scan');
+            Route::post('/fill-missing', [TranslationController::class, 'fillMissing'])->name('fillMissing');
         });
 
         // 9. Generic CRUD Route (Sliders, Notices, Banners, Footer, Contact Config, Subscribers, Submissions, Circulars, Galleries)

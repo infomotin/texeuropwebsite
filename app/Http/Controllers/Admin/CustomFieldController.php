@@ -19,17 +19,17 @@ class CustomFieldController extends Controller
             ->groupBy('module');
 
         $modules = [
-            'posts' => 'Posts',
-            'sliders' => 'Sliders',
-            'pages' => 'Pages',
-            'notices' => 'Notices & Announcements',
-            'header_banners' => 'Header Banners',
-            'footer_contents' => 'Footer Content',
-            'contact_configs' => 'Contact Configurations',
-            'job_circulars' => 'Job Circulars',
-            'live_data_plans' => 'Live Data Planner',
-            'image_galleries' => 'Image Gallery',
-            'video_galleries' => 'Video Gallery',
+            'posts' => ['label' => 'Posts', 'frontend' => 'Blog listing & single post pages'],
+            'sliders' => ['label' => 'Sliders', 'frontend' => 'Homepage hero / banner sliders'],
+            'pages' => ['label' => 'Pages', 'frontend' => 'About, Contact, Services & custom pages'],
+            'notices' => ['label' => 'Notices & Announcements', 'frontend' => 'Notice board on homepage & notice archive'],
+            'header_banners' => ['label' => 'Header Banners', 'frontend' => 'Top banner on each page'],
+            'footer_contents' => ['label' => 'Footer Content', 'frontend' => 'Footer widgets & bottom bar'],
+            'contact_configs' => ['label' => 'Contact Configurations', 'frontend' => 'Contact page info & embedded map'],
+            'job_circulars' => ['label' => 'Job Circulars', 'frontend' => 'Careers listing & job detail pages'],
+            'live_data_plans' => ['label' => 'Live Data Planner', 'frontend' => 'Interactive plan/data sections'],
+            'image_galleries' => ['label' => 'Image Gallery', 'frontend' => 'Gallery album & lightbox pages'],
+            'video_galleries' => ['label' => 'Video Gallery', 'frontend' => 'Video gallery & single video pages'],
         ];
 
         return view('admin.custom_fields.index', compact('fieldsGrouped', 'modules'));
@@ -73,17 +73,17 @@ class CustomFieldController extends Controller
     public function edit(CustomFieldDefinition $customField)
     {
         $modules = [
-            'posts' => 'Posts',
-            'sliders' => 'Sliders',
-            'pages' => 'Pages',
-            'notices' => 'Notices & Announcements',
-            'header_banners' => 'Header Banners',
-            'footer_contents' => 'Footer Content',
-            'contact_configs' => 'Contact Configurations',
-            'job_circulars' => 'Job Circulars',
-            'live_data_plans' => 'Live Data Planner',
-            'image_galleries' => 'Image Gallery',
-            'video_galleries' => 'Video Gallery',
+            'posts' => ['label' => 'Posts', 'frontend' => 'Blog listing & single post pages'],
+            'sliders' => ['label' => 'Sliders', 'frontend' => 'Homepage hero / banner sliders'],
+            'pages' => ['label' => 'Pages', 'frontend' => 'About, Contact, Services & custom pages'],
+            'notices' => ['label' => 'Notices & Announcements', 'frontend' => 'Notice board on homepage & notice archive'],
+            'header_banners' => ['label' => 'Header Banners', 'frontend' => 'Top banner on each page'],
+            'footer_contents' => ['label' => 'Footer Content', 'frontend' => 'Footer widgets & bottom bar'],
+            'contact_configs' => ['label' => 'Contact Configurations', 'frontend' => 'Contact page info & embedded map'],
+            'job_circulars' => ['label' => 'Job Circulars', 'frontend' => 'Careers listing & job detail pages'],
+            'live_data_plans' => ['label' => 'Live Data Planner', 'frontend' => 'Interactive plan/data sections'],
+            'image_galleries' => ['label' => 'Image Gallery', 'frontend' => 'Gallery album & lightbox pages'],
+            'video_galleries' => ['label' => 'Video Gallery', 'frontend' => 'Video gallery & single video pages'],
         ];
 
         return view('admin.custom_fields.edit', compact('customField', 'modules'));

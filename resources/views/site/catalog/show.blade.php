@@ -1,6 +1,6 @@
 @extends('layouts/site')
 
-@section('title', $category->name . ' - Catalog')
+@section('title', $category->name . ' - ' . __('catalog_page.title'))
 
 @section('content')
 <!-- Page Hero -->
@@ -12,7 +12,7 @@
             <p>{{ $category->description }}</p>
         @endif
         <div class="breadcrumb">
-            <a href="/">Home</a> <span>/</span> <a href="/catalog">Catalog</a> <span>/</span> <span>{{ $category->name }}</span>
+            <a href="/">{{ __('breadcrumb.home') }}</a> <span>/</span> <a href="/catalog">{{ __('catalog_page.title') }}</a> <span>/</span> <span>{{ $category->name }}</span>
         </div>
     </div>
 </div>
@@ -21,7 +21,7 @@
 <section class="section">
     <div class="container">
         @if($products->isEmpty())
-            <p style="text-align: center; color: var(--text-muted); font-size: 16px; padding: 40px 0;">No products in this category yet.</p>
+            <p style="text-align: center; color: var(--text-muted); font-size: 16px; padding: 40px 0;">{{ __('catalog_page.no_products') }}</p>
         @else
             <div class="products-grid">
                 @foreach($products as $product)
@@ -47,7 +47,7 @@
                             @endif
                             <div class="product-meta">
                                 @if($product->moq)
-                                    <span><i class="fa-solid fa-box"></i> MOQ: {{ $product->moq }}</span>
+                                    <span><i class="fa-solid fa-box"></i> {{ __('catalog_page.moq') }}: {{ $product->moq }}</span>
                                 @endif
                                 @if($product->lead_time)
                                     <span><i class="fa-solid fa-clock"></i> {{ $product->lead_time }}</span>
@@ -60,7 +60,7 @@
         @endif
 
         <div style="text-align: center; margin-top: 40px;">
-            <a href="/catalog" class="btn btn-outline-primary"><i class="fa-solid fa-arrow-left"></i> Back to All Categories</a>
+            <a href="/catalog" class="btn btn-outline-primary"><i class="fa-solid fa-arrow-left"></i> {{ __('catalog_page.back_to_categories') }}</a>
         </div>
     </div>
 </section>

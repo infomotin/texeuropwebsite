@@ -19,6 +19,9 @@ use App\Models\VideoGallery;
 use App\Models\ProductCategory;
 use App\Models\Product;
 use App\Models\DownloadableDocument;
+use App\Models\HomepageSection;
+use App\Models\SiteSetting;
+use App\Models\ContentBlock;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -49,8 +52,16 @@ class HomeController extends Controller
         })->inRandomOrder()->limit(9)->get();
 
         $clients = \App\Models\Client::where('status', 'active')->orderBy('sort_order')->get();
+        $awards = \App\Models\AwardCertification::where('status', 'active')->orderBy('sort_order')->get();
 
-        return view('site.home', compact('sliders', 'notices', 'posts', 'images', 'videos', 'albums', 'allImages', 'clients'));
+        // Homepage sections (ordered, only active ones)
+        $sections = HomepageSection::orderBy('sort_order')->where('is_active', true)->get();
+
+        // Theme colors
+        $themeColors = SiteSetting::getColors();
+        $heroHeight = SiteSetting::get('hero_height', '600');
+
+        return view('site.home', compact('sliders', 'notices', 'posts', 'images', 'videos', 'albums', 'allImages', 'clients', 'awards', 'sections', 'themeColors', 'heroHeight'));
     }
 
     /**
@@ -77,7 +88,9 @@ class HomeController extends Controller
      */
     public function sustainability()
     {
-        return view('site.sustainability');
+        $pillars = ContentBlock::active()->group('sustainability_pillar')->ordered()->get();
+        $certifications = ContentBlock::active()->group('certification')->ordered()->get();
+        return view('site.sustainability', compact('pillars', 'certifications'));
     }
 
     /**
@@ -118,7 +131,8 @@ class HomeController extends Controller
     public function contact()
     {
         $contact = ContactConfig::first();
-        return view('site.contact', compact('contact'));
+        $offices = ContentBlock::active()->group('office_location')->ordered()->get();
+        return view('site.contact', compact('contact', 'offices'));
     }
 
     /**

@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 
 class Client extends Model
 {
-    protected $fillable = ['name', 'logo', 'website_url', 'sort_order', 'status', 'custom_fields'];
+    protected $fillable = ['name', 'description', 'logo', 'website_url', 'url_link', 'sort_order', 'status', 'custom_fields'];
 
     protected $casts = [
         'custom_fields' => 'array',

@@ -1,28 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Global Garments Manufacturer') | TexEurop</title>
+    <title>@yield('title', __('nav.home')) | TexEurop</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+    <style>
+        .lang-bar { position: fixed; top: 50%; right: 0; transform: translateY(-50%); z-index: 9999; display: flex; flex-direction: column; border-radius: 8px 0 0 8px; overflow: hidden; box-shadow: -2px 0 12px rgba(0,0,0,0.15); }
+        .lang-bar a { display: flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: 11px; font-weight: 600; text-decoration: none; color: #fff; background: var(--primary, #003849); border-bottom: 1px solid rgba(255,255,255,0.1); transition: all 0.2s; white-space: nowrap; }
+        .lang-bar a:last-child { border-bottom: none; }
+        .lang-bar a:hover { background: var(--accent, #107eb6); padding-left: 16px; }
+        .lang-bar a.active { background: var(--accent, #107eb6); font-weight: 800; }
+        .lang-bar a .flag { font-size: 16px; line-height: 1; }
+        @media (max-width: 768px) {
+            .lang-bar { top: auto; bottom: 80px; right: 10px; flex-direction: row; border-radius: 8px; }
+            .lang-bar a { padding: 8px 10px; border-bottom: none; border-right: 1px solid rgba(255,255,255,0.1); font-size: 10px; flex-direction: column; gap: 2px; }
+            .lang-bar a:last-child { border-right: none; }
+            .lang-bar a .flag { font-size: 18px; }
+        }
+    </style>
     @yield('styles')
 </head>
-<body>
+<body style="--primary: {{ $siteColors['primary'] }}; --accent: {{ $siteColors['accent'] }}; --accent-hover: {{ $siteColors['accent_hover'] }}; --accent-light: {{ $siteColors['accent_light'] }}; --dark: {{ $siteColors['dark'] }}; --dark-alt: {{ $siteColors['dark_alt'] }}; --text-main: {{ $siteColors['text_main'] }}; --text-muted: {{ $siteColors['text_muted'] }}; --gold: {{ $siteColors['gold'] }};">
     @php
         $topBanner = \App\Models\HeaderBanner::where('status', 'active')->first();
         $navMenu = \App\Models\Menu::where('location', 'header')->first();
         $footerConfig = \App\Models\FooterContent::where('status', 'active')->first();
         $contactInfo = \App\Models\ContactConfig::first();
+        $currentLocale = app()->getLocale();
     @endphp
 
+    <!-- Language Switcher Bar -->
+    <div class="lang-bar">
+        <a href="{{ route('lang.switch', 'en') }}" class="{{ $currentLocale === 'en' ? 'active' : '' }}"><span class="flag">🇬🇧</span> EN</a>
+        <a href="{{ route('lang.switch', 'ru') }}" class="{{ $currentLocale === 'ru' ? 'active' : '' }}"><span class="flag">🇷🇺</span> RU</a>
+        <a href="{{ route('lang.switch', 'de') }}" class="{{ $currentLocale === 'de' ? 'active' : '' }}"><span class="flag">🇩🇪</span> DE</a>
+        <a href="{{ route('lang.switch', 'fr') }}" class="{{ $currentLocale === 'fr' ? 'active' : '' }}"><span class="flag">🇫🇷</span> FR</a>
+        <a href="{{ route('lang.switch', 'it') }}" class="{{ $currentLocale === 'it' ? 'active' : '' }}"><span class="flag">🇮🇹</span> IT</a>
+    </div>
+
     <!-- Top Bar -->
+    @if(($siteSettings['show_top_bar'] ?? '1') === '1')
     <div class="top-bar">
         <div class="container">
             <div class="top-bar-left">
                 <span><i class="fa-solid fa-phone"></i> {{ $contactInfo ? $contactInfo->phone : '+880 2-XXXXXXX' }}</span>
                 <span><i class="fa-solid fa-envelope"></i> {{ $contactInfo ? $contactInfo->email : 'info@texeurop.com' }}</span>
-                <span><i class="fa-solid fa-location-dot"></i> {{ $contactInfo ? $contactInfo->address : 'Dhaka, Bangladesh' }}</span>
+                <span><i class="fa-solid fa-location-dot"></i> {{ $contactInfo ? $contactInfo->address : __('footer.headquarters') }}</span>
             </div>
             <div class="top-bar-right">
                 @if($footerConfig && !empty($footerConfig->content_json['facebook_link']))
@@ -38,6 +63,7 @@
             </div>
         </div>
     </div>
+    @endif
 
     <!-- Header Banner -->
     @if($topBanner)
@@ -45,7 +71,7 @@
             <div class="container" style="display: flex; justify-content: center; align-items: center; gap: 10px;">
                 <span><i class="fa-solid fa-bullhorn"></i> <strong>{{ $topBanner->title }}:</strong> {{ $topBanner->content }}</span>
                 @if($topBanner->link)
-                    <a href="{{ $topBanner->link }}" style="text-decoration: underline; color: #fff; font-weight: bold; margin-left: 10px;">Learn More</a>
+                    <a href="{{ $topBanner->link }}" style="text-decoration: underline; color: #fff; font-weight: bold; margin-left: 10px;">{{ __('topbar.learn_more') }}</a>
                 @endif
             </div>
         </div>
@@ -57,34 +83,34 @@
             <a href="/" class="logo">
                 <div>
                     <div class="logo-text">TEX<span>EUROP</span></div>
-                    <div style="font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: -2px;">Global Textile & Apparel</div>
+                    <div style="font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: -2px;">{{ __('topbar.logo_subtitle') }}</div>
                 </div>
             </a>
 
             <nav>
                 <ul class="nav-menu">
-                    <li><a href="/" class="nav-link {{ Request::is('/') ? 'active' : '' }}">Home</a></li>
-
                     @if($navMenu && is_array($navMenu->items))
-                        @foreach($navMenu->items as $item)
-                            @if(strtolower($item['title'] ?? '') === 'home' || $item['url'] === '/')
-                                @continue
-                            @endif
+                        @foreach($navMenu->items as $itemIdx => $item)
                             @php
                                 $hasChildren = !empty($item['children']);
+                                $itemTitle = __t('content.menu.' . $navMenu->id . '.item_' . $itemIdx . '.title', $item['title'] ?? '');
                             @endphp
                             <li class="nav-item">
-                                <a href="{{ $item['url'] }}" target="{{ $item['target'] ?? '_self' }}" class="nav-link">
-                                    {{ $item['title'] }}
+                                <a href="{{ $item['url'] }}" target="{{ $item['target'] ?? '_self' }}"
+                                   class="nav-link {{ ($item['url'] === '/' ? Request::is('/') : Request::is(trim($item['url'], '/'))) ? 'active' : '' }}">
+                                    {{ $itemTitle }}
                                     @if($hasChildren)
                                         <i class="fa-solid fa-chevron-down" style="font-size: 9px;"></i>
                                     @endif
                                 </a>
                                 @if($hasChildren)
                                     <ul class="dropdown-menu">
-                                        @foreach($item['children'] as $child)
+                                        @foreach($item['children'] as $childIdx => $child)
+                                            @php
+                                                $childTitle = __t('content.menu.' . $navMenu->id . '.item_' . $itemIdx . '.child_' . $childIdx . '.title', $child['title'] ?? '');
+                                            @endphp
                                             <li class="dropdown-item">
-                                                <a href="{{ $child['url'] }}" target="{{ $child['target'] ?? '_self' }}">{{ $child['title'] }}</a>
+                                                <a href="{{ $child['url'] }}" target="{{ $child['target'] ?? '_self' }}">{{ $childTitle }}</a>
                                             </li>
                                         @endforeach
                                     </ul>
@@ -92,11 +118,6 @@
                             </li>
                         @endforeach
                     @endif
-
-                    <li><a href="/sustainability" class="nav-link {{ Request::is('sustainability*') ? 'active' : '' }}">Sustainability</a></li>
-                    <li><a href="/catalog" class="nav-link {{ Request::is('catalog*') ? 'active' : '' }}">Catalog</a></li>
-                    <li><a href="/careers" class="nav-link {{ Request::is('careers*') ? 'active' : '' }}">Careers</a></li>
-                    <li><a href="/contact" class="nav-link {{ Request::is('contact*') ? 'active' : '' }}">Contact</a></li>
                 </ul>
             </nav>
             <!-- Mobile Menu Toggle -->
@@ -135,8 +156,8 @@
             <div class="footer-grid">
                 <!-- About Column -->
                 <div class="footer-column footer-about">
-                    <h4>TexEurop Ltd.</h4>
-                    <p>A leading vertically-integrated textile and apparel manufacturer from Bangladesh, delivering premium quality garments to global fashion brands with a commitment to sustainability and innovation.</p>
+                    <h4>{{ __('footer.about_title') }}</h4>
+                    <p>{{ __('footer.about_text') }}</p>
                     <div class="social-links">
                         @if($footerConfig && !empty($footerConfig->content_json['facebook_link']))
                             <a href="{{ $footerConfig->content_json['facebook_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
@@ -153,16 +174,11 @@
 
                 <!-- Quick Links -->
                 <div class="footer-column">
-                    <h4>Quick Links</h4>
+                    <h4>{{ __('footer.quick_links') }}</h4>
                     <ul class="footer-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/catalog">Product Catalog</a></li>
-                        <li><a href="/sustainability">Sustainability</a></li>
-                        <li><a href="/careers">Careers</a></li>
-                        <li><a href="/contact">Contact Us</a></li>
                         @if($navMenu && is_array($navMenu->items))
-                            @foreach(array_slice($navMenu->items, 0, 3) as $item)
-                                <li><a href="{{ $item['url'] }}">{{ $item['title'] }}</a></li>
+                            @foreach($navMenu->items as $itemIdx => $item)
+                                <li><a href="{{ $item['url'] }}">{{ __t('content.menu.' . $navMenu->id . '.item_' . $itemIdx . '.title', $item['title'] ?? '') }}</a></li>
                             @endforeach
                         @endif
                     </ul>
@@ -170,7 +186,7 @@
 
                 <!-- Contact Info -->
                 <div class="footer-column">
-                    <h4>Headquarters</h4>
+                    <h4>{{ __('footer.headquarters') }}</h4>
                     <ul class="footer-links">
                         @if($contactInfo)
                             <li style="display: flex; gap: 10px; align-items: flex-start;">
@@ -194,12 +210,12 @@
 
                 <!-- Newsletter -->
                 <div class="footer-column footer-subscribe">
-                    <h4>Newsletter</h4>
-                    <p>Subscribe for industry insights, sustainability reports, and corporate updates from TexEurop.</p>
+                    <h4>{{ __('footer.newsletter') }}</h4>
+                    <p>{{ __('footer.newsletter_text') }}</p>
                     <form action="{{ route('site.subscribe') }}" method="POST" class="subscribe-form">
                         @csrf
-                        <input type="email" name="email" class="subscribe-input" placeholder="Your Email Address" required>
-                        <button type="submit" class="subscribe-btn">Subscribe</button>
+                        <input type="email" name="email" class="subscribe-input" placeholder="{{ __('footer.email_placeholder') }}" required>
+                        <button type="submit" class="subscribe-btn">{{ __('footer.subscribe') }}</button>
                     </form>
                     @error('email')
                         <div style="color: #f87171; font-size: 11px; margin-top: 5px;">{{ $message }}</div>
@@ -210,10 +226,10 @@
             <!-- Footer Bottom -->
             <div class="footer-bottom">
                 <div>
-                    {{ $footerConfig ? ($footerConfig->content_json['copyright'] ?? '') : '© ' . date('Y') . ' TexEurop Ltd. All rights reserved.' }}
+                    {{ $footerConfig ? ($footerConfig->content_json['copyright'] ?? '') : '© ' . date('Y') . ' TexEurop Ltd. ' . __('footer.all_rights') }}
                 </div>
                 <div>
-                    <a href="/admin/login">Admin Panel</a>
+                    <a href="/admin/login">{{ __('nav.admin') }}</a>
                 </div>
             </div>
         </div>
