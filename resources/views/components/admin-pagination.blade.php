@@ -1,7 +1,16 @@
 @props(['paginator'])
 
 @if($paginator->hasPages())
-@php $elements = $paginator->elements(); @endphp
+@php
+    $window = Illuminate\Pagination\UrlWindow::make($paginator);
+    $elements = array_filter([
+        $window['first'],
+        is_array($window['slider']) ? '...' : null,
+        $window['slider'],
+        is_array($window['last']) ? '...' : null,
+        $window['last'],
+    ]);
+@endphp
 <div class="admin-pagination-wrap" style="display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-top: 1px solid var(--border-color);">
     <div class="admin-pagination-info" style="font-size: 13px; color: var(--text-muted);">
         Showing {{ $paginator->firstItem() }} to {{ $paginator->lastItem() }} of {{ $paginator->total() }} results
