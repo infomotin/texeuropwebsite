@@ -56,12 +56,21 @@ class TexeuropSeeder extends Seeder
             'website_tagline' => 'A 100% Export Oriented Composite Knit Garments Manufacturer & Exporter',
             'industry_name' => 'Textile & Apparel Manufacturing',
             'motto' => 'Quality Without Compromise',
-            'company_description' => 'Texeurop (BD) Ltd. is a private limited company. We are a full package knit wear manufacturer with the ability to provide solutions.',
-            'contact_phone' => '+880 2 8932456',
+            'company_description' => 'Texeurop (BD) Ltd. is a private limited company. We are a full package knit wear manufacturer with the ability to provide solutions. The company has specialised in manufacturing organic cotton and fast fashion knitwear for global brands, independent boutiques and specialist retailers.',
+            'contact_phone' => '+880 - 2 - 9262163 - 4',
+            'contact_phone_secondary' => '+880 - 2 - 9261582',
             'contact_email' => 'info@texeuropbangladesh.com',
-            'contact_address' => 'Texeurop (BD) Ltd., Adamjee Export Processing Zone, Siddhirganj, Narayanganj-1431, Dhaka, Bangladesh',
-            'google_map_address' => 'Adamjee EPZ, Narayanganj, Dhaka, Bangladesh',
+            'contact_website' => 'www.texeuropbangladesh.com',
+            'contact_address' => 'Texeurop (BD) Ltd., Vogra, Joydevpur, Gazipur, Bangladesh',
+            'contact_address_head_office' => 'Texeurop (BD) Ltd., Baridhara DOHS, Dhaka, Bangladesh',
+            'google_map_address' => 'Vogra, Joydevpur, Gazipur, Bangladesh',
+            'google_map_embed' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.7!2d90.382396!3d23.983685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDU5JzAxLjMiTiA5MMKwMjInNTYuNiJF!5e0!3m2!1sen!2sbd!4v1',
+            'google_map_lat' => '23.983685',
+            'google_map_lng' => '90.382396',
             'copyright_text' => 'Texeurop (BD) Ltd.',
+            'social_facebook' => 'https://www.facebook.com/TexeuropBDLtd',
+            'social_twitter' => 'https://twitter.com/TexeuropBDLtd',
+            'social_linkedin' => 'https://www.linkedin.com/company/texeurop-bd-ltd',
         ];
         foreach ($settings as $key => $value) {
             SiteSetting::set($key, $value, 'basic_settings', 'text');
@@ -130,21 +139,21 @@ class TexeuropSeeder extends Seeder
     private function seedAboutContent(): void
     {
         $this->command->info('Seeding about content blocks...');
-        ContentBlock::updateOrCreate(['group' => 'about', 'key' => 'compliance'], ['title' => 'Compliance', 'content' => 'Our factory maintains full compliance of international laws, Human rights, Social compliance, Technical Compliance, C-Tpat, Labor Law.', 'icon' => 'fa-shield-halved', 'image' => 'uploads/texeurop_original/about-compliance.jpg', 'sort_order' => 1, 'is_active' => true]);
-        ContentBlock::updateOrCreate(['group' => 'about', 'key' => 'employee_social'], ['title' => 'Employee & Social Commitment', 'content' => 'Our strength is focused on our employees and development of their skills, enabling us to offer the best products and services.', 'icon' => 'fa-users', 'image' => 'uploads/texeurop_original/about-employee.jpg', 'sort_order' => 2, 'is_active' => true]);
-        ContentBlock::updateOrCreate(['group' => 'about', 'key' => 'sustainable_dev'], ['title' => 'Sustainable Development', 'content' => 'We have always strived to provide the best quality products sourced and manufactured ethically.', 'icon' => 'fa-leaf', 'image' => 'uploads/texeurop_original/about-sustainable.jpg', 'sort_order' => 3, 'is_active' => true]);
-        ContentBlock::updateOrCreate(['group' => 'about', 'key' => 'design_studio'], ['title' => 'Design Studio', 'content' => 'Our state-of-the-art design studio is driven by the talents and skills of our brilliant designers.', 'icon' => 'fa-palette', 'image' => 'uploads/texeurop_original/design1.jpg', 'sort_order' => 4, 'is_active' => true]);
+        ContentBlock::updateOrCreate(['group' => 'about', 'key' => 'compliance'], ['title' => 'Compliance', 'content' => 'Our factory maintains a full compliance of international laws, Human rights, Social compliance, Technical Compliance, C-Tpat, Labor Law and other rules and instruction by concern authority.', 'icon' => 'fa-shield-halved', 'image' => 'uploads/texeurop_original/about-compliance.jpg', 'sort_order' => 1, 'is_active' => true]);
+        ContentBlock::updateOrCreate(['group' => 'about', 'key' => 'employee_social'], ['title' => 'Employee & Social Commitment', 'content' => 'As an organisation our strength is focused on our employees and development of their skills, enabling it to offer the best products and the best services to its customers. Through sponsorship we also support local, regional or national sports and charity actions.', 'icon' => 'fa-users', 'image' => 'uploads/texeurop_original/about-employee.jpg', 'sort_order' => 2, 'is_active' => true]);
+        ContentBlock::updateOrCreate(['group' => 'about', 'key' => 'sustainable_dev'], ['title' => 'Sustainable Development', 'content' => 'Since the beginning we have always strived to provide the best quality products to our customers that are sourced and manufactured ethically. We are continuously looking to work more sustainably to reduce plastic consumption. All our facilities strictly maintains OEKO-TEX and other compliances to reduce the use of energy consumption, waste management and safe working environment.', 'icon' => 'fa-leaf', 'image' => 'uploads/texeurop_original/about-sustainable.jpg', 'sort_order' => 3, 'is_active' => true]);
+        ContentBlock::updateOrCreate(['group' => 'about', 'key' => 'design_studio'], ['title' => 'Design Studio', 'content' => 'Our state-of-the-art design studio is driven by the talents and skills of our brilliant designers. They work to perfect the designs they create down to the last detail, ensuring the result is quality, on-trend product every time.', 'icon' => 'fa-palette', 'image' => 'uploads/texeurop_original/design1.jpg', 'sort_order' => 4, 'is_active' => true]);
     }
 
     private function seedServices(): void
     {
         $this->command->info('Seeding services...');
-        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_1'], ['title' => 'Order', 'icon' => 'fa-cogs', 'content' => 'From one piece to thousands, we welcome any order size.', 'sort_order' => 1, 'is_active' => true]);
-        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_2'], ['title' => 'Design', 'icon' => 'fa-paint-brush', 'content' => 'We follow client provided style and design.', 'sort_order' => 2, 'is_active' => true]);
-        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_3'], ['title' => 'Scale', 'icon' => 'fa-expand', 'content' => 'Efficient and cost-effective pattern cutting.', 'sort_order' => 3, 'is_active' => true]);
-        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_4'], ['title' => 'Source', 'icon' => 'fa-link', 'content' => 'We procure raw materials locally and globally.', 'sort_order' => 4, 'is_active' => true]);
-        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_5'], ['title' => 'Manufacture', 'icon' => 'fa-industry', 'content' => 'Knitting, Dyeing, Washing, Printing, Embroidery, Cutting, Sewing, Packaging.', 'sort_order' => 5, 'is_active' => true]);
-        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_6'], ['title' => 'Deliver', 'icon' => 'fa-truck', 'content' => 'FOB, LDP, DDP delivery options.', 'sort_order' => 6, 'is_active' => true]);
+        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_1'], ['title' => 'Order', 'icon' => 'fa-cogs', 'content' => 'From one piece to thousands and more, we welcome any order size and have the capacity to produce small to industrial sized quantities, any time.', 'sort_order' => 1, 'is_active' => true]);
+        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_2'], ['title' => 'Design', 'icon' => 'fa-paint-brush', 'content' => 'You shall follow the client provided style and design, we take care of colors and the rest of the style.', 'sort_order' => 2, 'is_active' => true]);
+        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_3'], ['title' => 'Scale', 'icon' => 'fa-expand', 'content' => 'We make the most of your fabric and materials by ensuring that our software-equipped machines cut and lay patterns in the most efficient and cost-effective manner.', 'sort_order' => 3, 'is_active' => true]);
+        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_4'], ['title' => 'Source', 'icon' => 'fa-link', 'content' => 'We procure the raw materials locally and in cases to import materials from all over the world in order to meet your production needs.', 'sort_order' => 4, 'is_active' => true]);
+        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_5'], ['title' => 'Manufacture', 'icon' => 'fa-industry', 'content' => 'Knitting, Dyeing, Washing, Printing, Embroidery, Cutting, Sewing, Garment Dyeing, Packaging – we do it all.', 'sort_order' => 5, 'is_active' => true]);
+        ContentBlock::updateOrCreate(['group' => 'services', 'key' => 'service_6'], ['title' => 'Deliver', 'icon' => 'fa-truck', 'content' => 'We can deliver your product many different ways FOB, LDP, DDP.', 'sort_order' => 6, 'is_active' => true]);
     }
 
     private function seedFacilities(): void
@@ -171,35 +180,45 @@ class TexeuropSeeder extends Seeder
     private function seedTeamMembers(): void
     {
         $this->command->info('Seeding team members...');
-        ContentBlock::updateOrCreate(['group' => 'team', 'key' => 'team_md'], ['title' => 'Md. Abdul Mozid Khan', 'subtitle' => 'Managing Director', 'content' => 'Mobile: +880-17-1153-5173 | Email: mozid@texeuropbangladesh.com', 'image' => 'uploads/texeurop_original/team-md.jpg', 'sort_order' => 1, 'is_active' => true]);
+        ContentBlock::updateOrCreate(['group' => 'team', 'key' => 'team_md'], ['title' => 'Md. Abdul Mozid Khan', 'subtitle' => 'Managing Director', 'content' => 'Mobile: #00–880–17–1153–5173 | Email: mozid@texeuropbangladesh.com', 'image' => 'uploads/texeurop_original/team-md.jpg', 'sort_order' => 1, 'is_active' => true]);
     }
 
     private function seedClients(): void
     {
-        $this->command->info('Seeding clients...');
-        Client::updateOrCreate(['name' => 'H&M'], ['description' => 'Swedish multinational fast-fashion retail.', 'website_url' => 'https://www.hm.com', 'sort_order' => 1, 'status' => 'active']);
-        Client::updateOrCreate(['name' => 'Zara (Inditex)'], ['description' => 'Spanish fast-fashion retail chain.', 'website_url' => 'https://www.zara.com', 'sort_order' => 2, 'status' => 'active']);
-        Client::updateOrCreate(['name' => 'Primark'], ['description' => 'Irish-British value fashion retailer.', 'website_url' => 'https://www.primark.com', 'sort_order' => 3, 'status' => 'active']);
-        Client::updateOrCreate(['name' => 'C&A'], ['description' => 'European fashion retail chain.', 'website_url' => 'https://www.c-and-a.com', 'sort_order' => 4, 'status' => 'active']);
-        Client::updateOrCreate(['name' => 'Decathlon'], ['description' => 'French sporting goods retailer.', 'website_url' => 'https://www.decathlon.com', 'sort_order' => 5, 'status' => 'active']);
-        Client::updateOrCreate(['name' => 'Puma SE'], ['description' => 'German sportswear brand.', 'website_url' => 'https://www.puma.com', 'sort_order' => 6, 'status' => 'active']);
-        Client::updateOrCreate(['name' => 'Adidas AG'], ['description' => 'German sportswear giant.', 'website_url' => 'https://www.adidas.com', 'sort_order' => 7, 'status' => 'active']);
-        Client::updateOrCreate(['name' => 'Marks & Spencer'], ['description' => 'British multinational retailer.', 'website_url' => 'https://www.marksandspencer.com', 'sort_order' => 8, 'status' => 'active']);
-        Client::updateOrCreate(['name' => 'Next PLC'], ['description' => 'British fashion retailer.', 'website_url' => 'https://www.next.co.uk', 'sort_order' => 9, 'status' => 'active']);
-        Client::updateOrCreate(['name' => 'Tommy Hilfiger'], ['description' => 'American premium fashion brand.', 'website_url' => 'https://www.tommy.com', 'sort_order' => 10, 'status' => 'active']);
+        $this->command->info('Seeding partners/clients...');
+        $partners = [
+            ['name' => 'American Eagle', 'description' => 'American lifestyle retailer.', 'website_url' => 'https://www.ae.com', 'logo' => 'uploads/texeurop_original/partners/american.png'],
+            ['name' => 'Cherokee', 'description' => 'American brand licensing company.', 'website_url' => 'https://www.cherokee.com', 'logo' => 'uploads/texeurop_original/partners/cherokee.png'],
+            ['name' => "Children's Place", 'description' => "Children's specialty apparel retailer.", 'website_url' => 'https://www.childrensplace.com', 'logo' => 'uploads/texeurop_original/partners/children.png'],
+            ['name' => 'El Corte Ingles', 'description' => 'Spanish department store chain.', 'website_url' => 'https://www.elcorteingles.es', 'logo' => 'uploads/texeurop_original/partners/elcorte.png'],
+            ['name' => 'Gerry Weber', 'description' => 'German fashion company.', 'website_url' => 'https://www.gerryweber.com', 'logo' => 'uploads/texeurop_original/partners/gerry.png'],
+            ['name' => 'Lerros', 'description' => 'German fashion brand.', 'website_url' => 'https://www.lerros.com', 'logo' => 'uploads/texeurop_original/partners/lerros.png'],
+            ['name' => 'Mustang', 'description' => 'German jeans and casual wear brand.', 'website_url' => 'https://www.mustang.de', 'logo' => 'uploads/texeurop_original/partners/mustang.png'],
+            ['name' => 'Oliver', 'description' => 'German fashion brand.', 'website_url' => 'https://www.oliver-fashion.de', 'logo' => 'uploads/texeurop_original/partners/oliver.png'],
+            ['name' => 'Polyconcept', 'description' => 'Global promotional products company.', 'website_url' => 'https://www.polyconcept.com', 'logo' => 'uploads/texeurop_original/partners/polyconcept.png'],
+            ['name' => 'Sportalm', 'description' => 'Austrian sports fashion brand.', 'website_url' => 'https://www.sportalm.com', 'logo' => 'uploads/texeurop_original/partners/sport.png'],
+            ['name' => 'Tom Tailor', 'description' => 'German casual wear brand.', 'website_url' => 'https://www.tomtailor.com', 'logo' => 'uploads/texeurop_original/partners/tom.png'],
+        ];
+        foreach ($partners as $i => $p) {
+            Client::updateOrCreate(['name' => $p['name']], array_merge($p, ['sort_order' => $i + 1, 'status' => 'active']));
+        }
     }
 
     private function seedAwardsCertifications(): void
     {
-        $this->command->info('Seeding awards...');
-        AwardCertification::updateOrCreate(['name' => 'OEKO-TEX Standard 100'], ['description' => 'International certification for textile safety.', 'extranet_link' => 'https://www.oeko-tex.com', 'sort_order' => 1, 'status' => 'active']);
-        AwardCertification::updateOrCreate(['name' => 'GOTS Certification'], ['description' => 'Global Organic Textile Standard.', 'extranet_link' => 'https://www.global-standard.org', 'sort_order' => 2, 'status' => 'active']);
-        AwardCertification::updateOrCreate(['name' => 'ISO 9001:2015'], ['description' => 'Quality management standard.', 'extranet_link' => 'https://www.iso.org', 'sort_order' => 3, 'status' => 'active']);
-        AwardCertification::updateOrCreate(['name' => 'WRAP Platinum'], ['description' => 'Responsible production certification.', 'extranet_link' => 'https://wrapcompliance.org', 'sort_order' => 4, 'status' => 'active']);
-        AwardCertification::updateOrCreate(['name' => 'BSCI'], ['description' => 'Business Social Compliance.', 'extranet_link' => 'https://www.amfori.org', 'sort_order' => 5, 'status' => 'active']);
-        AwardCertification::updateOrCreate(['name' => 'SEDEX'], ['description' => 'Ethical trade audit.', 'extranet_link' => 'https://www.sedex.com', 'sort_order' => 6, 'status' => 'active']);
-        AwardCertification::updateOrCreate(['name' => 'LEED Platinum'], ['description' => 'Green Building certification.', 'extranet_link' => 'https://www.usgbc.org', 'sort_order' => 7, 'status' => 'active']);
-        AwardCertification::updateOrCreate(['name' => 'BGMEA'], ['description' => 'Garment Manufacturers Association.', 'extranet_link' => 'https://www.bgmea.com.bd', 'sort_order' => 8, 'status' => 'active']);
+        $this->command->info('Seeding certifications...');
+        $certs = [
+            ['name' => 'BSCI', 'description' => 'Business Social Compliance Initiative - amfori.', 'extranet_link' => 'https://www.amfori.org', 'logo' => 'uploads/texeurop_original/certifications/bsci.jpg'],
+            ['name' => 'OEKO-TEX Standard 100', 'description' => 'International certification for textile safety.', 'extranet_link' => 'https://www.oeko-tex.com', 'logo' => 'uploads/texeurop_original/certifications/okotex.jpg'],
+            ['name' => 'OEKO-TEX Certificate', 'description' => 'OEKO-TEX product certification.', 'extranet_link' => 'https://www.oeko-tex.com', 'logo' => 'uploads/texeurop_original/certifications/thumbs_okotex.jpg'],
+            ['name' => 'SEDEX', 'description' => 'Supplier Ethical Data Exchange - ethical trade audit.', 'extranet_link' => 'https://www.sedex.com', 'logo' => 'uploads/texeurop_original/certifications/thumbs_sedex.jpg'],
+            ['name' => 'WRAP', 'description' => 'Worldwide Responsible Accredited Production.', 'extranet_link' => 'https://wrapcompliance.org', 'logo' => 'uploads/texeurop_original/certifications/thumbs_wrap.jpg'],
+            ['name' => 'WRAP Platinum', 'description' => 'WRAP Platinum certification for responsible production.', 'extranet_link' => 'https://wrapcompliance.org', 'logo' => 'uploads/texeurop_original/certifications/wrap.jpg'],
+            ['name' => 'WRAP Certificate', 'description' => 'WRAP compliance certificate.', 'extranet_link' => 'https://wrapcompliance.org', 'logo' => 'uploads/texeurop_original/certifications/wrap1.jpg'],
+        ];
+        foreach ($certs as $i => $c) {
+            AwardCertification::updateOrCreate(['name' => $c['name']], array_merge($c, ['sort_order' => $i + 1, 'status' => 'active']));
+        }
     }
 
     private function seedNavigationMenu(): void
@@ -220,19 +239,33 @@ class TexeuropSeeder extends Seeder
     private function seedFooterContent(): void
     {
         $this->command->info('Seeding footer...');
-        $existing = FooterContent::where('status', 'active')->first();
-        if (!$existing) {
-            FooterContent::create(['title' => 'Footer', 'content_json' => ['about_title' => 'Texeurop (BD) Ltd.', 'about_text' => 'A leading vertically-integrated textile and apparel manufacturer from Bangladesh.', 'copyright' => date('Y') . ' Texeurop (BD) Ltd. All rights reserved.', 'facebook_link' => '#', 'linkedin_link' => '#', 'twitter_link' => '#'], 'status' => 'active']);
-        }
+        FooterContent::updateOrCreate(['title' => 'Footer'], [
+            'content_json' => [
+                'about_title' => 'Texeurop (BD) Ltd.',
+                'about_text' => 'A 100% export oriented composite knit garments manufacturer & exporter. We are a full package knit wear manufacturer with the ability to provide solutions.',
+                'copyright' => 'Copyright ' . date('Y') . ' © Texeurop (BD) Ltd. All rights reserved.',
+                'facebook_link' => 'https://www.facebook.com/TexeuropBDLtd',
+                'linkedin_link' => 'https://www.linkedin.com/company/texeurop-bd-ltd',
+                'twitter_link' => 'https://twitter.com/TexeuropBDLtd',
+            ],
+            'status' => 'active',
+        ]);
     }
 
     private function seedContactConfig(): void
     {
         $this->command->info('Seeding contact config...');
-        $existing = ContactConfig::first();
-        if (!$existing) {
-            ContactConfig::create(['title' => 'Corporate Headquarters', 'address' => 'Texeurop (BD) Ltd., Adamjee EPZ, Narayanganj-1431, Dhaka, Bangladesh', 'phone' => '+880 2 8932456', 'email' => 'info@texeuropbangladesh.com', 'map_iframe' => '', 'social_links' => ['facebook' => '#', 'linkedin' => '#']]);
-        }
+        ContactConfig::updateOrCreate(['title' => 'Factory'], [
+            'address' => 'Texeurop (BD) Ltd., Vogra, Joydevpur, Gazipur, Bangladesh',
+            'phone' => '+880 - 2 - 9262163 - 4',
+            'email' => 'info@texeuropbangladesh.com',
+            'map_iframe' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.7!2d90.382396!3d23.983685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDU5JzAxLjMiTiA5MMKwMjInNTYuNiJF!5e0!3m2!1sen!2sbd!4v1',
+            'social_links' => [
+                'facebook' => 'https://www.facebook.com/TexeuropBDLtd',
+                'twitter' => 'https://twitter.com/TexeuropBDLtd',
+                'linkedin' => 'https://www.linkedin.com/company/texeurop-bd-ltd',
+            ],
+        ]);
     }
 
     private function seedHomepageSections(): void
@@ -241,15 +274,15 @@ class TexeuropSeeder extends Seeder
         $sections = [
             ['key' => 'hero_slider', 'title' => 'Hero Slider', 'sort_order' => 1, 'is_active' => true, 'bg_type' => 'none', 'padding_top' => 0, 'padding_bottom' => 0],
             ['key' => 'statistics', 'title' => 'Statistics', 'sort_order' => 2, 'is_active' => true, 'bg_type' => 'dark', 'padding_top' => 60, 'padding_bottom' => 60],
-            ['key' => 'about', 'title' => 'About', 'sort_order' => 3, 'is_active' => true, 'bg_type' => 'none', 'padding_top' => 100, 'padding_bottom' => 100],
-            ['key' => 'divisions', 'title' => 'Divisions', 'sort_order' => 4, 'is_active' => true, 'bg_type' => 'light', 'padding_top' => 100, 'padding_bottom' => 100],
+            ['key' => 'about', 'title' => 'About Us', 'sort_order' => 3, 'is_active' => true, 'bg_type' => 'none', 'padding_top' => 100, 'padding_bottom' => 100],
+            ['key' => 'divisions', 'title' => 'Our Divisions', 'sort_order' => 4, 'is_active' => true, 'bg_type' => 'light', 'padding_top' => 100, 'padding_bottom' => 100],
             ['key' => 'why_choose_us', 'title' => 'Why Choose Us', 'sort_order' => 5, 'is_active' => true, 'bg_type' => 'none', 'padding_top' => 100, 'padding_bottom' => 100],
             ['key' => 'sustainability', 'title' => 'Sustainability', 'sort_order' => 6, 'is_active' => true, 'bg_type' => 'dark', 'padding_top' => 100, 'padding_bottom' => 100],
-            ['key' => 'news_notices', 'title' => 'News', 'sort_order' => 7, 'is_active' => true, 'bg_type' => 'none', 'padding_top' => 100, 'padding_bottom' => 100],
-            ['key' => 'clients', 'title' => 'Clients', 'sort_order' => 8, 'is_active' => true, 'bg_type' => 'light', 'padding_top' => 100, 'padding_bottom' => 100],
-            ['key' => 'awards', 'title' => 'Awards', 'sort_order' => 9, 'is_active' => true, 'bg_type' => 'none', 'padding_top' => 100, 'padding_bottom' => 100],
-            ['key' => 'gallery', 'title' => 'Gallery', 'sort_order' => 10, 'is_active' => true, 'bg_type' => 'none', 'padding_top' => 100, 'padding_bottom' => 100],
-            ['key' => 'cta', 'title' => 'CTA', 'sort_order' => 11, 'is_active' => true, 'bg_type' => 'dark', 'padding_top' => 80, 'padding_bottom' => 80],
+            ['key' => 'news_notices', 'title' => 'Latest News', 'sort_order' => 7, 'is_active' => true, 'bg_type' => 'none', 'padding_top' => 100, 'padding_bottom' => 100],
+            ['key' => 'clients', 'title' => 'Our Honorable Partner', 'sort_order' => 8, 'is_active' => true, 'bg_type' => 'light', 'padding_top' => 100, 'padding_bottom' => 100],
+            ['key' => 'awards', 'title' => 'Our Certifications', 'sort_order' => 9, 'is_active' => true, 'bg_type' => 'none', 'padding_top' => 100, 'padding_bottom' => 100],
+            ['key' => 'gallery', 'title' => 'Photo Gallery', 'sort_order' => 10, 'is_active' => true, 'bg_type' => 'none', 'padding_top' => 100, 'padding_bottom' => 100],
+            ['key' => 'cta', 'title' => 'Want to know more about us?', 'sort_order' => 11, 'is_active' => true, 'bg_type' => 'dark', 'padding_top' => 80, 'padding_bottom' => 80],
         ];
         foreach ($sections as $s) {
             HomepageSection::updateOrCreate(['key' => $s['key']], $s);
