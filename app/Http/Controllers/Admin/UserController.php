@@ -180,6 +180,30 @@ class UserController extends Controller
             'password' => 'required|string|min:6|confirmed',
         ]);
 
+        $security = app(\App\Services\SecurityService::class);
+
+        if ($security->twoFactorEnabled()) {
+            // Generate code for current logged-in user
+            $code = $security->generateTwoFactorCode(auth()->id());
+
+            // Log it
+            \Illuminate\Support\Facades\Log::channel('request_log')->info('2FA password reset code for ' . auth()->user()->email . ': ' . $code);
+
+            // Send OTP mail to the logged-in user
+            try {
+                \Illuminate\Support\Facades\Mail::to(auth()->user()->email)->send(new \App\Mail\PasswordResetOtpMail(auth()->user(), $code));
+            } catch (\Exception $e) {
+                \Illuminate\Support\Facades\Log::warning("Failed to send password reset OTP to " . auth()->user()->email . ": " . $e->getMessage());
+            }
+
+            // Save details to session
+            session()->put('password_reset_user_id', $user->id);
+            session()->put('password_reset_new_password', $request->password);
+
+            return redirect()->route('admin.users.reset-password.verify', $user->id)
+                ->with('success', 'A verification code has been sent to your email to confirm this password change.');
+        }
+
         $user->update([
             'password' => Hash::make($request->password),
         ]);
@@ -191,6 +215,57 @@ class UserController extends Controller
             'Password reset by ' . auth()->user()->name,
             ['reset_by' => auth()->id()]
         );
+
+        return redirect()->route('admin.users.index')
+            ->with('success', 'Password for "' . $user->name . '" has been reset successfully.');
+    }
+
+    /**
+     * Show verification form for password reset.
+     */
+    public function verifyResetPasswordForm(User $user)
+    {
+        if (!session()->has('password_reset_user_id') || session('password_reset_user_id') != $user->id) {
+            return redirect()->route('admin.users.index')->with('error', 'Session expired. Please try again.');
+        }
+
+        return view('admin.users.verify-password-otp', compact('user'));
+    }
+
+    /**
+     * Verify OTP and complete password reset.
+     */
+    public function verifyResetPassword(Request $request, User $user)
+    {
+        $request->validate([
+            'code' => 'required|string|size:6',
+        ]);
+
+        $userId = session('password_reset_user_id');
+        $newPassword = session('password_reset_new_password');
+
+        if (!$userId || !$newPassword || $userId != $user->id) {
+            return redirect()->route('admin.users.index')->with('error', 'Session expired. Please try again.');
+        }
+
+        $security = app(\App\Services\SecurityService::class);
+        if (!$security->verifyTwoFactorCode(auth()->id(), $request->code)) {
+            return back()->withErrors(['code' => 'Invalid or expired verification code.']);
+        }
+
+        $user->update([
+            'password' => Hash::make($newPassword),
+        ]);
+
+        UserActivity::log(
+            $user,
+            'password_reset',
+            'users',
+            'Password reset completed after 2FA verification by ' . auth()->user()->name,
+            ['reset_by' => auth()->id()]
+        );
+
+        session()->forget(['password_reset_user_id', 'password_reset_new_password']);
 
         return redirect()->route('admin.users.index')
             ->with('success', 'Password for "' . $user->name . '" has been reset successfully.');

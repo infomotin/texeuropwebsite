@@ -81,8 +81,15 @@ class LoginController extends Controller
             if ($this->security->twoFactorEnabled()) {
                 $code = $this->security->generateTwoFactorCode($user->id);
 
-                // Log the code (since mail driver is 'log', this simulates sending)
+                // Log the code
                 Log::channel('request_log')->info('2FA code for ' . $user->email . ': ' . $code);
+
+                // Send OTP email
+                try {
+                    \Illuminate\Support\Facades\Mail::to($user->email)->send(new \App\Mail\LoginOtpMail($user, $code));
+                } catch (\Exception $e) {
+                    Log::warning("Failed to send 2FA login OTP email to {$user->email}: " . $e->getMessage());
+                }
 
                 // Store user ID in session for 2FA step
                 session()->put('2fa_user_id', $user->id);

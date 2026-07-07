@@ -176,4 +176,97 @@ class AdminPanelTest extends TestCase
         $this->assertEquals('New Test Post', $post->title);
         $this->assertEquals(150, $post->custom_fields['word_count']);
     }
+
+    /**
+     * Test 2FA login verification.
+     */
+    public function test_2fa_login_sends_email_and_requires_otp(): void
+    {
+        \Illuminate\Support\Facades\Mail::fake();
+        \App\Models\SiteSetting::set('security_2fa_enabled', '1');
+
+        $response = $this->post(route('admin.login.submit'), [
+            'email' => 'admin@test.com',
+            'password' => 'secret123',
+        ]);
+
+        $response->assertRedirect(route('admin.login.2fa'));
+        $this->assertGuest(); // User should not be authenticated yet
+
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\LoginOtpMail::class);
+
+        $userId = $this->superAdmin->id;
+        $otp = \Illuminate\Support\Facades\Cache::get('2fa_code_' . $userId);
+        $this->assertNotNull($otp);
+
+        // Submit wrong OTP
+        $responseWrong = $this->withSession(['2fa_user_id' => $userId])
+            ->post(route('admin.login.2fa.submit'), [
+                'code' => '000000',
+            ]);
+        $responseWrong->assertSessionHasErrors('code');
+        $this->assertGuest();
+
+        // Submit correct OTP
+        $responseCorrect = $this->withSession(['2fa_user_id' => $userId])
+            ->post(route('admin.login.2fa.submit'), [
+                'code' => $otp,
+            ]);
+        $responseCorrect->assertRedirect(route('admin.dashboard'));
+        $this->assertAuthenticatedAs($this->superAdmin);
+    }
+
+    /**
+     * Test 2FA password reset verification.
+     */
+    public function test_2fa_password_reset_requires_otp(): void
+    {
+        \Illuminate\Support\Facades\Mail::fake();
+        \App\Models\SiteSetting::set('security_2fa_enabled', '1');
+
+        $response = $this->actingAs($this->superAdmin)
+            ->put(route('admin.users.reset-password.submit', $this->editorUser->id), [
+                'password' => 'newsecret123',
+                'password_confirmation' => 'newsecret123',
+            ]);
+
+        $response->assertRedirect(route('admin.users.reset-password.verify', $this->editorUser->id));
+
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\PasswordResetOtpMail::class);
+
+        $otp = \Illuminate\Support\Facades\Cache::get('2fa_code_' . $this->superAdmin->id);
+        $this->assertNotNull($otp);
+
+        // Submit wrong OTP
+        $responseWrong = $this->actingAs($this->superAdmin)
+            ->withSession([
+                'password_reset_user_id' => $this->editorUser->id,
+                'password_reset_new_password' => 'newsecret123'
+            ])
+            ->post(route('admin.users.reset-password.verify.submit', $this->editorUser->id), [
+                'code' => '000000',
+            ]);
+        $responseWrong->assertSessionHasErrors('code');
+
+        // Verify password hasn't changed yet
+        $this->editorUser->refresh();
+        $this->assertTrue(Hash::check('secret123', $this->editorUser->password));
+
+        // Submit correct OTP
+        $responseCorrect = $this->actingAs($this->superAdmin)
+            ->withSession([
+                'password_reset_user_id' => $this->editorUser->id,
+                'password_reset_new_password' => 'newsecret123'
+            ])
+            ->post(route('admin.users.reset-password.verify.submit', $this->editorUser->id), [
+                'code' => $otp,
+            ]);
+
+        $responseCorrect->assertRedirect(route('admin.users.index'));
+        $responseCorrect->assertSessionHas('success');
+
+        // Verify password updated successfully
+        $this->editorUser->refresh();
+        $this->assertTrue(Hash::check('newsecret123', $this->editorUser->password));
+    }
 }

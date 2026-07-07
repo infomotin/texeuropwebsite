@@ -71,6 +71,8 @@ Route::prefix('admin')->group(function () {
             Route::get('/{user}/activities', [UserController::class, 'activities'])->name('activities')->middleware('permission:edit-users');
             Route::get('/{user}/reset-password', [UserController::class, 'resetPasswordForm'])->name('reset-password')->middleware('permission:edit-users');
             Route::put('/{user}/reset-password', [UserController::class, 'resetPassword'])->name('reset-password.submit')->middleware('permission:edit-users');
+            Route::get('/{user}/reset-password/verify', [UserController::class, 'verifyResetPasswordForm'])->name('reset-password.verify')->middleware('permission:edit-users');
+            Route::post('/{user}/reset-password/verify', [UserController::class, 'verifyResetPassword'])->name('reset-password.verify.submit')->middleware('permission:edit-users');
         });
 
         // 1c. Image Albums
