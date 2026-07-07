@@ -860,6 +860,22 @@ class DatabaseSeeder extends Seeder
             SiteSetting::create($setting);
         }
 
+        // === MAIL & SMS SETTINGS ===
+        $mailSmsDefaults = [
+            ['key' => 'mail_mailer', 'value' => 'smtp', 'group' => 'mail_sms', 'type' => 'text'],
+            ['key' => 'mail_host', 'value' => 'sandbox.smtp.mailtrap.io', 'group' => 'mail_sms', 'type' => 'text'],
+            ['key' => 'mail_port', 'value' => '2525', 'group' => 'mail_sms', 'type' => 'text'],
+            ['key' => 'mail_username', 'value' => '5222b220dcdef4', 'group' => 'mail_sms', 'type' => 'text'],
+            ['key' => 'mail_password', 'value' => '0f62b8b368e1f9', 'group' => 'mail_sms', 'type' => 'text'],
+            ['key' => 'mail_encryption', 'value' => 'tls', 'group' => 'mail_sms', 'type' => 'text'],
+            ['key' => 'mail_from_address', 'value' => 'info@texeurop.com', 'group' => 'mail_sms', 'type' => 'text'],
+            ['key' => 'mail_from_name', 'value' => 'TexEurop Group', 'group' => 'mail_sms', 'type' => 'text'],
+            ['key' => 'sms_gateway', 'value' => 'twilio', 'group' => 'mail_sms', 'type' => 'text'],
+        ];
+        foreach ($mailSmsDefaults as $setting) {
+            SiteSetting::create($setting);
+        }
+
         // === CLIENTS & PARTNERS ===
         \App\Models\Client::create([
             'name' => 'H&M Group',
