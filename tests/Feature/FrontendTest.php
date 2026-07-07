@@ -21,6 +21,9 @@ class FrontendTest extends TestCase
     {
         parent::setUp();
 
+        // Disable rate limiting for testing
+        $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
+
         // Run default database seeders
         $this->seed();
 

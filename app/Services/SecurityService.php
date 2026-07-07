@@ -107,24 +107,29 @@ class SecurityService
     public function generateTwoFactorCode(int $userId): string
     {
         $code = str_pad((string) rand(0, 999999), 6, '0', STR_PAD_LEFT);
-        Cache::put('2fa_code_' . $userId, $code, now()->addMinutes(10));
-        Cache::put('2fa_code_expires_' . $userId, now()->addMinutes(10)->timestamp, now()->addMinutes(10));
+        session([
+            '2fa_code_' . $userId => $code,
+            '2fa_code_expires_' . $userId => time() + 600,
+        ]);
         return $code;
     }
 
     public function verifyTwoFactorCode(int $userId, string $code): bool
     {
-        $expected = Cache::get('2fa_code_' . $userId);
-        $expires = Cache::get('2fa_code_expires_' . $userId);
+        $expected = session('2fa_code_' . $userId);
+        $expires = session('2fa_code_expires_' . $userId);
 
-        if (!$expected || !$expires || now()->timestamp > $expires) {
+        if (!$expected || !$expires || time() > $expires) {
             return false;
         }
 
-        Cache::forget('2fa_code_' . $userId);
-        Cache::forget('2fa_code_expires_' . $userId);
+        if (hash_equals((string) $expected, $code)) {
+            session()->forget('2fa_code_' . $userId);
+            session()->forget('2fa_code_expires_' . $userId);
+            return true;
+        }
 
-        return hash_equals($expected, $code);
+        return false;
     }
 
     /**

@@ -459,10 +459,12 @@ class CrudController extends Controller
         }
 
         $sentCount = 0;
+        set_time_limit(180); // Prevent PHP script timeout for larger recipient lists
         foreach ($recipients as $recipient) {
             try {
                 \Illuminate\Support\Facades\Mail::to($recipient)->send(new \App\Mail\ManualBulkMail($subject, $body));
                 $sentCount++;
+                usleep(300000); // 300ms delay (3.3 emails/sec) to respect Mailtrap's free-tier rate limits
             } catch (\Exception $e) {
                 \Illuminate\Support\Facades\Log::warning("Failed to send manual bulk mail to {$recipient}: " . $e->getMessage());
             }

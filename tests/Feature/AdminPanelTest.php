@@ -25,6 +25,9 @@ class AdminPanelTest extends TestCase
     {
         parent::setUp();
 
+        // Disable rate limiting for testing
+        $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
+
         // 1. Create permissions
         $viewRoles = Permission::create(['name' => 'view-roles', 'display_name' => 'View Roles']);
         $createRoles = Permission::create(['name' => 'create-roles', 'display_name' => 'Create Roles']);
@@ -177,9 +180,6 @@ class AdminPanelTest extends TestCase
         $this->assertEquals(150, $post->custom_fields['word_count']);
     }
 
-    /**
-     * Test 2FA login verification.
-     */
     public function test_2fa_login_sends_email_and_requires_otp(): void
     {
         \Illuminate\Support\Facades\Mail::fake();
@@ -196,12 +196,12 @@ class AdminPanelTest extends TestCase
         \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\LoginOtpMail::class);
 
         $userId = $this->superAdmin->id;
-        $otp = \Illuminate\Support\Facades\Cache::get('2fa_code_' . $userId);
+        $otp = session('2fa_code_' . $userId);
         $this->assertNotNull($otp);
 
-        // Submit wrong OTP
+        // Submit wrong OTP (we MUST supply 2fa_user_id in session because request is stateless in HTTP tests)
         $responseWrong = $this->withSession(['2fa_user_id' => $userId])
-            ->post(route('admin.login.2fa.submit'), [
+            ->post(route('admin.login.2fa.verify'), [
                 'code' => '000000',
             ]);
         $responseWrong->assertSessionHasErrors('code');
@@ -209,7 +209,7 @@ class AdminPanelTest extends TestCase
 
         // Submit correct OTP
         $responseCorrect = $this->withSession(['2fa_user_id' => $userId])
-            ->post(route('admin.login.2fa.submit'), [
+            ->post(route('admin.login.2fa.verify'), [
                 'code' => $otp,
             ]);
         $responseCorrect->assertRedirect(route('admin.dashboard'));
@@ -234,10 +234,10 @@ class AdminPanelTest extends TestCase
 
         \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\PasswordResetOtpMail::class);
 
-        $otp = \Illuminate\Support\Facades\Cache::get('2fa_code_' . $this->superAdmin->id);
+        $otp = session('2fa_code_' . $this->superAdmin->id);
         $this->assertNotNull($otp);
 
-        // Submit wrong OTP
+        // Submit wrong OTP (authenticate AND set session buffers)
         $responseWrong = $this->actingAs($this->superAdmin)
             ->withSession([
                 'password_reset_user_id' => $this->editorUser->id,

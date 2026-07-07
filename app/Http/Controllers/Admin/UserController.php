@@ -250,7 +250,9 @@ class UserController extends Controller
 
         $security = app(\App\Services\SecurityService::class);
         if (!$security->verifyTwoFactorCode(auth()->id(), $request->code)) {
-            return back()->withErrors(['code' => 'Invalid or expired verification code.']);
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'code' => 'Invalid or expired verification code.',
+            ]);
         }
 
         $user->update([

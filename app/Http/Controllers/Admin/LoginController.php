@@ -142,7 +142,9 @@ class LoginController extends Controller
         }
 
         if (!$this->security->verifyTwoFactorCode($userId, $request->code)) {
-            return back()->withErrors(['code' => 'Invalid or expired verification code.']);
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'code' => 'Invalid or expired verification code.',
+            ]);
         }
 
         // Log the user in
