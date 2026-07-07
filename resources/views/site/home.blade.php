@@ -110,7 +110,7 @@
                     </div>
                 </div>
 
-                <div style="display: flex; gap: 15px; margin-top: 10px;">
+                <div style="display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap;">
                     <a href="/sustainability" class="btn btn-dark">{{ __('about.legacy_btn') }}</a>
                     <a href="/careers" class="btn btn-outline-primary">{{ __('about.join_btn') }}</a>
                 </div>

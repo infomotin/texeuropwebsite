@@ -72,7 +72,7 @@
     <!-- Header Banner -->
     @if($topBanner)
         <div style="background: linear-gradient(90deg, var(--accent) 0%, var(--primary) 100%); color: #fff; padding: 10px 20px; font-size: 13px; font-weight: 500; text-align: center;">
-            <div class="container" style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+            <div class="container" style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
                 <span><i class="fa-solid fa-bullhorn"></i> <strong>{{ $topBanner->title }}:</strong> {{ $topBanner->content }}</span>
                 @if($topBanner->link)
                     <a href="{{ $topBanner->link }}" style="text-decoration: underline; color: #fff; font-weight: bold; margin-left: 10px;">{{ __('topbar.learn_more') }}</a>

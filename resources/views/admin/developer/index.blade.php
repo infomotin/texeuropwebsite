@@ -270,11 +270,11 @@
         <div class="tab-content {{ $tab === 'request' ? 'active' : '' }}" id="tab-request">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
                 <h3 style="color:#fff;font-size:16px;font-weight:600"><i class="fa-solid fa-receipt"></i> Request Logs</h3>
-                <span style="font-size:11px;color:var(--text-muted)">Last 100 requests</span>
+                <span style="font-size:11px;color:var(--text-muted)">{{ $requestLogs['total'] }} total requests &middot; Page {{ $requestLogs['page'] }} of {{ $requestLogs['totalPages'] }}</span>
             </div>
-            @if(count($requestLogs) > 0)
+            @if(count($requestLogs['logs']) > 0)
                 <div style="border:1px solid var(--border-color);border-radius:6px;overflow:hidden">
-                    @foreach($requestLogs as $log)
+                    @foreach($requestLogs['logs'] as $log)
                         <div class="log-line">
                             <span class="log-method {{ isset($log['method']) ? strtolower($log['method']) : '' }}">
                                 {{ $log['method'] ?? '—' }}
@@ -290,6 +290,21 @@
                         </div>
                     @endforeach
                 </div>
+
+                <!-- Pagination -->
+                @if($requestLogs['totalPages'] > 1)
+                <div style="display:flex;justify-content:center;gap:6px;margin-top:16px">
+                    @if($requestLogs['page'] > 1)
+                        <a href="{{ route('admin.developer.index', ['tab' => 'request', 'log_page' => $requestLogs['page'] - 1]) }}" class="btn btn-sm" style="background:var(--bg-card);color:#fff;border:1px solid var(--border-color)"><i class="fa-solid fa-chevron-left"></i></a>
+                    @endif
+                    @for($i = max(1, $requestLogs['page'] - 3); $i <= min($requestLogs['totalPages'], $requestLogs['page'] + 3); $i++)
+                        <a href="{{ route('admin.developer.index', ['tab' => 'request', 'log_page' => $i]) }}" class="btn btn-sm {{ $i === $requestLogs['page'] ? 'btn-primary' : '' }}" style="{{ $i !== $requestLogs['page'] ? 'background:var(--bg-card);color:#fff;border:1px solid var(--border-color)' : '' }}">{{ $i }}</a>
+                    @endfor
+                    @if($requestLogs['page'] < $requestLogs['totalPages'])
+                        <a href="{{ route('admin.developer.index', ['tab' => 'request', 'log_page' => $requestLogs['page'] + 1]) }}" class="btn btn-sm" style="background:var(--bg-card);color:#fff;border:1px solid var(--border-color)"><i class="fa-solid fa-chevron-right"></i></a>
+                    @endif
+                </div>
+                @endif
             @else
                 <p style="color:var(--text-muted);font-size:13px">No request logs yet. Enable request logging in the Security tab.</p>
             @endif

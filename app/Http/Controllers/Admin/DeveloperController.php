@@ -63,7 +63,8 @@ class DeveloperController extends Controller
             ->get();
 
         // Request logs from file (paginated)
-        $requestLogs = $this->getRequestLogs();
+        $logPage = $request->get('log_page', 1);
+        $requestLogs = $this->getRequestLogs((int) $logPage, 15);
 
         // Security settings
         $captchaEnabled = ($settings['security_captcha_enabled']->value ?? '0') === '1';
@@ -588,15 +589,15 @@ class DeveloperController extends Controller
         return $pending;
     }
 
-    private function getRequestLogs(): array
+    private function getRequestLogs(int $page = 1, int $perPage = 15): array
     {
         $logDir = storage_path('logs');
-        $logs = [];
+        $allLogs = [];
 
         // Find all request log files (request.log, request-*.log)
         $files = glob($logDir . '/request*.log');
         if (empty($files)) {
-            return [];
+            return ['logs' => [], 'total' => 0, 'page' => 1, 'perPage' => $perPage, 'totalPages' => 0];
         }
 
         // Sort by modification time descending
@@ -605,9 +606,7 @@ class DeveloperController extends Controller
         // Read from the most recent file
         $logFile = $files[0];
         $lines = file($logFile);
-        $total = count($lines);
-        // Get last 200 lines
-        $lines = array_slice($lines, max(0, $total - 200));
+        $lines = array_filter($lines, fn($l) => trim($l) !== '');
 
         foreach ($lines as $line) {
             $line = trim($line);
@@ -619,15 +618,27 @@ class DeveloperController extends Controller
                 $jsonPart = substr($line, $jsonStart);
                 $data = json_decode($jsonPart, true);
                 if ($data) {
-                    $logs[] = $data;
+                    $allLogs[] = $data;
                     continue;
                 }
             }
 
-            $logs[] = ['raw' => $line];
+            $allLogs[] = ['raw' => $line];
         }
 
-        return array_reverse($logs);
+        $allLogs = array_reverse($allLogs);
+        $total = count($allLogs);
+        $totalPages = max(1, ceil($total / $perPage));
+        $page = max(1, min($page, $totalPages));
+        $logs = array_slice($allLogs, ($page - 1) * $perPage, $perPage);
+
+        return [
+            'logs' => $logs,
+            'total' => $total,
+            'page' => $page,
+            'perPage' => $perPage,
+            'totalPages' => $totalPages,
+        ];
     }
 
     private function phpDatabaseExport(string $path): void
