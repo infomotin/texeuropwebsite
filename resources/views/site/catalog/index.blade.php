@@ -18,7 +18,15 @@
 <!-- Catalog Logo Banner -->
 <section class="section" style="padding-bottom: 0;">
     <div class="container" style="text-align: center;">
-        <img src="https://urmigroup.com/wp-content/uploads/2019/12/URMI-CATATLOG-e1577788491959.jpg" alt="{{ $siteBasic['website_name'] ?: 'TexEurop' }} Catalog" style="max-width: 500px; width: 100%; height: auto;">
+        @if(!empty($siteBasic['logo']))
+            <img src="{{ asset('storage/' . $siteBasic['logo']) }}" alt="{{ $siteBasic['website_name'] }} Logo" style="max-height: 80px; max-width: 250px; object-fit: contain; margin-bottom: 15px;">
+        @endif
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 2px;">
+            {{ $siteBasic['website_name'] ?: 'TEXEUROP' }}
+        </h2>
+        <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 3px; margin-top: 5px;">
+            {{ $siteBasic['website_tagline'] ?: 'Global Textile & Apparel' }}
+        </div>
     </div>
 </section>
 
