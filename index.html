@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGEH - Bangladesh Garment Export Hub</title>
+    <meta name="description" content="Connect with 4,000+ certified garment manufacturers in Bangladesh. Find suppliers, post RFQs, and explore industry data.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#00A86B',
+                        'brand-green-dark': '#006B44',
+                        'brand-gold': '#FFD700',
+                        'brand-gold-dark': '#C5A000',
+                        'brand-red': '#E74C3C',
+                        'brand-blue': '#2563EB',
+                        'brand-orange': '#FF8C00',
+                        'brand-purple': '#9333EA',
+                        'brand-pink': '#FF1493',
+                        'brand-teal': '#14B8A6',
+                        'dark-navy': '#0F172A',
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #00A86B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #006B44; }
+        
+        /* Gradient text utility */
+        .gradient-text {
+            background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Pulsing dot animation */
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 168, 107, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(0, 168, 107, 0); }
+        }
+        .pulse-dot {
+            animation: pulse-dot 2s infinite;
+        }
+        
+        /* Hero background overlay */
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(37, 99, 235, 0.6) 50%, rgba(147, 51, 234, 0.4) 100%);
+        }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: translateY(-4px);
+        }
+        
+        /* Swiper custom styles */
+        .swiper-pagination-bullet-active {
+            background-color: #00A86B !important;
+        }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        /* Counter animation */
+        .counter-value {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+    <!-- ============================================ -->
+    <!-- TOP BAR -->
+    <!-- ============================================ -->
+    <div class="bg-gradient-to-r from-brand-green via-brand-blue to-brand-purple text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center py-2 text-xs sm:text-sm">
+                <!-- Left Side -->
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-2 sm:mb-0">
+                    <a href="tel:+8801234567890" class="flex items-center gap-1 hover:text-brand-gold transition-colors" aria-label="Phone">
+                        <i class="fas fa-phone-alt text-xs"></i>
+                        <span class="hidden sm:inline">+880 1234-567890</span>
+                    </a>
+                    <a href="mailto:info@bgeh.org.bd" class="flex items-center gap-1 hover:text-brand-gold transition-colors" aria-label="Email">
+                        <i class="fas fa-envelope text-xs"></i>
+                        <span class="hidden sm:inline">info@bgeh.org.bd</span>
+                    </a>
+                    <a href="https://wa.me/8801234567890" class="flex items-center gap-1 hover:text-brand-gold transition-colors" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp text-xs"></i>
+                        <span class="hidden sm:inline">WhatsApp</span>
+</a>
+<a href="#" class="flex items-center gap-1 hover:text-brand-gold transition-colors" aria-label="Location">
+    <i class="fas fa-map-marker-alt text-xs"></i>
+    <span class="hidden sm:inline">Dhaka, Bangladesh</span>
+</a>
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Language -->
+                    <div class="flex items-center gap-1">
+                        <i class="fas fa-globe text-xs"></i>
+                        <span>EN</span>
+                    </div>
+                    
+                    <!-- Social Icons -->
+                    <div class="flex items-center gap-2">
+                        <a href="#" class="hover:text-brand-gold transition-colors" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-brand-gold transition-colors" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-brand-gold transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="hover:text-brand-gold transition-colors" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-brand-gold transition-colors" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    
+                    <!-- Visitor Counter -->
+                    <div class="hidden md:flex items-center gap-1 bg-white/10 px-2 py-1 rounded">
+                        <i class="fas fa-users text-xs"></i>
+                        <span id="visitor-counter">1,234,567</span>
+                    </div>
+                    
+                    <!-- Login / Register -->
+                    teal-500 text-white px-6 py-2 rounded-lg hover:bg-brand-teal/90 transition-all font-display font-semibold block w-full text-center">
+                        <a href="#" class="hover:text-brand-gold transition-colors">Login</a>
+                        <span class="mx-1">|</span>
+                        <a href="#" class="hover:text-brand-gold transition-colors">Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION -->
+    <!-- ============================================ -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-green to-brand-blue rounded-lg flex items-center justify-center">
+                        <i class="fas fa-tshirt text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-xl text-dark-navy leading-tight">BGEH</h1>
+                        <p class="text-xs text-gray-500 font-display">Bangladesh Garment Export Hub</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#suppliers" class="text-gray-700 hover:text-brand-green font-medium transition-colors font-display text-sm">Find Suppliers</a>
+                    <a href="#products" class="text-gray-700 hover:text-brand-green font-medium transition-colors font-display text-sm">Products</a>
+                    <a href="#sustainability" class="text-gray-700 hover:text-brand-green font-medium transition-colors font-display text-sm">Sustainability</a>
+                    <a href="#about" class="text-gray-700 hover:text-brand-green font-medium transition-colors font-display text-sm">About BD</a>
+                    <a href="#news" class="text-gray-700 hover:text-brand-green font-medium transition-colors font-display text-sm">News</a>
+                    <a href="#contact" class="text-gray-700 hover:text-brand-green font-medium transition-colors font-display text-sm">Contact</a>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="hidden md:flex items-center gap-3">
+                    <div class="relative">
+                        <input type="text" placeholder="Search suppliers, products..." 
+                               class="w-64 pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-brand-green transition-colors">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                    </div>
+                    <a href="#rfq" class="bg-gradient-to-r from-brand-gold to-brand-orange text-dark-navy px-5 py-2 rounded-lg font-display font-semibold text-sm hover:shadow-lg transition-all whitespace-nowrap">
+                        Post RFQ
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Open menu">
+                    <i class="fas fa-bars text-xl text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 py-4 space-y-4">
+                <div class="relative">
+                    <input type="text" placeholder="Search suppliers, products..." 
+                           class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-brand-green">
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <a href="#suppliers" class="py-2 px-4 rounded-lg hover:bg-gray-50 font-medium">Find Suppliers</a>
+                    <a href="#products" class="py-2 px-4 rounded-lg hover:bg-gray-50 font-medium">Products</a>
+                    <a href="#sustainability" class="py-2 px-4 rounded-lg hover:bg-gray-50 font-medium">Sustainability</a>
+                    <a href="#about" class="py-2 px-4 rounded-lg hover:bg-gray-50 font-medium">About BD</a>
+                    <a href="#news" class="py-2 px-4 rounded-lg hover:bg-gray-50 font-medium">News</a>
+                    <a href="#contact" class="py-2 px-4 rounded-lg hover:bg-gray-50 font-medium">Contact</a>
+                </div>
+                <a href="#rfq" class="block w-full bg-gradient-to-r from-brand-gold to-brand-orange text-dark-navy py-3 rounded-lg font-display font-semibold text-center hover:shadow-lg transition-all">
+                    Post RFQ
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================================-break; if (current >= target) clearInterval(interval);}, 16);</script>n    </div>
+
+    <!-- ============================================ -->
+    <!-- HERO SECTION -->
+    <!-- ============================================ -->
+    <section class="relative h-[600px] md:h-[700px] flex items-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1581091226825-a0361df48ef3?w=1920&h=700&fit=crop" 
+                 alt="Bangladesh Garment Factory" 
+                 class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6">
+                    <div class="w-2 h-2 bg-brand-green rounded-full pulse-dot"></div>
+                    <span class="text-white text-sm font-medium">4,000+ Certified Manufacturers</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                    Bangladesh: Your Next <span class="text-brand-gold">Garment Manufacturing</span> Partner
+                </h1>
+
+                <!-- Subhead with Stats -->
+                <p class="text-gray-200 text-lg md:text-xl mb-8 leading-relaxed">
+                    Connect with world-class factories, secure competitive pricing, and streamline your supply chain with Bangladesh's largest export hub.
+                </p>
+
+                <!-- CTAs -->
+                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                    <a href="#suppliers" class="bg-brand-green text-white px-8 py-4 rounded-lg font-display font-semibold text-lg hover:bg-brand-green-dark transition-all hover:shadow-xl text-center">
+                        <i class="fas fa-search mr-2"></i>Find Suppliers
+                   _manager = true;</a>
+                    <a href="#rfq" class="bg-gradient-to-r from-brand-gold to-brand-orange text-dark-navy px-8 py-4 rounded-lg font-display font-semibold text-lg hover:shadow-xl transition-all text-center">
+                        <i class="fas fa-file-alt mr-2"></i>Post an RFQ
+                    </a>
+                </div>
+
+                <!-- Floating Trust Badges -->
+                <div class="flex flex-wrap gap-3">
+                    <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-3 py-2">
+                        <i class="fas fa-certificate text-brand-gold"></i>
+                        <span class="text-white text-sm font-medium">WRAP Certified</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-3 py-2">
+                        <i class="fas fa-clipboard-check text-brand-teal"></i>
+                        <span class="text-white text-sm font-medium">BSCI Audited</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-3 py-2">
+                        <i class="fas fa-leaf text-brand-green"></i>
+                        <span class="text-white text-sm font-medium">LEED Platinum</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-3 py-2">
+                        <i class="fas fa-tint text-brand-blue"></i>
+                        <span class="text-white text-sm font-medium">OEKO-TEX</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- STATS BAR -->
+    <!-- ============================================ -->
+    <section class="bg-white py-12 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-8">
+                <div class="text-center counter-item">
+                    <div class="text-3xl md:text-4xl font-display font-bold gradient-text mb-1">
+                        <span class="counter-value" data-target="4000">0</span>+
+                    </div>
+                    <p class="text-gray-600 text-sm font-medium">Registered Manufacturers</p>
+                </div>
+                <div class="text-center counter-item">
+                    <div class="text-3xl md:text-4xl font-display font-bold gradient-text mb-1">
+                        $<span class="counter-value" data-target="45">0</span>B+
+                    </div>
+                    <p class="text-gray-600 text-sm font-medium">Annual Exports</p>
+                </div>
+                <div class="text-center counter-item">
+                    <div class="text-3xl md:text-4xl font-display font-bold gradient-text mb-1">
+                        <span class="counter-value" data-target="4.2">0</span>M
+                    </div>
+                    <p class="text-gray-600 text-sm font-medium">Industry Employees</p>
+                </div>
+                <div class="text-center counter-item">
+                    <div class="text-3xl md:text-4xl font-display font-bold gradient-text mb-1">
+                        <span class="counter-value" data-target="150">0</span>+
+                    </div>
+                    <p class="text-gray-600 text-sm font-medium">Export Destinations</p>
+                </div>
+                <div class="text-center counter-item col-span-2 md:col-span-1">
+                    <div class="text-3xl md:text-4xl font-display font-bold gradient-text mb-1">
+                        <span class="counter-value" data-target="98">0</span>%
+                    </div>
+                    <p class="text-gray-600 text-sm font-medium">On-time Delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FOREIGN BUYER PATHWAYS -->
+    <!-- ============================================ -->
+    <section class="py-16 md:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-dark-navy mb-4">Foreign Buyer Pathways</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Choose your path to connect with Bangladesh's garment industry</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Looking for Suppliers -->
+                <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-green to-brand-teal rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-search text-white text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-dark-navy mb-2">I'm Looking for Suppliers</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">Browse 4,000+ certified manufacturers and find the perfect partner for your brand.</p>
+                    <a href="#suppliers" class="inline-flex items-center text-brand-green font-semibold text-sm hover:gap-2 transition-all">
+                        Learn More <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2: I Want to Post an RFQ -->
+                <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-gold to-brand-orange rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-file-alt text-white text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-dark-navy mb-2">I Want to Post an RFQ</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">Submit your requirements and receive competitive quotes from verified suppliers.</p>
+                    <a href="#rfq" class="inline-flex items-center text-brand-gold-dark font-semibold text-sm hover:gap-2 transition-all">
+                        Learn More <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3: I Need Industry Data -->
+                <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-purple to-brand-pink网站优化 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-bar text-white text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-dark-navy mb-2">I Need Industry Data</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">Access comprehensive market reports, export statistics, and industry trends.</p>
+                    <a href="#data" class="inline-flex items-center text-brand-purple font-semibold text-sm hover:gap-2 transition-all">
+                        Learn More <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 4: I Want to Verify Compliance -->
+                <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-blue to-brand-teal rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-white text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-dark-navy mb-2">I Want to Verify Compliance</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">Verify factory certifications, audit reports, and compliance status instantly.</p>
+                    <a href="#compliance" class="inline-flex items-center text-brand-blue font-semibold text-sm hover:gap-2 transition-all">
+                        Learn More <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- PRODUCT CATEGORIES -->
+    <!-- ============================================ -->
+    <section id="products" class="py-16 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-dark-navy mb-4">Product Categories</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explore our diverse range of garment manufacturing capabilities</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Woven Shirts -->
+                <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1603252109303-2751445b0e7f?w=600&h=400&fit=crop" 
+                         alt="Woven Shirts" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/90 via-dark-navy/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-5">
+                        <h3 class="font-display font-bold text-white text-lg mb-1">Woven Shirts</h3>
+                        <p class="text-brand-gold text-sm font-medium">850+ Suppliers</p>
+                    </div>
+                </div>
+
+                <!-- Knit T-Shirts -->
+                <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1521572163474-686392423534?w=600&h=400&fit=crop" 
+                         alt="Knit T-Shirts" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/90 via-dark-navy/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-5">
+                        <h3 class="font-display font-bold text-white text-lg mb-1">Knit T-Shirts</h3>
+                        <p class="text-brand-gold text-sm font-medium">920+ Suppliers</p>
+                    </div>
+                </div>
+
+                <!-- Denim & Jeans -->
+                <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1542272617-08f086302565?w=600&h=400&fit=crop" 
+                         alt="Denim & Jeans" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/90 via-dark-navy/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-5">
+                        <h3 class="font-display font-bold text-white text-lg mb-1">Denim & Jeans</h3>
+                        <p class="text-brand-gold text-sm font-medium">450+ Suppliers</p>
+                    </div>
+                </div>
+
+                <!-- Activewear -->
+                <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1518310383802-640c3de9565f?w=600&h=400&fit=crop" 
+                         alt="Activewear" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/90 via-dark-navy/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-5">
+                        <h3 class="font-display font-bold text-white text-lg mb-1">Activewear</h3>
+                        <p class="text-brand-gold text-sm font-medium">380+ Suppliers</p>
+                    </div>
+                </div>
+
+                <!-- Sweaters -->
+                <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1576566588028-4147f3842b8c?w=600&h=400&fit=crop" 
+                         alt="Sweaters" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/90 via-dark-navy/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-5">
+                        <h3 class="font-display font-bold text-white text-lg mb-1">Sweaters</h3>
+                        <p class="text-brand-gold text-sm font-medium">290+ Suppliers</p>
+                    </div>
+                </div>
+
+                <!-- Outerwear -->
+                <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1544923246-77307f4684f3?w=600&h=400&fit=crop" 
+                         alt="Outerwear" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/90 via-dark-navy/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-5">
+                        <h3 class="font-display font-bold text-white text-lg mb-1">Outerwear</h3>
+                        <p class="text-brand-gold text-sm font-medium">340+ Suppliers</p>
+                    </div>
+                </div>
+
+                <!-- Intimates -->
+                <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1617331720189-24a11c2908b6?w=600&h=400&fit=crop" 
+                         alt="Intimates" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/90 via-dark-navy/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-5">
+                        <h3 class="font-display font-bold text-white text-lg mb-1">Intimates</h3>
+                        <p class="text-brand-gold text-sm font-medium">180+ Suppliers</p>
+                    </div>
+                </div>
+
+                <!-- Childrenswear -->
+                <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1562155847-c05fbc8f0e3c?w=600&h=400&fit=crop" 
+                         alt="Childrenswear" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-navy/90 via-dark-navy/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-5">
+                        <h3 class="font-display font-bold text-white text-lg mb-1">Childrenswear</h3>
+                        <p class="text-brand-gold text-sm font-medium">220+ Suppliers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FEATURED MANUFACTURERS -->
+    <!-- ============================================ -->
+    <section id="suppliers" class="py-16 md:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-dark-navy mb-2">Featured Manufacturers</h2>
+                    <p class="text-gray-600">Trusted partners in Bangladesh's garment industry</p>
+                </div>
+                <a href="#" class="hidden md:inline-flex items-center text-brand-green font-semibold hover:gap-2 transition-all">
+                    View All <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Ananta Group -->
+                <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-green to-brand-blue rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-industry text-white text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-dark-navy mb-2">Ananta Group</h3>
+                    <p class="text-gray-600 text-sm mb-3">Woven, Denim, Outerwear</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">WRAP</span>
+                        <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded-full font-medium">BSCI</span>
+                    </div>
+                </div>
+
+                <!-- Snowtex Group -->
+                <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-red to-brand-orange rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-tshirt text-white text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-dark-navy mb-2">Snowtex Group</h3>
+                    <p class="text-gray-600 text-sm mb-3">Activewear, Outerwear, Jackets</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-teal-100 text-teal-700 text-xs px-2 py-1 rounded-full font-medium">LEED</span>
+                        <span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded-full font-medium">OEKO-TEX</span>
+                    </div>
+                </div>
+
+                <!-- Fakir Group -->
+                <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-gold to-brand-gold-dark rounded-xl flex items-center justify-center mbTuples suscipit minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-1 rounded-full font-medium">BSCI</span>
+                        <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">GOTS</span>
+                    </div>
+                </div>
+
+                <!-- Viyellatex -->
+                <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-purple to-brand-pink rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-cog text-white text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-dark-navy mb-2">Viyellatex</h3>
+                    <p class="text-gray-600 text-sm mb-3">Shirts, Spinning</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">Green</span>
+                        <span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full font-medium">ISO 14001</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:hidden text-center mt-8">
+                <a href="#" class="inline-flex items-center text-brand-green font-semibold hover:gap-2 transition-all">
+                    View All <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </a>
+    </section>
+</body>
+</html>

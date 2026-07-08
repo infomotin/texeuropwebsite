@@ -3,15 +3,20 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\AutoTranslator;
 use App\Services\LanguageService;
+use App\Services\TranslationScanner;
 use Illuminate\Http\Request;
 
 class TranslationController extends Controller
 {
     protected LanguageService $languageService;
 
-    public function __construct(LanguageService $languageService)
-    {
+    public function __construct(
+        LanguageService $languageService,
+        protected TranslationScanner $scanner,
+        protected AutoTranslator $autoTranslator,
+    ) {
         $this->languageService = $languageService;
     }
 

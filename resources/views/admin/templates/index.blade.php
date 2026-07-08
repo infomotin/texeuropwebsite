@@ -103,15 +103,20 @@
                 </p>
             </div>
             <div class="template-footer">
-                @if(!$template->is_active)
+                @if($template->is_active)
+                    <form action="{{ route('admin.templates.deactivate', $template->id) }}" method="POST" style="flex: 1;">
+                        @csrf
+                        <button type="submit" class="btn btn-warning" style="width: 100%;" onclick="return confirm('Deactivate this template? All homepage sections will be disabled.');">
+                            <i class="fa-solid fa-power-off"></i> Deactivate
+                        </button>
+                    </form>
+                @else
                     <form action="{{ route('admin.templates.activate', $template->id) }}" method="POST" style="flex: 1;">
                         @csrf
                         <button type="submit" class="btn btn-primary" style="width: 100%;" onclick="return confirm('Activate this template? This will replace current sections.');">
                             <i class="fa-solid fa-check"></i> Activate
                         </button>
                     </form>
-                @endif
-                @if(!$template->is_active)
                     <form action="{{ route('admin.templates.destroy', $template->id) }}" method="POST" style="flex: 0;">
                         @csrf
                         @method('DELETE')

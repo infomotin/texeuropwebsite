@@ -70,8 +70,8 @@ class LanguageService
 
                 foreach (array_diff($locales, ['en']) as $locale) {
                     $existing = $this->getKey($key, $locale);
-                    if ($existing === null) {
-                        $this->updateKey($key, '', $locale);
+                    if ($existing === null || $existing === '') {
+                        $this->updateKey($key, $model->$field, $locale);
                     }
                 }
             }

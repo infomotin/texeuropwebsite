@@ -224,6 +224,7 @@ Route::prefix('admin')->group(function () {
             Route::post('/', [TemplateController::class, 'store'])->name('store');
             Route::post('/custom', [TemplateController::class, 'storeCustom'])->name('storeCustom');
             Route::post('/{template}/activate', [TemplateController::class, 'activate'])->name('activate');
+            Route::post('/{template}/deactivate', [TemplateController::class, 'deactivate'])->name('deactivate');
             Route::delete('/{template}', [TemplateController::class, 'destroy'])->name('destroy');
         });
 

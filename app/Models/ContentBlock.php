@@ -36,6 +36,6 @@ class ContentBlock extends Model
         }
         $key = 'content.content_block.' . $this->id . '.' . $field;
         $translated = __($key);
-        return $translated !== $key ? $translated : ($this->$field ?? '');
+        return ($translated !== $key && $translated !== '') ? $translated : ($this->$field ?? '');
     }
 }

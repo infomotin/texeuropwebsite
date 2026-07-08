@@ -13,8 +13,14 @@ class LanguageController extends Controller
         if (in_array($locale, $supported)) {
             session(['locale' => $locale]);
             app()->setLocale($locale);
+            $request->session()->save();
         }
 
-        return redirect()->back();
+        $referrer = $request->headers->get('referer');
+        $response = redirect($referrer ?: '/');
+        if (in_array($locale, $supported)) {
+            $response->withCookie(cookie()->forever('locale', $locale));
+        }
+        return $response;
     }
 }

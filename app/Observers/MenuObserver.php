@@ -33,21 +33,25 @@ class MenuObserver
     {
         $items = $menu->items ?? [];
         foreach ($items as $index => $item) {
+            $title = $item['title'] ?? '';
             $key = 'content.menu.' . $menu->id . '.item_' . $index . '.title';
-            $this->languageService->updateKey($key, $item['title'] ?? '', 'en');
+            $this->languageService->updateKey($key, $title, 'en');
             foreach (['ru', 'de', 'fr', 'it'] as $locale) {
-                if ($this->languageService->getKey($key, $locale) === null) {
-                    $this->languageService->updateKey($key, '', $locale);
+                $existing = $this->languageService->getKey($key, $locale);
+                if ($existing === null || $existing === '') {
+                    $this->languageService->updateKey($key, $title, $locale);
                 }
             }
 
             if (!empty($item['children'])) {
                 foreach ($item['children'] as $childIndex => $child) {
+                    $childTitle = $child['title'] ?? '';
                     $childKey = 'content.menu.' . $menu->id . '.item_' . $index . '.child_' . $childIndex . '.title';
-                    $this->languageService->updateKey($childKey, $child['title'] ?? '', 'en');
+                    $this->languageService->updateKey($childKey, $childTitle, 'en');
                     foreach (['ru', 'de', 'fr', 'it'] as $locale) {
-                        if ($this->languageService->getKey($childKey, $locale) === null) {
-                            $this->languageService->updateKey($childKey, '', $locale);
+                        $existing = $this->languageService->getKey($childKey, $locale);
+                        if ($existing === null || $existing === '') {
+                            $this->languageService->updateKey($childKey, $childTitle, $locale);
                         }
                     }
                 }

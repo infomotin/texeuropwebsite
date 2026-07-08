@@ -31,6 +31,13 @@
                 <span><i class="fa-solid fa-location-dot"></i> {{ $siteBasic['contact_address'] ?: ($contactInfo ? $contactInfo->address : 'Dhaka, Bangladesh') }}</span>
             </div>
             <div class="top-bar-right">
+                <div class="lang-switcher">
+                    @foreach(['en' => '🇬🇧 EN', 'ru' => '🇷🇺 RU', 'de' => '🇩🇪 DE', 'fr' => '🇫🇷 FR', 'it' => '🇮🇹 IT'] as $code => $label)
+                        <a href="{{ route('lang.switch', $code) }}"
+                           class="lang-link {{ $currentLocale === $code ? 'active' : '' }}"
+                           title="{{ $label }}">{{ $label }}</a>
+                    @endforeach
+                </div>
                 @if($footerConfig && !empty($footerConfig->content_json['facebook_link']))
                     <a href="{{ $footerConfig->content_json['facebook_link'] }}" target="_blank" class="top-bar-social"><i class="fa-brands fa-facebook-f"></i></a>
                 @endif
@@ -46,16 +53,25 @@
     </div>
     @endif
 
-    <!-- Header Banner -->
-    @if($topBanner)
-        <div style="background: linear-gradient(90deg, var(--teal) 0%, var(--primary) 100%); color: #fff; padding: 10px 20px; font-size: 13px; font-weight: 500; text-align: center;">
-            <div class="container" style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <span><i class="fa-solid fa-bullhorn"></i> <strong>{{ $topBanner->title }}:</strong> {{ $topBanner->content }}</span>
-                @if($topBanner->link)
-                    <a href="{{ $topBanner->link }}" style="text-decoration: underline; color: #fff; font-weight: bold; margin-left: 10px;">Learn More</a>
-                @endif
+    <!-- Certification Banner -->
+    @php $certBanner = cbFirst('cert_banner'); @endphp
+    @if($certBanner)
+    <div class="cert-banner">
+        <div class="container">
+            <div class="cert-banner-inner">
+                <div class="cert-badges">
+                    <span class="cert-badge"><i class="fa-solid fa-leaf"></i> OEKO-TEX</span>
+                    <span class="cert-badge"><i class="fa-solid fa-seedling"></i> GOTS</span>
+                    <span class="cert-badge"><i class="fa-solid fa-check-double"></i> WRAP</span>
+                </div>
+                <div class="cert-banner-text">
+                    <i class="{{ $certBanner->icon }}"></i>
+                    <span>{!! $certBanner->content !!}</span>
+                </div>
+                <a href="{{ $certBanner->url }}" class="cert-banner-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
+    </div>
     @endif
 
     <!-- Primary Navigation -->
@@ -63,20 +79,24 @@
         <div class="header-container">
             <a href="/" class="logo">
                 @if(!empty($siteBasic['logo']))
-                    <img src="{{ asset('storage/' . $siteBasic['logo']) }}" alt="{{ $siteBasic['website_name'] }}" style="height: 42px; max-width: 140px; object-fit: contain;">
+                    <img src="{{ asset('storage/' . $siteBasic['logo']) }}" alt="{{ $siteBasic['website_name'] }}">
+                @else
+                    <div class="logo-icon">
+                        <span style="font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 800; color: #fff; line-height: 1;">T</span>
+                    </div>
                 @endif
-                <div>
+                <div class="logo-text-wrap">
                     <div class="logo-text">
                         @if(!empty($siteBasic['website_name']))
                             @php
                                 $name = $siteBasic['website_name'];
                                 $parts = explode(' ', $name, 2);
                                 $firstPart = $parts[0] ?? 'TEX';
-                                $secondPart = $parts[1] ?? 'EUROP';
+                                $secondPart = $parts[1] ?? '';
                             @endphp
-                            {{ $firstPart }}<span style="color: var(--accent);"> {{ $secondPart }}</span>
+                            {{ $firstPart }}@if($secondPart)<span class="logo-accent"> {{ $secondPart }}</span>@endif
                         @else
-                            TEX<span style="color: var(--accent);">EUROP</span>
+                            TEX<span class="logo-accent">EUROP</span>
                         @endif
                     </div>
                     <div class="logo-subtitle">{{ $siteBasic['website_tagline'] ?: 'Global Textile & Apparel' }}</div>
@@ -132,7 +152,16 @@
                         <a href="/resources" class="nav-link {{ Request::is('resources') ? 'active' : '' }}">Resources</a>
                     </li>
                 </ul>
-                <a href="/contact" class="btn btn-primary" style="margin-left: 10px; padding: 10px 24px; font-size: 13px;">Get a Quote</a>
+                <a href="/contact" class="nav-cta"><i class="fa-solid fa-paper-plane"></i> Get a Quote</a>
+
+                <!-- Mobile Language Switcher -->
+                <div class="mobile-lang-switcher">
+                    @foreach(['en' => '🇬🇧 EN', 'ru' => '🇷🇺 RU', 'de' => '🇩🇪 DE', 'fr' => '🇫🇷 FR', 'it' => '🇮🇹 IT'] as $code => $label)
+                        <a href="{{ route('lang.switch', $code) }}"
+                           class="lang-link {{ $currentLocale === $code ? 'active' : '' }}"
+                           title="{{ $label }}">{{ $label }}</a>
+                    @endforeach
+                </div>
             </nav>
 
             <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation">
@@ -164,96 +193,118 @@
         @yield('content')
     </main>
 
-    <!-- Footer -->
+    <!-- ===== FOOTER ===== -->
     <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <!-- About Column -->
-                <div class="footer-column footer-about">
-                    <h4>{{ $siteBasic['website_name'] ?: 'TexEurop' }}</h4>
-                    <p>{{ $siteBasic['company_description'] ?: 'Premier B2B platform connecting global buyers with Bangladesh\'s world-class garment manufacturers. Trusted by leading brands worldwide for quality, compliance, and sustainability.' }}</p>
-                    @if(!empty($siteBasic['footer_logo']))
-                        <img src="{{ asset('storage/' . $siteBasic['footer_logo']) }}" alt="{{ $siteBasic['website_name'] }}" style="height: 28px; max-width: 110px; object-fit: contain; margin-top: 14px; opacity: 0.7;">
-                    @endif
-                    <div class="social-links">
-                        @if($footerConfig && !empty($footerConfig->content_json['facebook_link']))
-                            <a href="{{ $footerConfig->content_json['facebook_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
-                        @endif
-                        @if($footerConfig && !empty($footerConfig->content_json['twitter_link']))
-                            <a href="{{ $footerConfig->content_json['twitter_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
-                        @endif
-                        @if($footerConfig && !empty($footerConfig->content_json['linkedin_link']))
-                            <a href="{{ $footerConfig->content_json['linkedin_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
-                        @endif
-                        <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
-                    </div>
-                </div>
+        <!-- Rainbow Accent Bar -->
+        <div class="footer-accent-bar"></div>
 
-                <!-- Quick Links -->
-                <div class="footer-column">
-                    <h4>Quick Links</h4>
-                    <ul class="footer-links">
-                        <li><a href="/industry">Industry Overview</a></li>
-                        <li><a href="/supplier-directory">Supplier Directory</a></li>
-                        <li><a href="/supply-chain">Supply Chain</a></li>
-                        <li><a href="/certifications">Certifications</a></li>
-                        <li><a href="/sustainability">Sustainability</a></li>
-                        <li><a href="/resources">Resources</a></li>
-                        <li><a href="/contact">Contact Us</a></li>
-                        <li><a href="/careers">Careers</a></li>
-                    </ul>
-                </div>
-
-                <!-- Contact Info -->
-                <div class="footer-column">
-                    <h4>Contact</h4>
-                    <ul class="footer-links">
-                        @php
-                            $address = $siteBasic['contact_address'] ?: ($contactInfo ? $contactInfo->address : 'Vogra, Joydevpur, Gazipur, Bangladesh');
-                            $phone = $siteBasic['contact_phone'] ?: ($contactInfo ? $contactInfo->phone : '+880-2-9262163');
-                            $email = $siteBasic['contact_email'] ?: ($contactInfo ? $contactInfo->email : 'info@texeurop.com');
-                        @endphp
-                        <li style="display: flex; gap: 10px; align-items: flex-start;">
-                            <i class="fa-solid fa-location-dot" style="color: var(--accent); margin-top: 4px;"></i>
-                            <span>{{ $address }}</span>
-                        </li>
-                        <li style="display: flex; gap: 10px; align-items: center;">
-                            <i class="fa-solid fa-phone" style="color: var(--accent);"></i>
-                            <span>{{ $phone }}</span>
-                        </li>
-                        <li style="display: flex; gap: 10px; align-items: center;">
-                            <i class="fa-solid fa-envelope" style="color: var(--accent);"></i>
-                            <span>{{ $email }}</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Industry Stats -->
-                <div class="footer-column footer-subscribe">
-                    <h4>Bangladesh RMG</h4>
-                    <p style="font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 18px;">
-                        The world's 2nd largest apparel exporter with 4,500+ factories, 4M+ skilled workers, and 230+ LEED-certified green factories.
-                    </p>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
-                        <div style="text-align: center; padding: 12px; background: rgba(255,255,255,0.05); border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.08);">
-                            <div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--accent);">$38.7B</div>
-                            <div style="font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px;">Annual Exports</div>
-                        </div>
-                        <div style="text-align: center; padding: 12px; background: rgba(255,255,255,0.05); border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.08);">
-                            <div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--accent);">230+</div>
-                            <div style="font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px;">LEED Factories</div>
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <!-- About Column -->
+                    <div class="footer-column footer-about">
+                        <h4>{{ $siteBasic['website_name'] ?: 'TexEurop' }}</h4>
+                        <p>{{ $siteBasic['company_description'] ?: 'Premier B2B platform connecting global buyers with Bangladesh\'s world-class garment manufacturers. Trusted by leading brands worldwide for quality, compliance, and sustainability.' }}</p>
+                        @if(!empty($siteBasic['footer_logo']))
+                            <img src="{{ asset('storage/' . $siteBasic['footer_logo']) }}" alt="{{ $siteBasic['website_name'] }}" style="height: 30px; max-width: 120px; object-fit: contain; margin-top: 16px; opacity: 0.7;">
+                        @endif
+                        <div class="social-links">
+                            @if($footerConfig && !empty($footerConfig->content_json['facebook_link']))
+                                <a href="{{ $footerConfig->content_json['facebook_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                            @endif
+                            @if($footerConfig && !empty($footerConfig->content_json['twitter_link']))
+                                <a href="{{ $footerConfig->content_json['twitter_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                            @endif
+                            @if($footerConfig && !empty($footerConfig->content_json['linkedin_link']))
+                                <a href="{{ $footerConfig->content_json['linkedin_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                            @endif
+                            <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
                         </div>
                     </div>
-                    <a href="/contact" class="btn btn-primary" style="width: 100%; text-align: center; padding: 12px 24px; font-size: 13px;">Start Sourcing Today</a>
+
+                    <!-- Quick Links -->
+                    <div class="footer-column">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="/industry">Industry Overview</a></li>
+                            <li><a href="/supplier-directory">Supplier Directory</a></li>
+                            <li><a href="/supply-chain">Supply Chain</a></li>
+                            <li><a href="/certifications">Certifications</a></li>
+                            <li><a href="/sustainability">Sustainability</a></li>
+                            <li><a href="/resources">Resources</a></li>
+                            <li><a href="/careers">Careers</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="footer-column">
+                        <h4>Contact Us</h4>
+                        <ul class="footer-links">
+                            @php
+                                $address = $siteBasic['contact_address'] ?: ($contactInfo ? $contactInfo->address : 'Vogra, Joydevpur, Gazipur, Bangladesh');
+                                $phone = $siteBasic['contact_phone'] ?: ($contactInfo ? $contactInfo->phone : '+880-2-9262163');
+                                $email = $siteBasic['contact_email'] ?: ($contactInfo ? $contactInfo->email : 'info@texeurop.com');
+                            @endphp
+                            <li>
+                                <a href="javascript:void(0)">
+                                    <i class="fa-solid fa-location-dot" style="color: var(--accent); width: 16px; text-align: center;"></i>
+                                    {{ $address }}
+                                </a>
+                            </li>
+                            <li>
+                                <a href="tel:{{ $phone }}">
+                                    <i class="fa-solid fa-phone" style="color: var(--teal); width: 16px; text-align: center;"></i>
+                                    {{ $phone }}
+                                </a>
+                            </li>
+                            <li>
+                                <a href="mailto:{{ $email }}">
+                                    <i class="fa-solid fa-envelope" style="color: var(--purple); width: 16px; text-align: center;"></i>
+                                    {{ $email }}
+                                </a>
+                            </li>
+                        </ul>
+
+                        <!-- Newsletter -->
+                        <div class="footer-newsletter">
+                            <h4 style="margin-top: 24px; font-size: 14px;">Stay Updated</h4>
+                            <form class="footer-newsletter-form" onsubmit="return false;">
+                                <input type="email" class="footer-newsletter-input" placeholder="Your email address">
+                                <button type="submit" class="footer-newsletter-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Industry Stats + CTA -->
+                    <div class="footer-column footer-subscribe">
+                        <h4>Bangladesh RMG</h4>
+                        <p style="font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 20px;">
+                            The world's 2nd largest apparel exporter with 4,500+ factories, 4M+ skilled workers, and 230+ LEED-certified green factories.
+                        </p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;">
+                            @foreach(cbGroup('footer_stat') as $fstat)
+                            <div class="footer-stat-card">
+                                <div class="footer-stat-num">{{ $fstat->title }}</div>
+                                <div class="footer-stat-label">{{ $fstat->content }}</div>
+                            </div>
+                            @endforeach
+                        </div>
+                        <a href="/contact" class="nav-cta" style="width: 100%; justify-content: center;"><i class="fa-solid fa-rocket"></i> Start Sourcing Today</a>
+                    </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Footer Bottom -->
-            <div class="footer-bottom">
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                 <div>
                     {{ $footerConfig ? ($footerConfig->content_json['copyright'] ?? '') : '© ' . date('Y') . ' ' . ($siteBasic['copyright_text'] ?: 'TexEurop Ltd.') . '. All Rights Reserved.' }}
                 </div>
-                <div>
+                <div class="footer-bottom-links">
+                    <a href="/contact">Contact</a>
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/terms">Terms of Service</a>
                     <a href="/admin/login">Admin</a>
                 </div>
             </div>
@@ -266,6 +317,11 @@
     <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle Dark Mode">
         <span class="icon-moon"><i class="fa-solid fa-moon"></i></span>
         <span class="icon-sun"><i class="fa-solid fa-sun"></i></span>
+    </button>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
     </button>
 
     <script>
@@ -300,6 +356,14 @@
                 }
             });
             window.addEventListener('resize', function() { if (window.innerWidth > 768) closeNav(); });
+
+            // Back to top
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 400) { backToTop.classList.add('visible'); }
+                else { backToTop.classList.remove('visible'); }
+            });
+            backToTop.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
             // Gallery filter tabs
             const tabs = document.querySelectorAll('.gallery-tab');

@@ -123,6 +123,23 @@ class TemplateController extends Controller
         return redirect()->route('admin.templates.index')->with('success', "Template '{$template->name}' activated and applied to homepage.");
     }
 
+    public function deactivate($id)
+    {
+        $template = HomepageTemplate::findOrFail($id);
+
+        if (!$template->is_active) {
+            return back()->with('error', 'Template is already inactive.');
+        }
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($template) {
+            $template->update(['is_active' => false]);
+
+            HomepageSection::query()->update(['is_active' => false]);
+        });
+
+        return redirect()->route('admin.templates.index')->with('success', "Template '{$template->name}' deactivated. All sections disabled on homepage.");
+    }
+
     public function destroy($id)
     {
         $template = HomepageTemplate::findOrFail($id);

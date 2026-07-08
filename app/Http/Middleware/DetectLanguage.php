@@ -18,6 +18,17 @@ class DetectLanguage
 
     public function handle(Request $request, Closure $next)
     {
+        $supported = ['en', 'ru', 'de', 'fr', 'it'];
+
+        $cookieLocale = $request->cookie('locale');
+        if ($cookieLocale && in_array($cookieLocale, $supported)) {
+            if (session('locale') !== $cookieLocale) {
+                session(['locale' => $cookieLocale]);
+            }
+            app()->setLocale($cookieLocale);
+            return $next($request);
+        }
+
         if (session()->has('locale')) {
             app()->setLocale(session('locale'));
             return $next($request);
