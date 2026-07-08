@@ -26,15 +26,15 @@ class SiteSettingsServiceProvider extends ServiceProvider
             }
 
             $colors = [
-                'primary' => '#003849',
-                'accent' => '#107eb6',
-                'accent_hover' => '#0d6a9a',
-                'accent_light' => '#e8f4f8',
-                'dark' => '#1a1a2e',
-                'dark_alt' => '#16213e',
-                'text_main' => '#2d3748',
+                'primary' => '#0C2340',
+                'accent' => '#C8973E',
+                'accent_hover' => '#b0852f',
+                'accent_light' => '#f5e6cc',
+                'dark' => '#0f1419',
+                'dark_alt' => '#1a2332',
+                'text_main' => '#1a2332',
                 'text_muted' => '#6b7a8d',
-                'gold' => '#c8a951',
+                'gold' => '#C8973E',
             ];
 
             if ($hasTable) {

@@ -10,20 +10,6 @@
         <link rel="icon" type="image/x-icon" href="{{ asset('storage/' . $siteBasic['favicon']) }}">
     @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>
-        .lang-bar { position: fixed; top: 50%; right: 0; transform: translateY(-50%); z-index: 9999; display: flex; flex-direction: column; border-radius: 8px 0 0 8px; overflow: hidden; box-shadow: -2px 0 12px rgba(0,0,0,0.15); }
-        .lang-bar a { display: flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: 11px; font-weight: 600; text-decoration: none; color: #fff; background: var(--primary, #003849); border-bottom: 1px solid rgba(255,255,255,0.1); transition: all 0.2s; white-space: nowrap; }
-        .lang-bar a:last-child { border-bottom: none; }
-        .lang-bar a:hover { background: var(--accent, #107eb6); padding-left: 16px; }
-        .lang-bar a.active { background: var(--accent, #107eb6); font-weight: 800; }
-        .lang-bar a .flag { font-size: 16px; line-height: 1; }
-        @media (max-width: 768px) {
-            .lang-bar { top: auto; bottom: 80px; right: 10px; flex-direction: row; border-radius: 8px; }
-            .lang-bar a { padding: 8px 10px; border-bottom: none; border-right: 1px solid rgba(255,255,255,0.1); font-size: 10px; flex-direction: column; gap: 2px; }
-            .lang-bar a:last-child { border-right: none; }
-            .lang-bar a .flag { font-size: 18px; }
-        }
-    </style>
     @yield('styles')
 </head>
 <body style="--primary: {{ $siteColors['primary'] }}; --accent: {{ $siteColors['accent'] }}; --accent-hover: {{ $siteColors['accent_hover'] }}; --accent-light: {{ $siteColors['accent_light'] }}; --dark: {{ $siteColors['dark'] }}; --dark-alt: {{ $siteColors['dark_alt'] }}; --text-main: {{ $siteColors['text_main'] }}; --text-muted: {{ $siteColors['text_muted'] }}; --gold: {{ $siteColors['gold'] }};">
@@ -35,21 +21,12 @@
         $currentLocale = app()->getLocale();
     @endphp
 
-    <!-- Language Switcher Bar -->
-    <div class="lang-bar">
-        <a href="{{ route('lang.switch', 'en') }}" class="{{ $currentLocale === 'en' ? 'active' : '' }}"><span class="flag">🇬🇧</span> EN</a>
-        <a href="{{ route('lang.switch', 'ru') }}" class="{{ $currentLocale === 'ru' ? 'active' : '' }}"><span class="flag">🇷🇺</span> RU</a>
-        <a href="{{ route('lang.switch', 'de') }}" class="{{ $currentLocale === 'de' ? 'active' : '' }}"><span class="flag">🇩🇪</span> DE</a>
-        <a href="{{ route('lang.switch', 'fr') }}" class="{{ $currentLocale === 'fr' ? 'active' : '' }}"><span class="flag">🇫🇷</span> FR</a>
-        <a href="{{ route('lang.switch', 'it') }}" class="{{ $currentLocale === 'it' ? 'active' : '' }}"><span class="flag">🇮🇹</span> IT</a>
-    </div>
-
     <!-- Top Bar -->
     @if(($siteSettings['show_top_bar'] ?? '1') === '1')
     <div class="top-bar">
         <div class="container">
             <div class="top-bar-left">
-                <span><i class="fa-solid fa-phone"></i> {{ $siteBasic['contact_phone'] ?: ($contactInfo ? $contactInfo->phone : '+880 2 8932456') }}</span>
+                <span><i class="fa-solid fa-phone"></i> {{ $siteBasic['contact_phone'] ?: ($contactInfo ? $contactInfo->phone : '+880-2-9262163') }}</span>
                 <span><i class="fa-solid fa-envelope"></i> {{ $siteBasic['contact_email'] ?: ($contactInfo ? $contactInfo->email : 'info@texeurop.com') }}</span>
                 <span><i class="fa-solid fa-location-dot"></i> {{ $siteBasic['contact_address'] ?: ($contactInfo ? $contactInfo->address : 'Dhaka, Bangladesh') }}</span>
             </div>
@@ -71,11 +48,11 @@
 
     <!-- Header Banner -->
     @if($topBanner)
-        <div style="background: linear-gradient(90deg, var(--accent) 0%, var(--primary) 100%); color: #fff; padding: 10px 20px; font-size: 13px; font-weight: 500; text-align: center;">
+        <div style="background: linear-gradient(90deg, var(--teal) 0%, var(--primary) 100%); color: #fff; padding: 10px 20px; font-size: 13px; font-weight: 500; text-align: center;">
             <div class="container" style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
                 <span><i class="fa-solid fa-bullhorn"></i> <strong>{{ $topBanner->title }}:</strong> {{ $topBanner->content }}</span>
                 @if($topBanner->link)
-                    <a href="{{ $topBanner->link }}" style="text-decoration: underline; color: #fff; font-weight: bold; margin-left: 10px;">{{ __('topbar.learn_more') }}</a>
+                    <a href="{{ $topBanner->link }}" style="text-decoration: underline; color: #fff; font-weight: bold; margin-left: 10px;">Learn More</a>
                 @endif
             </div>
         </div>
@@ -84,12 +61,12 @@
     <!-- Primary Navigation -->
     <header class="site-header">
         <div class="header-container">
-            <a href="/" class="logo" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+            <a href="/" class="logo">
                 @if(!empty($siteBasic['logo']))
-                    <img src="{{ asset('storage/' . $siteBasic['logo']) }}" alt="{{ $siteBasic['website_name'] }}" style="height: 45px; max-width: 150px; object-fit: contain;">
+                    <img src="{{ asset('storage/' . $siteBasic['logo']) }}" alt="{{ $siteBasic['website_name'] }}" style="height: 42px; max-width: 140px; object-fit: contain;">
                 @endif
                 <div>
-                    <div class="logo-text" style="font-size: 24px; line-height: 1.2; display: inline-block;">
+                    <div class="logo-text">
                         @if(!empty($siteBasic['website_name']))
                             @php
                                 $name = $siteBasic['website_name'];
@@ -97,12 +74,12 @@
                                 $firstPart = $parts[0] ?? 'TEX';
                                 $secondPart = $parts[1] ?? 'EUROP';
                             @endphp
-                            {{ $firstPart }}@if($secondPart)<span style="color: var(--accent);"> {{ $secondPart }}</span>@endif
+                            {{ $firstPart }}<span style="color: var(--accent);"> {{ $secondPart }}</span>
                         @else
                             TEX<span style="color: var(--accent);">EUROP</span>
                         @endif
                     </div>
-                    <div style="font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 1px;">{{ $siteBasic['website_tagline'] ?: __('topbar.logo_subtitle') }}</div>
+                    <div class="logo-subtitle">{{ $siteBasic['website_tagline'] ?: 'Global Textile & Apparel' }}</div>
                 </div>
             </a>
 
@@ -137,9 +114,27 @@
                             </li>
                         @endforeach
                     @endif
+
+                    <!-- Dedicated Inner Pages -->
+                    <li class="nav-item">
+                        <a href="/industry" class="nav-link {{ Request::is('industry') ? 'active' : '' }}">Industry</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/supplier-directory" class="nav-link {{ Request::is('supplier-directory') ? 'active' : '' }}">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/supply-chain" class="nav-link {{ Request::is('supply-chain') ? 'active' : '' }}">Supply Chain</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/certifications" class="nav-link {{ Request::is('certifications') ? 'active' : '' }}">Certifications</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/resources" class="nav-link {{ Request::is('resources') ? 'active' : '' }}">Resources</a>
+                    </li>
                 </ul>
+                <a href="/contact" class="btn btn-primary" style="margin-left: 10px; padding: 10px 24px; font-size: 13px;">Get a Quote</a>
             </nav>
-            <!-- Mobile Menu Toggle -->
+
             <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation">
                 <span></span><span></span><span></span>
             </button>
@@ -175,10 +170,10 @@
             <div class="footer-grid">
                 <!-- About Column -->
                 <div class="footer-column footer-about">
-                    <h4>{{ $siteBasic['website_name'] ?: __('footer.about_title') }}</h4>
-                    <p>{{ $siteBasic['company_description'] ?: __('footer.about_text') }}</p>
+                    <h4>{{ $siteBasic['website_name'] ?: 'TexEurop' }}</h4>
+                    <p>{{ $siteBasic['company_description'] ?: 'Premier B2B platform connecting global buyers with Bangladesh\'s world-class garment manufacturers. Trusted by leading brands worldwide for quality, compliance, and sustainability.' }}</p>
                     @if(!empty($siteBasic['footer_logo']))
-                        <img src="{{ asset('storage/' . $siteBasic['footer_logo']) }}" alt="{{ $siteBasic['website_name'] }}" style="height: 30px; max-width: 120px; object-fit: contain; margin-top: 10px;">
+                        <img src="{{ asset('storage/' . $siteBasic['footer_logo']) }}" alt="{{ $siteBasic['website_name'] }}" style="height: 28px; max-width: 110px; object-fit: contain; margin-top: 14px; opacity: 0.7;">
                     @endif
                     <div class="social-links">
                         @if($footerConfig && !empty($footerConfig->content_json['facebook_link']))
@@ -196,23 +191,26 @@
 
                 <!-- Quick Links -->
                 <div class="footer-column">
-                    <h4>{{ __('footer.quick_links') }}</h4>
+                    <h4>Quick Links</h4>
                     <ul class="footer-links">
-                        @if($navMenu && is_array($navMenu->items))
-                            @foreach($navMenu->items as $itemIdx => $item)
-                                <li><a href="{{ $item['url'] }}">{{ __t('content.menu.' . $navMenu->id . '.item_' . $itemIdx . '.title', $item['title'] ?? '') }}</a></li>
-                            @endforeach
-                        @endif
+                        <li><a href="/industry">Industry Overview</a></li>
+                        <li><a href="/supplier-directory">Supplier Directory</a></li>
+                        <li><a href="/supply-chain">Supply Chain</a></li>
+                        <li><a href="/certifications">Certifications</a></li>
+                        <li><a href="/sustainability">Sustainability</a></li>
+                        <li><a href="/resources">Resources</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
+                        <li><a href="/careers">Careers</a></li>
                     </ul>
                 </div>
 
                 <!-- Contact Info -->
                 <div class="footer-column">
-                    <h4>{{ __('footer.headquarters') }}</h4>
+                    <h4>Contact</h4>
                     <ul class="footer-links">
                         @php
-                            $address = $siteBasic['contact_address'] ?: ($contactInfo ? $contactInfo->address : 'Plot 22-25, Adamjee Export Processing Zone, Siddhirganj, Narayanganj-1431, Dhaka, Bangladesh');
-                            $phone = $siteBasic['contact_phone'] ?: ($contactInfo ? $contactInfo->phone : '+880 2 8932456');
+                            $address = $siteBasic['contact_address'] ?: ($contactInfo ? $contactInfo->address : 'Vogra, Joydevpur, Gazipur, Bangladesh');
+                            $phone = $siteBasic['contact_phone'] ?: ($contactInfo ? $contactInfo->phone : '+880-2-9262163');
                             $email = $siteBasic['contact_email'] ?: ($contactInfo ? $contactInfo->email : 'info@texeurop.com');
                         @endphp
                         <li style="display: flex; gap: 10px; align-items: flex-start;">
@@ -230,28 +228,33 @@
                     </ul>
                 </div>
 
-                <!-- Newsletter -->
+                <!-- Industry Stats -->
                 <div class="footer-column footer-subscribe">
-                    <h4>{{ __('footer.newsletter') }}</h4>
-                    <p>{{ __('footer.newsletter_text') }}</p>
-                    <form action="{{ route('site.subscribe') }}" method="POST" class="subscribe-form">
-                        @csrf
-                        <input type="email" name="email" class="subscribe-input" placeholder="{{ __('footer.email_placeholder') }}" required>
-                        <button type="submit" class="subscribe-btn">{{ __('footer.subscribe') }}</button>
-                    </form>
-                    @error('email')
-                        <div style="color: #f87171; font-size: 11px; margin-top: 5px;">{{ $message }}</div>
-                    @enderror
+                    <h4>Bangladesh RMG</h4>
+                    <p style="font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 18px;">
+                        The world's 2nd largest apparel exporter with 4,500+ factories, 4M+ skilled workers, and 230+ LEED-certified green factories.
+                    </p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                        <div style="text-align: center; padding: 12px; background: rgba(255,255,255,0.05); border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.08);">
+                            <div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--accent);">$38.7B</div>
+                            <div style="font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px;">Annual Exports</div>
+                        </div>
+                        <div style="text-align: center; padding: 12px; background: rgba(255,255,255,0.05); border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.08);">
+                            <div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--accent);">230+</div>
+                            <div style="font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px;">LEED Factories</div>
+                        </div>
+                    </div>
+                    <a href="/contact" class="btn btn-primary" style="width: 100%; text-align: center; padding: 12px 24px; font-size: 13px;">Start Sourcing Today</a>
                 </div>
             </div>
 
             <!-- Footer Bottom -->
             <div class="footer-bottom">
                 <div>
-                    {{ $footerConfig ? ($footerConfig->content_json['copyright'] ?? '') : '© ' . date('Y') . ' ' . ($siteBasic['copyright_text'] ?: 'TexEurop Ltd.') . ' ' . __('footer.all_rights') }}
+                    {{ $footerConfig ? ($footerConfig->content_json['copyright'] ?? '') : '© ' . date('Y') . ' ' . ($siteBasic['copyright_text'] ?: 'TexEurop Ltd.') . '. All Rights Reserved.' }}
                 </div>
                 <div>
-                    <a href="/admin/login">{{ __('nav.admin') }}</a>
+                    <a href="/admin/login">Admin</a>
                 </div>
             </div>
         </div>
@@ -259,7 +262,7 @@
 
     @yield('scripts')
 
-    <!-- Dark Mode Toggle Button -->
+    <!-- Dark Mode Toggle -->
     <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle Dark Mode">
         <span class="icon-moon"><i class="fa-solid fa-moon"></i></span>
         <span class="icon-sun"><i class="fa-solid fa-sun"></i></span>
@@ -267,43 +270,23 @@
 
     <script>
         (function() {
-            // Dark mode toggle
+            // Dark mode
             const toggle = document.getElementById('darkModeToggle');
             const body = document.body;
             const STORAGE_KEY = 'texeurop-dark-mode';
-
-            if (localStorage.getItem(STORAGE_KEY) === 'true') {
-                body.classList.add('dark-mode');
-            }
-
+            if (localStorage.getItem(STORAGE_KEY) === 'true') body.classList.add('dark-mode');
             toggle.addEventListener('click', function() {
                 body.classList.toggle('dark-mode');
                 localStorage.setItem(STORAGE_KEY, body.classList.contains('dark-mode'));
             });
 
-            // Mobile menu toggle
+            // Mobile menu
             const mobileToggle = document.getElementById('mobileMenuToggle');
             const nav = document.querySelector('nav');
             const overlay = document.getElementById('navOverlay');
-
-            function closeNav() {
-                mobileToggle.classList.remove('active');
-                nav.classList.remove('open');
-                overlay.classList.remove('active');
-                body.style.overflow = '';
-            }
-
-            function openNav() {
-                mobileToggle.classList.add('active');
-                nav.classList.add('open');
-                overlay.classList.add('active');
-                body.style.overflow = 'hidden';
-            }
-
-            mobileToggle.addEventListener('click', function() {
-                nav.classList.contains('open') ? closeNav() : openNav();
-            });
-
+            function closeNav() { mobileToggle.classList.remove('active'); nav.classList.remove('open'); overlay.classList.remove('active'); body.style.overflow = ''; }
+            function openNav() { mobileToggle.classList.add('active'); nav.classList.add('open'); overlay.classList.add('active'); body.style.overflow = 'hidden'; }
+            mobileToggle.addEventListener('click', function() { nav.classList.contains('open') ? closeNav() : openNav(); });
             overlay.addEventListener('click', closeNav);
 
             // Mobile dropdown toggle
@@ -312,18 +295,11 @@
                 const dropdown = item.querySelector('.dropdown-menu');
                 if (dropdown) {
                     link.addEventListener('click', function(e) {
-                        if (window.innerWidth <= 768) {
-                            e.preventDefault();
-                            item.classList.toggle('dropdown-open');
-                        }
+                        if (window.innerWidth <= 768) { e.preventDefault(); item.classList.toggle('dropdown-open'); }
                     });
                 }
             });
-
-            // Close nav on resize to desktop
-            window.addEventListener('resize', function() {
-                if (window.innerWidth > 768) closeNav();
-            });
+            window.addEventListener('resize', function() { if (window.innerWidth > 768) closeNav(); });
 
             // Gallery filter tabs
             const tabs = document.querySelectorAll('.gallery-tab');
@@ -334,11 +310,7 @@
                     tab.classList.add('active');
                     var filter = tab.dataset.filter;
                     items.forEach(function(item) {
-                        if (filter === 'all' || item.dataset.category === filter) {
-                            item.classList.remove('hidden');
-                        } else {
-                            item.classList.add('hidden');
-                        }
+                        if (filter === 'all' || item.dataset.category === filter) { item.classList.remove('hidden'); } else { item.classList.add('hidden'); }
                     });
                 });
             });
@@ -349,31 +321,20 @@
             var videoTitle = document.getElementById('videoTitle');
             var videoClose = document.getElementById('videoClose');
             var videoBackdrop = document.getElementById('videoBackdrop');
-
-            document.querySelectorAll('.video-item').forEach(function(item) {
-                item.addEventListener('click', function() {
-                    var url = item.dataset.video;
-                    var title = item.dataset.title;
-                    videoFrame.src = url;
-                    videoTitle.textContent = title;
-                    videoLightbox.classList.add('active');
-                    document.body.style.overflow = 'hidden';
+            if (videoLightbox) {
+                document.querySelectorAll('.video-item').forEach(function(item) {
+                    item.addEventListener('click', function() {
+                        videoFrame.src = item.dataset.video;
+                        videoTitle.textContent = item.dataset.title;
+                        videoLightbox.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    });
                 });
-            });
-
-            function closeVideoLightbox() {
-                videoLightbox.classList.remove('active');
-                videoFrame.src = '';
-                document.body.style.overflow = '';
+                function closeVideoLightbox() { videoLightbox.classList.remove('active'); videoFrame.src = ''; document.body.style.overflow = ''; }
+                if (videoClose) videoClose.addEventListener('click', closeVideoLightbox);
+                if (videoBackdrop) videoBackdrop.addEventListener('click', closeVideoLightbox);
+                document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && videoLightbox.classList.contains('active')) closeVideoLightbox(); });
             }
-
-            videoClose.addEventListener('click', closeVideoLightbox);
-            videoBackdrop.addEventListener('click', closeVideoLightbox);
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && videoLightbox.classList.contains('active')) {
-                    closeVideoLightbox();
-                }
-            });
         })();
     </script>
 
@@ -391,47 +352,15 @@
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightboxImg');
             const lightboxCaption = document.getElementById('lightboxCaption');
-            let items = [];
-            let currentIndex = 0;
-
-            function openLightbox(index) {
-                items = Array.from(document.querySelectorAll('.gallery-zoom-item'));
-                currentIndex = index;
-                updateLightbox();
-                lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            }
-
-            function closeLightbox() {
-                lightbox.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-
-            function updateLightbox() {
-                const item = items[currentIndex];
-                const img = item.querySelector('img');
-                lightboxImg.src = img.src;
-                lightboxImg.alt = img.alt;
-                lightboxCaption.textContent = item.dataset.caption || '';
-            }
-
-            document.querySelectorAll('.gallery-zoom-item').forEach(function(item, index) {
-                item.addEventListener('click', function() { openLightbox(index); });
-            });
-
+            let items = [], currentIndex = 0;
+            function openLightbox(index) { items = Array.from(document.querySelectorAll('.gallery-zoom-item')); currentIndex = index; updateLightbox(); lightbox.classList.add('active'); document.body.style.overflow = 'hidden'; }
+            function closeLightbox() { lightbox.classList.remove('active'); document.body.style.overflow = ''; }
+            function updateLightbox() { const item = items[currentIndex]; const img = item.querySelector('img'); lightboxImg.src = img.src; lightboxImg.alt = img.alt; lightboxCaption.textContent = item.dataset.caption || ''; }
+            document.querySelectorAll('.gallery-zoom-item').forEach(function(item, index) { item.addEventListener('click', function() { openLightbox(index); }); });
             document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
             lightbox.addEventListener('click', function(e) { if (e.target === lightbox) closeLightbox(); });
-
-            document.getElementById('lightboxPrev').addEventListener('click', function() {
-                currentIndex = (currentIndex - 1 + items.length) % items.length;
-                updateLightbox();
-            });
-
-            document.getElementById('lightboxNext').addEventListener('click', function() {
-                currentIndex = (currentIndex + 1) % items.length;
-                updateLightbox();
-            });
-
+            document.getElementById('lightboxPrev').addEventListener('click', function() { currentIndex = (currentIndex - 1 + items.length) % items.length; updateLightbox(); });
+            document.getElementById('lightboxNext').addEventListener('click', function() { currentIndex = (currentIndex + 1) % items.length; updateLightbox(); });
             document.addEventListener('keydown', function(e) {
                 if (!lightbox.classList.contains('active')) return;
                 if (e.key === 'Escape') closeLightbox();

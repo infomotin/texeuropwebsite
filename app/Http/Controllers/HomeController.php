@@ -22,6 +22,7 @@ use App\Models\DownloadableDocument;
 use App\Models\HomepageSection;
 use App\Models\SiteSetting;
 use App\Models\ContentBlock;
+use App\Models\AwardCertification;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -123,6 +124,158 @@ class HomeController extends Controller
             ->get();
 
         return view('site.catalog.show', compact('category', 'products'));
+    }
+
+    /**
+     * Display the industry overview page.
+     */
+    public function industry()
+    {
+        $certifications = AwardCertification::where('status', 'active')->orderBy('sort_order')->get();
+        $stats = [
+            ['value' => '$38.7B', 'label' => 'Annual Export Value', 'icon' => 'fa-chart-line'],
+            ['value' => '4,500+', 'label' => 'Active Factories', 'icon' => 'fa-industry'],
+            ['value' => '4M+', 'label' => 'Skilled Workers', 'icon' => 'fa-users'],
+            ['value' => '230+', 'label' => 'LEED Green Factories', 'icon' => 'fa-leaf'],
+            ['value' => '2nd', 'label' => 'Largest Apparel Exporter', 'icon' => 'fa-trophy'],
+            ['value' => '160+', 'label' => 'Export Destinations', 'icon' => 'fa-globe'],
+        ];
+        return view('site.industry', compact('certifications', 'stats'));
+    }
+
+    /**
+     * Display the supplier directory page with filtering.
+     */
+    public function supplierDirectory(Request $request)
+    {
+        $query = \App\Models\Supplier::where('status', 'active')->orderBy('sort_order');
+
+        // Apply filters
+        if ($request->filled('category')) {
+            $query->whereJsonContains('product_categories', $request->category);
+        }
+        if ($request->filled('certification')) {
+            $query->whereJsonContains('certifications', $request->certification);
+        }
+        if ($request->filled('location')) {
+            $query->where('location', 'like', '%' . $request->location . '%');
+        }
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%")
+                  ->orWhere('location', 'like', "%{$search}%");
+            });
+        }
+
+        $suppliers = $query->paginate(12)->appends($request->query());
+
+        $distinctCategories = ['Denim', 'Knitwear', 'Woven', 'Activewear', 'Outerwear', 'Accessories', 'Trims', 'Formal Wear'];
+        $distinctCertifications = ['WRAP Gold', 'WRAP Platinum', 'BSCI', 'GOTS', 'LEED Platinum', 'LEED Gold', 'OEKO-TEX', 'OEKO-TEX Standard 100', 'RSC Accord', 'ISO 9001', 'GRS (Global Recycled Standard)'];
+        $distinctLocations = ['Chittagong', 'Gazipur', 'Savar', 'Narayanganj', 'Dhaka'];
+
+        return view('site.supplier-directory', compact('suppliers', 'distinctCategories', 'distinctCertifications', 'distinctLocations'));
+    }
+
+    /**
+     * Handle B2B RFQ submission.
+     */
+    public function submitRfq(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'company_name' => 'required|string|max:255',
+            'category' => 'required|string',
+            'material_spec' => 'nullable|string|max:255',
+            'fabric_weight' => 'nullable|string|max:255',
+            'quantity' => 'required|integer|min:1',
+            'lead_time' => 'nullable|string|max:255',
+            'incoterm' => 'required|string|in:FOB,CIF,EXW',
+            'message' => 'required|string|max:5000',
+            'tech_pack' => 'nullable|file|mimes:pdf,zip,rar,jpg,jpeg,png|max:10240',
+        ]);
+
+        $filePath = null;
+        if ($request->hasFile('tech_pack')) {
+            $filePath = $request->file('tech_pack')->store('tech_packs', 'public');
+        }
+
+        // Store as ContactSubmission to reuse existing admin CRM features
+        $subject = "B2B RFQ Request - " . $request->category . " (" . $request->quantity . " pcs)";
+        $messageContent = "Company: " . $request->company_name . "\n" .
+                          "Category: " . $request->category . "\n" .
+                          "Material Spec: " . ($request->material_spec ?? 'N/A') . "\n" .
+                          "Fabric Weight: " . ($request->fabric_weight ?? 'N/A') . "\n" .
+                          "Quantity: " . $request->quantity . " pcs\n" .
+                          "Lead Time: " . ($request->lead_time ?? 'N/A') . "\n" .
+                          "Incoterm: " . $request->incoterm . "\n" .
+                          "Tech Pack: " . ($filePath ? asset('storage/' . $filePath) : 'None') . "\n\n" .
+                          "Buyer Message:\n" . $request->message;
+
+        $submission = \App\Models\ContactSubmission::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'subject' => $subject,
+            'message' => $messageContent,
+            'status' => 'unread',
+        ]);
+
+        // Send automated confirmation email
+        try {
+            \Illuminate\Support\Facades\Mail::to($request->email)->send(
+                new \App\Mail\ContactAcknowledgmentMail($submission)
+            );
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Mail delivery failed for B2B RFQ: ' . $e->getMessage());
+        }
+
+        return back()->with('success', 'Your B2B Sourcing RFQ has been successfully submitted to our merchandising team.');
+    }
+
+    /**
+     * Display the supply chain & process page.
+     */
+    public function supplyChain()
+    {
+        $certifications = AwardCertification::where('status', 'active')->orderBy('sort_order')->get();
+        return view('site.supply-chain', compact('certifications'));
+    }
+
+    /**
+     * Display the certifications & compliance page.
+     */
+    public function certifications()
+    {
+        $certifications = AwardCertification::where('status', 'active')->orderBy('sort_order')->get();
+        $complianceBlocks = ContentBlock::active()->group('certification')->ordered()->get();
+        return view('site.certifications', compact('certifications', 'complianceBlocks'));
+    }
+
+    /**
+     * Display the resources page (news, blog, downloads).
+     */
+    public function resources()
+    {
+        $posts = Post::where('status', 'published')
+            ->latest()
+            ->paginate(9);
+
+        $posts = $posts->reject(function ($post) {
+            return $post->isBanned();
+        });
+
+        $documents = DownloadableDocument::where('status', 'active')
+            ->orderBy('order')
+            ->get();
+
+        $notices = Notice::where('status', 'active')
+            ->latest()
+            ->limit(5)
+            ->get();
+
+        return view('site.resources', compact('posts', 'documents', 'notices'));
     }
 
     /**

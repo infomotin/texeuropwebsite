@@ -269,9 +269,19 @@ Route::get('/catalog', [HomeController::class, 'catalog'])->name('site.catalog')
 Route::get('/catalog/{slug}', [HomeController::class, 'catalogCategory'])->name('site.catalog.show');
 Route::get('/contact', [HomeController::class, 'contact'])->name('site.contact');
 Route::post('/contact/submit', [HomeController::class, 'submitContact'])->name('site.contact.submit');
+Route::post('/rfq/submit', [HomeController::class, 'submitRfq'])->name('site.rfq.submit');
 Route::get('/careers', [HomeController::class, 'careers'])->name('site.careers');
 Route::get('/careers/{id}', [HomeController::class, 'careerDetail'])->name('site.careers.show');
 Route::post('/careers/{id}/apply', [HomeController::class, 'submitResume'])->name('site.careers.apply');
 
+// Inner Pages
+Route::get('/industry', [HomeController::class, 'industry'])->name('site.industry');
+Route::get('/supplier-directory', [HomeController::class, 'supplierDirectory'])->name('site.supplier-directory');
+Route::get('/supply-chain', [HomeController::class, 'supplyChain'])->name('site.supply-chain');
+Route::get('/certifications', [HomeController::class, 'certifications'])->name('site.certifications');
+Route::get('/resources', [HomeController::class, 'resources'])->name('site.resources');
+
 // Dynamic Page slug catch-all (Must be last!)
 Route::get('/{slug}', [HomeController::class, 'showPage'])->name('site.page');
+
+

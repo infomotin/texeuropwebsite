@@ -182,4 +182,76 @@ class FrontendTest extends TestCase
         $response->assertSee('Effluent Treatment Plant (ETP)');
         $response->assertSee('Zero chemical leakage.');
     }
+
+    /**
+     * Test supplier directory page loading and filters.
+     */
+    public function test_supplier_directory_loads_successfully(): void
+    {
+        // Seed a supplier
+        \App\Models\Supplier::create([
+            'name' => 'Test Denim Factory',
+            'description' => 'A test denim factory in Narayanganj.',
+            'location' => 'Narayanganj, Bangladesh',
+            'capacity' => '1M pcs/month',
+            'certifications' => ['WRAP', 'LEED'],
+            'product_categories' => ['Denim'],
+            'status' => 'active',
+        ]);
+
+        $response = $this->get(route('site.supplier-directory'));
+        $response->assertStatus(200);
+        $response->assertSee('Test Denim Factory');
+        
+        // Filter by Denim category
+        $responseFiltered = $this->get(route('site.supplier-directory', ['category' => 'Denim']));
+        $responseFiltered->assertStatus(200);
+        $responseFiltered->assertSee('Test Denim Factory');
+
+        // Filter by Knitwear category (should be empty state)
+        $responseEmpty = $this->get(route('site.supplier-directory', ['category' => 'Knitwear']));
+        $responseEmpty->assertStatus(200);
+        $responseEmpty->assertSee('No factories match your filter');
+    }
+
+    /**
+     * Test B2B RFQ submission saving.
+     */
+    public function test_rfq_submission_saves_in_database(): void
+    {
+        \Illuminate\Support\Facades\Mail::fake();
+        Storage::fake('public');
+
+        $techPack = UploadedFile::fake()->create('techpack.pdf', 500, 'application/pdf');
+
+        $response = $this->post(route('site.rfq.submit'), [
+            'name' => 'Sourcing Director',
+            'email' => 'buyer@h-m.com',
+            'company_name' => 'H&M Sourcing Office',
+            'category' => 'Denim',
+            'material_spec' => '98% Cotton 2% Elastane',
+            'fabric_weight' => '12 Oz',
+            'quantity' => 15000,
+            'lead_time' => '60 Days',
+            'incoterm' => 'FOB',
+            'tech_pack' => $techPack,
+            'message' => 'Detail tech specifications for the autumn line.',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('success');
+
+        $this->assertDatabaseHas('contact_submissions', [
+            'name' => 'Sourcing Director',
+            'email' => 'buyer@h-m.com',
+        ]);
+
+        $submission = ContactSubmission::where('email', 'buyer@h-m.com')->first();
+        $this->assertNotNull($submission);
+        $this->assertStringContainsString('H&M Sourcing Office', $submission->message);
+        $this->assertStringContainsString('15000 pcs', $submission->message);
+
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\ContactAcknowledgmentMail::class);
+    }
 }
+
