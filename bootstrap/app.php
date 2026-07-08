@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'security.guard' => \App\Http\Middleware\SecurityGuard::class,
             'security.headers' => \App\Http\Middleware\SecurityHeaders::class,
             'honeypot' => \App\Http\Middleware\HoneypotGuard::class,
+            'throttle' => \App\Http\Middleware\LocalBypassThrottle::class,
         ]);
         $middleware->web(append: [
             \App\Http\Middleware\DetectLanguage::class,

@@ -45,7 +45,7 @@ class FrontendTest extends TestCase
     {
         $response = $this->get(route('site.home'));
         $response->assertStatus(200);
-        $response->assertSee('Core Business Divisions');
+        $response->assertSee('Why Source from Bangladesh');
     }
 
     /**

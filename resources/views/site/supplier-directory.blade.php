@@ -1,228 +1,496 @@
 @extends('layouts/site')
 
-@section('title', 'Supplier Directory - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
+@section('title', 'Verified RMG Supplier Directory - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
 
 @section('styles')
 <style>
-    .page-hero-custom {
-        position: relative; min-height: 400px;
-        background: linear-gradient(135deg, #0C2340 0%, #1B6B6D 100%);
-        display: flex; align-items: center; overflow: hidden;
+    /* ===== PREMIUM B2B DIRECTORY DESIGN ===== */
+    .directory-hero {
+        background: linear-gradient(135deg, #053321 0%, #006A4E 60%, #1e293b 100%);
+        padding: 90px 0;
+        text-align: center;
+        color: #fff;
+        position: relative;
     }
-    .page-hero-custom::before {
-        content: ''; position: absolute; top: -30%; right: -10%;
-        width: 500px; height: 500px;
-        background: radial-gradient(circle, rgba(200,151,62,0.08) 0%, transparent 70%);
-        border-radius: 50%;
+    .directory-hero h1 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+        color: #fff;
     }
-    .page-hero-custom .hero-inner {
-        position: relative; z-index: 2; max-width: 1200px;
-        margin: 0 auto; padding: 80px 24px; width: 100%;
+    .directory-hero p {
+        font-size: 16px;
+        color: rgba(255,255,255,0.85);
+        max-width: 650px;
+        margin: 0 auto;
+        line-height: 1.6;
     }
-    .page-hero-custom h1 { font-size: 44px; font-weight: 800; color: #fff; margin-bottom: 12px; }
-    .page-hero-custom h1 .highlight { color: var(--accent); }
-    .page-hero-custom p { font-size: 17px; color: rgba(255,255,255,0.7); max-width: 600px; line-height: 1.7; }
-    .page-hero-custom .breadcrumb { margin-top: 20px; font-size: 13px; color: rgba(255,255,255,0.45); }
-    .page-hero-custom .breadcrumb a { color: rgba(255,255,255,0.65); }
-    .page-hero-custom .breadcrumb a:hover { color: var(--accent); }
+    .directory-layout {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 30px;
+        margin-top: 40px;
+    }
+    
+    /* Filters Sidebar */
+    .filter-sidebar {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        height: fit-content;
+        position: sticky;
+        top: 100px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .filter-section {
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .filter-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    .filter-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #0f172a;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .filter-select, .filter-input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 13.5px;
+        background: #fff;
+        color: var(--text-main);
+        transition: border-color 0.2s;
+    }
+    .filter-select:focus, .filter-input:focus {
+        outline: none;
+        border-color: #006A4E;
+    }
+    .btn-apply {
+        width: 100%;
+        background: #006A4E;
+        color: #fff;
+        border: 1px solid #006A4E;
+        padding: 11px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-align: center;
+    }
+    .btn-apply:hover {
+        background: #053321;
+        border-color: #053321;
+    }
+    .btn-clear {
+        display: block;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--text-muted);
+        text-decoration: none;
+        margin-top: 12px;
+        font-weight: 600;
+    }
+    .btn-clear:hover {
+        color: #006A4E;
+    }
 
-    .filter-bar {
-        background: var(--white); border: 1px solid var(--border);
-        border-radius: var(--radius-lg); padding: 24px;
-        margin-bottom: 40px; display: flex; gap: 16px;
-        flex-wrap: wrap; align-items: flex-end;
+    /* Supplier Grid & Cards */
+    .supplier-cards-container {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
     }
-    .filter-group { flex: 1; min-width: 180px; }
-    .filter-group label {
-        display: block; font-size: 12px; font-weight: 600; color: var(--text-muted);
-        text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+    .supplier-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 30px;
+        display: grid;
+        grid-template-columns: 100px 1fr 200px;
+        gap: 24px;
+        align-items: start;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.01);
     }
-    .filter-group select, .filter-group input {
-        width: 100%; padding: 10px 14px; border: 1px solid var(--border);
-        border-radius: var(--radius); font-size: 14px; font-family: 'DM Sans', sans-serif;
-        background: var(--white); color: var(--text-main); transition: var(--transition-fast);
+    .supplier-card:hover {
+        border-color: #006A4E;
+        box-shadow: 0 10px 20px rgba(0,106,78,0.04);
+        transform: translateY(-2px);
     }
-    .filter-group select:focus, .filter-group input:focus {
-        outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,151,62,0.12);
+    .supplier-logo-box {
+        width: 100px;
+        height: 100px;
+        border-radius: var(--radius);
+        background: #f8fafc;
+        border: 1px dashed var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: #006A4E;
     }
-    .filter-actions { display: flex; gap: 8px; }
+    .supplier-info h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
+    .supplier-location {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .supplier-location i {
+        color: #006A4E;
+    }
+    .supplier-desc {
+        font-size: 14.5px;
+        color: #475569;
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+    .tag-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+    .category-tag {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: rgba(0,106,78,0.06);
+        color: #006A4E;
+        padding: 4px 10px;
+        border-radius: 50px;
+    }
+    .cert-tag {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: #fffbeb;
+        color: #d97706;
+        border: 1px solid #fef3c7;
+        padding: 3px 9px;
+        border-radius: 50px;
+    }
+    .cert-tag.leed {
+        background: #ecfdf5;
+        color: #059669;
+        border-color: #d1fae5;
+    }
+    .supplier-metrics {
+        background: #f8fafc;
+        border-left: 3px solid #006A4E;
+        padding: 16px;
+        border-radius: 0 var(--radius) var(--radius) 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .metric-item {
+        margin-bottom: 12px;
+    }
+    .metric-item:last-child {
+        margin-bottom: 0;
+    }
+    .metric-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+    }
+    .metric-value {
+        font-size: 16px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+    .btn-inquire {
+        width: 100%;
+        background: #006A4E;
+        color: #fff;
+        border: 1px solid #006A4E;
+        padding: 10px;
+        border-radius: var(--radius);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        transition: all 0.2s;
+        margin-top: 12px;
+    }
+    .btn-inquire:hover {
+        background: #053321;
+        border-color: #053321;
+        color: #fff;
+    }
 
-    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .product-card {
-        background: var(--white); border: 1px solid var(--border);
-        border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition);
+    .empty-state {
+        text-align: center;
+        padding: 80px 20px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
     }
-    .product-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-4px); }
-    .product-card-img { height: 220px; overflow: hidden; background: var(--section-alt); position: relative; }
-    .product-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
-    .product-card:hover .product-card-img img { transform: scale(1.05); }
-    .product-card-badge {
-        position: absolute; top: 12px; left: 12px; padding: 4px 12px;
-        border-radius: 50px; font-size: 11px; font-weight: 600;
-        background: var(--accent); color: #fff;
+    .empty-state i {
+        font-size: 48px;
+        color: var(--text-light);
+        margin-bottom: 16px;
     }
-    .product-card-body { padding: 20px; }
-    .product-card-body h3 { font-family: 'DM Sans', sans-serif; font-size: 17px; margin-bottom: 6px; }
-    .product-card-body .product-category {
-        font-size: 12px; color: var(--accent); font-weight: 600;
-        text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
+    .empty-state h3 {
+        font-size: 20px;
+        margin-bottom: 8px;
     }
-    .product-card-body p { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
-    .product-meta-row { display: flex; gap: 16px; flex-wrap: wrap; }
-    .product-meta-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
-    .product-meta-item i { color: var(--accent); font-size: 13px; }
 
-    .empty-state { text-align: center; padding: 80px 20px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-    .empty-state i { font-size: 48px; color: var(--text-light); margin-bottom: 16px; }
-    .empty-state h3 { font-family: 'DM Sans', sans-serif; font-size: 20px; margin-bottom: 8px; }
-    .empty-state p { font-size: 14px; color: var(--text-muted); }
-
-    .pagination-links { display: flex; justify-content: center; gap: 8px; margin-top: 40px; }
+    .pagination-links {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 40px;
+    }
     .pagination-links a, .pagination-links span {
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 40px; height: 40px; border-radius: var(--radius); font-size: 14px; font-weight: 600;
-        border: 1px solid var(--border); transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius);
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid var(--border);
+        text-decoration: none;
+        color: var(--text-main);
+        transition: all 0.2s;
     }
-    .pagination-links a:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .pagination-links .active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .pagination-links .disabled { opacity: 0.4; pointer-events: none; }
+    .pagination-links a:hover {
+        background: #006A4E;
+        color: #fff;
+        border-color: #006A4E;
+    }
+    .pagination-links .active {
+        background: #006A4E;
+        color: #fff;
+        border-color: #006A4E;
+    }
+    .pagination-links .disabled {
+        opacity: 0.4;
+        pointer-events: none;
+    }
 
-    @media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1024px) {
+        .supplier-card {
+            grid-template-columns: 80px 1fr;
+        }
+        .supplier-metrics {
+            grid-column: span 2;
+            flex-direction: row;
+            justify-content: space-around;
+            padding: 12px;
+            border-left: none;
+            border-top: 3px solid #006A4E;
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+        .btn-inquire {
+            margin-top: 0;
+            width: auto;
+            align-self: center;
+        }
+    }
     @media (max-width: 768px) {
-        .page-hero-custom h1 { font-size: 30px; }
-        .filter-bar { flex-direction: column; }
-        .filter-group { min-width: 100%; }
-        .product-grid { grid-template-columns: 1fr; }
+        .directory-layout {
+            grid-template-columns: 1fr;
+        }
+        .filter-sidebar {
+            position: relative;
+            top: 0;
+            margin-bottom: 20px;
+        }
     }
 </style>
 @endsection
 
 @section('content')
-<div class="page-hero-custom">
-    <div class="hero-inner">
-        <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Supplier Directory</span></div>
-        <h1>Supplier <span class="highlight">Directory</span></h1>
-        <p>Browse our complete product range and find the right manufacturers for your sourcing needs.</p>
+<!-- Hero -->
+<div class="directory-hero">
+    <div class="container">
+        <h1>RMG Supplier Directory</h1>
+        <p>Direct access to verified garment manufacturers and vertical factories in Bangladesh. Match your production scope, volume, and certifications.</p>
+        <div class="breadcrumb" style="justify-content: center; margin-top: 16px;">
+            <a href="/" style="color: rgba(255,255,255,0.7); text-decoration: none;">Home</a> <span style="margin: 0 8px; color: rgba(255,255,255,0.4);">/</span> <span style="color: #fff;">Supplier Directory</span>
+        </div>
     </div>
 </div>
 
-<section class="section" style="padding-bottom: 0;">
+<!-- Main Directory -->
+<section class="section" style="background: #f8fafc; padding: 60px 0;">
     <div class="container">
-        <form method="GET" action="{{ route('site.supplier-directory') }}" class="filter-bar">
-            <div class="filter-group">
-                <label for="search">Search</label>
-                <input type="text" id="search" name="search" value="{{ request('search') }}" placeholder="Product name, SKU...">
-            </div>
-            <div class="filter-group">
-                <label for="category">Category</label>
-                <select id="category" name="category">
-                    <option value="">All Categories</option>
-                    @foreach($categories as $cat)
-                        <option value="{{ $cat->id }}" {{ request('category') == $cat->id ? 'selected' : '' }}>
-                            {{ $cat->name }} ({{ $cat->products_count }})
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="filter-group">
-                <label for="fabric">Fabric Type</label>
-                <select id="fabric" name="fabric">
-                    <option value="">All Fabrics</option>
-                    @foreach($fabricTypes as $fabric)
-                        <option value="{{ $fabric }}" {{ request('fabric') == $fabric ? 'selected' : '' }}>
-                            {{ $fabric }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="filter-actions">
-                <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-search"></i> Filter</button>
-                <a href="{{ route('site.supplier-directory') }}" class="btn btn-outline btn-sm">Clear</a>
-            </div>
-        </form>
-    </div>
-</section>
-
-<section class="section">
-    <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-            <p style="font-size: 14px; color: var(--text-muted);">
-                Showing {{ $products->firstItem() ?? 0 }}-{{ $products->lastItem() ?? 0 }} of {{ $products->total() }} products
-            </p>
-        </div>
-
-        @if($products->count())
-            <div class="product-grid">
-                @foreach($products as $product)
-                <div class="product-card">
-                    <div class="product-card-img">
-                        @if($product->image)
-                            @if(Str::startsWith($product->image, 'http'))
-                                <img src="{{ $product->image }}" alt="{{ $product->name }}">
-                            @else
-                                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
-                            @endif
-                        @else
-                            <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=600" alt="{{ $product->name }}">
-                        @endif
-                        @if($product->sku)
-                            <span class="product-card-badge">{{ $product->sku }}</span>
-                        @endif
+        <div class="directory-layout">
+            
+            <!-- Filters Sidebar -->
+            <aside class="filter-sidebar">
+                <form method="GET" action="{{ route('site.supplier-directory') }}">
+                    
+                    <div class="filter-section">
+                        <h4 class="filter-title">Search Directory</h4>
+                        <input type="text" name="search" class="filter-input" value="{{ request('search') }}" placeholder="Factory name, keyword...">
                     </div>
-                    <div class="product-card-body">
-                        <div class="product-category">{{ $product->productCategory->name ?? 'General' }}</div>
-                        <h3>{{ $product->name }}</h3>
-                        @if($product->description)
-                            <p>{{ Str::limit($product->description, 100) }}</p>
-                        @endif
-                        <div class="product-meta-row">
-                            @if($product->fabric_type)
-                                <span class="product-meta-item"><i class="fa-solid fa-tag"></i> {{ $product->fabric_type }}</span>
-                            @endif
-                            @if($product->moq)
-                                <span class="product-meta-item"><i class="fa-solid fa-box"></i> MOQ: {{ $product->moq }}</span>
-                            @endif
-                            @if($product->lead_time)
-                                <span class="product-meta-item"><i class="fa-solid fa-clock"></i> {{ $product->lead_time }}</span>
-                            @endif
-                        </div>
-                        <a href="/catalog/{{ $product->productCategory->slug ?? '#' }}" class="btn btn-outline btn-sm" style="margin-top: 16px; width: 100%;">View Category</a>
+                    
+                    <div class="filter-section">
+                        <h4 class="filter-title">Product Category</h4>
+                        <select name="category" class="filter-select">
+                            <option value="">All Categories</option>
+                            @foreach($distinctCategories as $cat)
+                                <option value="{{ $cat }}" {{ request('category') == $cat ? 'selected' : '' }}>{{ $cat }}</option>
+                            @endforeach
+                        </select>
                     </div>
+
+                    <div class="filter-section">
+                        <h4 class="filter-title">Certification</h4>
+                        <select name="certification" class="filter-select">
+                            <option value="">All Certifications</option>
+                            @foreach($distinctCertifications as $cert)
+                                <option value="{{ $cert }}" {{ request('certification') == $cert ? 'selected' : '' }}>{{ $cert }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="filter-section">
+                        <h4 class="filter-title">Location Region</h4>
+                        <select name="location" class="filter-select">
+                            <option value="">All Regions</option>
+                            @foreach($distinctLocations as $loc)
+                                <option value="{{ $loc }}" {{ request('location') == $loc ? 'selected' : '' }}>{{ $loc }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-apply"><i class="fa-solid fa-filter"></i> Apply Filters</button>
+                    <a href="{{ route('site.supplier-directory') }}" class="btn-clear">Clear All</a>
+                </form>
+            </aside>
+
+            <!-- Results List -->
+            <main>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <p style="font-size: 14px; color: var(--text-muted); font-weight: 500;">
+                        Showing {{ $suppliers->firstItem() ?? 0 }}-{{ $suppliers->lastItem() ?? 0 }} of {{ $suppliers->total() }} Sourcing Partners
+                    </p>
                 </div>
-                @endforeach
-            </div>
 
-            <div class="pagination-links">
-                @if($products->onFirstPage())
-                    <span class="disabled"><i class="fa-solid fa-chevron-left"></i></span>
+                @if($suppliers->count())
+                    <div class="supplier-cards-container">
+                        @foreach($suppliers as $supplier)
+                            <div class="supplier-card">
+                                <div class="supplier-logo-box">
+                                    <i class="fa-solid fa-industry"></i>
+                                </div>
+                                <div class="supplier-info">
+                                    <h2>{{ $supplier->name }}</h2>
+                                    <div class="supplier-location">
+                                        <i class="fa-solid fa-location-dot"></i> {{ $supplier->location }}
+                                    </div>
+                                    <p class="supplier-desc">{{ $supplier->description }}</p>
+                                    
+                                    <div class="tag-group">
+                                        @if($supplier->product_categories)
+                                            @foreach($supplier->product_categories as $cat)
+                                                <span class="category-tag">{{ $cat }}</span>
+                                            @endforeach
+                                        @endif
+                                    </div>
+
+                                    <div class="tag-group">
+                                        @if($supplier->certifications)
+                                            @foreach($supplier->certifications as $cert)
+                                                <span class="cert-tag {{ Str::contains(Str::lower($cert), 'leed') ? 'leed' : '' }}">{{ $cert }}</span>
+                                            @endforeach
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="supplier-metrics">
+                                    <div class="metric-item">
+                                        <div class="metric-label">Monthly Capacity</div>
+                                        <div class="metric-value">{{ $supplier->capacity ?? 'N/A' }}</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-label">Trust Score</div>
+                                        <div class="metric-value" style="color: #006A4E;">Verified</div>
+                                    </div>
+                                    <a href="/contact?category={{ urlencode($supplier->product_categories[0] ?? '') }}&company={{ urlencode($supplier->name) }}" class="btn-inquire">Send B2B RFQ</a>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination-links">
+                        @if($suppliers->onFirstPage())
+                            <span class="disabled"><i class="fa-solid fa-chevron-left"></i></span>
+                        @else
+                            <a href="{{ $suppliers->previousPageUrl() }}"><i class="fa-solid fa-chevron-left"></i></a>
+                        @endif
+
+                        @foreach($suppliers->getUrlRange(max(1, $suppliers->currentPage() - 2), min($suppliers->lastPage(), $suppliers->currentPage() + 2)) as $page => $url)
+                            <a href="{{ $url }}" class="{{ $page == $suppliers->currentPage() ? 'active' : '' }}">{{ $page }}</a>
+                        @endforeach
+
+                        @if($suppliers->hasMorePages())
+                            <a href="{{ $suppliers->nextPageUrl() }}"><i class="fa-solid fa-chevron-right"></i></a>
+                        @else
+                            <span class="disabled"><i class="fa-solid fa-chevron-right"></i></span>
+                        @endif
+                    </div>
                 @else
-                    <a href="{{ $products->previousPageUrl() }}"><i class="fa-solid fa-chevron-left"></i></a>
+                    <div class="empty-state">
+                        <i class="fa-solid fa-industry" style="opacity: 0.3;"></i>
+                        <h3>No factories match your filter</h3>
+                        <p>Try clearing some options or entering a different search term.</p>
+                        <a href="{{ route('site.supplier-directory') }}" class="btn" style="background: #006A4E; color: #fff; margin-top: 16px; border-color: #006A4E;">Reset Sourcing Filters</a>
+                    </div>
                 @endif
-                @foreach($products->getUrlRange(max(1, $products->currentPage() - 2), min($products->lastPage(), $products->currentPage() + 2)) as $page => $url)
-                    <a href="{{ $url }}" class="{{ $page == $products->currentPage() ? 'active' : '' }}">{{ $page }}</a>
-                @endforeach
-                @if($products->hasMorePages())
-                    <a href="{{ $products->nextPageUrl() }}"><i class="fa-solid fa-chevron-right"></i></a>
-                @else
-                    <span class="disabled"><i class="fa-solid fa-chevron-right"></i></span>
-                @endif
-            </div>
-        @else
-            <div class="empty-state">
-                <i class="fa-solid fa-box-open"></i>
-                <h3>No products found</h3>
-                <p>Try adjusting your filters or search terms.</p>
-                <a href="{{ route('site.supplier-directory') }}" class="btn btn-primary btn-sm" style="margin-top: 16px;">Clear Filters</a>
-            </div>
-        @endif
+            </main>
+
+        </div>
     </div>
 </section>
 
-<section class="cta-section" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); text-align: center; padding: 80px 0;">
+<!-- Sustainability & Compliance CTA -->
+<section class="section" style="background: #006A4E; color: #fff; text-align: center; padding: 75px 0;">
     <div class="container">
-        <h2 style="font-size: 36px; color: #fff; margin-bottom: 14px;">Can't Find What You Need?</h2>
-        <p style="font-size: 16px; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 32px; line-height: 1.7; position: relative;">We manufacture custom garments to your exact specifications. Send us your requirements.</p>
-        <a href="/contact" class="btn btn-primary btn-lg" style="position: relative;">Request Custom Quote</a>
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 16px;">Leading Global Green Manufacturing</h2>
+        <p style="font-size: 15px; color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">Our factories are checked regularly to maintain international safety, social audits, and carbon-neutral targets. Contact our head merchandising office directly for large-scale custom contracts.</p>
+        <a href="/contact" class="btn" style="background: #fff; color: #006A4E; border-color: #fff; font-weight: 700;">Initiate Global Sourcing RFQ</a>
     </div>
 </section>
 @endsection
