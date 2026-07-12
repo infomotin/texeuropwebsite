@@ -66,7 +66,9 @@
                         </h1>
                         <p class="hero-desc animate-item">{{ $desc }}</p>
                         <div class="hero-actions animate-item">
-                            <a href="{{ $slide->link }}" class="btn btn-primary btn-lg"><i class="fa-solid fa-arrow-right"></i> {{ $btnText }}</a>
+                            @php $slideLink = $slide->link; @endphp
+                        @if(str_contains($slideLink, 'clients')) @php $slideLink = '/supplier-directory'; @endphp @endif
+                        <a href="{{ $slideLink }}" class="btn btn-primary btn-lg"><i class="fa-solid fa-arrow-right"></i> {{ $btnText }}</a>
                             <a href="/contact" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-envelope"></i> {{ __t('hero.request_quote', 'Request a Quote') }}</a>
                         </div>
                     </div>

@@ -1,6 +1,6 @@
 @extends('layouts/site')
 
-@section('title', __t('certifications_page.title_html', 'Certifications & Compliance') . ' - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
+@section('title', __t('certifications_page.title', 'Certifications & Compliance') . ' - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
 
 @section('styles')
 <style>

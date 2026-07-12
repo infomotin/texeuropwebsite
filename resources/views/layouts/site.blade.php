@@ -305,8 +305,8 @@
                 </div>
                 <div class="footer-bottom-links">
                     <a href="/contact">{{ __t('footer.contact', 'Contact') }}</a>
-                    <a href="/privacy">{{ __t('footer.privacy_policy', 'Privacy Policy') }}</a>
-                    <a href="/terms">{{ __t('footer.terms_of_service', 'Terms of Service') }}</a>
+                    <a href="/privacy-policy">{{ __t('footer.privacy_policy', 'Privacy Policy') }}</a>
+                    <a href="/terms-conditions">{{ __t('footer.terms_of_service', 'Terms of Service') }}</a>
                     <a href="/admin/login">{{ __t('footer.admin', 'Admin') }}</a>
                 </div>
             </div>
