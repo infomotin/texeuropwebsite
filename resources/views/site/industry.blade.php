@@ -1,6 +1,6 @@
 @extends('layouts/site')
 
-@section('title', 'Bangladesh Garment Industry - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
+@section('title', __t('content.content_block.94.title', 'Bangladesh Garment Industry') . ' - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
 
 @section('styles')
 <style>

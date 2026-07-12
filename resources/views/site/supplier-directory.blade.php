@@ -1,6 +1,6 @@
 @extends('layouts/site')
 
-@section('title', 'Verified RMG Supplier Directory - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
+@section('title', __t('content.content_block.136.title', 'RMG Supplier Directory') . ' - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
 
 @section('styles')
 <style>

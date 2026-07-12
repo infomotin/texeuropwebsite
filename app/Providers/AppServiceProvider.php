@@ -28,5 +28,6 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\JobCircular::observe(\App\Observers\TranslationObserver::class);
         \App\Models\Notice::observe(\App\Observers\TranslationObserver::class);
         \App\Models\Slider::observe(\App\Observers\TranslationObserver::class);
+        \App\Models\DigitalProductPassport::observe(\App\Observers\TranslationObserver::class);
     }
 }

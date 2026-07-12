@@ -137,6 +137,23 @@ class DashboardController extends Controller
                     ]);
                 $results = array_merge($results, $settings->toArray());
             }
+
+            // Search Digital Product Passports
+            if (\Illuminate\Support\Facades\Schema::hasTable('digital_product_passports')) {
+                $passports = \App\Models\DigitalProductPassport::where('passport_uid', 'like', "%{$q}%")
+                    ->orWhere('eu_representative', 'like', "%{$q}%")
+                    ->orWhere('recycling_instructions', 'like', "%{$q}%")
+                    ->limit(5)
+                    ->get()
+                    ->map(fn($item) => [
+                        'type' => 'DPP',
+                        'title' => $item->passport_uid,
+                        'desc' => $item->product ? 'Product: ' . $item->product->name : 'No product linked',
+                        'url' => route('admin.dpp.edit', $item->id),
+                        'icon' => 'fa-solid fa-passport'
+                    ]);
+                $results = array_merge($results, $passports->toArray());
+            }
         }
 
         if ($request->ajax()) {

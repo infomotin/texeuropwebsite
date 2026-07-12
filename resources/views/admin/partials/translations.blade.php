@@ -9,9 +9,10 @@
         'sliders' => \App\Models\Slider::class,
         'content_blocks' => \App\Models\ContentBlock::class,
         'content-blocks' => \App\Models\ContentBlock::class,
+        'dpp' => \App\Models\DppPassport::class,
     ];
 
-    $modelClass = $moduleMap[$module] ?? null;
+    $modelClass = $moduleMap[$module ?? ''] ?? null;
 @endphp
 
 @if($modelClass)

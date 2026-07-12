@@ -135,6 +135,23 @@
                     <i class="fa-solid fa-file-arrow-down"></i> Documents
                 </a>
                 @endif
+                <a href="{{ route('admin.dpp.index') }}" class="menu-item {{ Route::is('admin.dpp.*') || Route::is('admin.dpp-crud.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-passport"></i> Digital Product Passports
+                </a>
+                <div style="padding-left: 20px; margin-top: 5px;">
+                    <a href="{{ route('admin.dpp-crud.index', 'dpp-buyers') }}" class="menu-item {{ Route::is('admin.dpp-crud.index') && request()->route('entity') == 'dpp-buyers' ? 'active' : '' }}" style="font-size: 13px;">
+                        <i class="fa-solid fa-user-tie"></i> Buyers
+                    </a>
+                    <a href="{{ route('admin.dpp-crud.index', 'dpp-categories') }}" class="menu-item {{ Route::is('admin.dpp-crud.index') && request()->route('entity') == 'dpp-categories' ? 'active' : '' }}" style="font-size: 13px;">
+                        <i class="fa-solid fa-tags"></i> Categories
+                    </a>
+                    <a href="{{ route('admin.dpp-crud.index', 'dpp-subcategories') }}" class="menu-item {{ Route::is('admin.dpp-crud.index') && request()->route('entity') == 'dpp-subcategories' ? 'active' : '' }}" style="font-size: 13px;">
+                        <i class="fa-solid fa-layer-group"></i> Subcategories
+                    </a>
+                    <a href="{{ route('admin.dpp-crud.index', 'dpp-suppliers') }}" class="menu-item {{ Route::is('admin.dpp-crud.index') && request()->route('entity') == 'dpp-suppliers' ? 'active' : '' }}" style="font-size: 13px;">
+                        <i class="fa-solid fa-truck-field"></i> Suppliers
+                    </a>
+                </div>
 
                 <!-- Group 5: Inquiries -->
                 <div class="menu-section" style="margin-top: 15px;">Communications</div>

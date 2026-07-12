@@ -23,6 +23,7 @@ use App\Models\HomepageSection;
 use App\Models\SiteSetting;
 use App\Models\ContentBlock;
 use App\Models\AwardCertification;
+use App\Models\DppPassport;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -133,12 +134,12 @@ class HomeController extends Controller
     {
         $certifications = AwardCertification::where('status', 'active')->orderBy('sort_order')->get();
         $stats = [
-            ['value' => '$38.7B', 'label' => 'Annual Export Value', 'icon' => 'fa-chart-line'],
-            ['value' => '4,500+', 'label' => 'Active Factories', 'icon' => 'fa-industry'],
-            ['value' => '4M+', 'label' => 'Skilled Workers', 'icon' => 'fa-users'],
-            ['value' => '230+', 'label' => 'LEED Green Factories', 'icon' => 'fa-leaf'],
-            ['value' => '2nd', 'label' => 'Largest Apparel Exporter', 'icon' => 'fa-trophy'],
-            ['value' => '160+', 'label' => 'Export Destinations', 'icon' => 'fa-globe'],
+            ['value' => '$38.7B', 'label' => __t('industry_page.stat_annual_value', 'Annual Export Value'), 'icon' => 'fa-chart-line'],
+            ['value' => '4,500+', 'label' => __t('industry_page.stat_active_factories', 'Active Factories'), 'icon' => 'fa-industry'],
+            ['value' => '4M+', 'label' => __t('industry_page.stat_skilled_workers', 'Skilled Workers'), 'icon' => 'fa-users'],
+            ['value' => '230+', 'label' => __t('industry_page.stat_leed_factories', 'LEED Green Factories'), 'icon' => 'fa-leaf'],
+            ['value' => '2nd', 'label' => __t('industry_page.stat_largest_exporter', 'Largest Apparel Exporter'), 'icon' => 'fa-trophy'],
+            ['value' => '160+', 'label' => __t('industry_page.stat_destinations', 'Export Destinations'), 'icon' => 'fa-globe'],
         ];
         return view('site.industry', compact('certifications', 'stats'));
     }
@@ -315,6 +316,33 @@ class HomeController extends Controller
         }
 
         return back()->with('success', 'Thank you! Your message has been sent to our representatives.');
+    }
+
+    /**
+     * Display a public DPP (Digital Product Passport) by UID.
+     * This is the page users see when scanning a QR code on a product.
+     */
+    public function showDpp($uid)
+    {
+        $passport = DppPassport::with(['buyer', 'product.category', 'product.subcategory', 'materials.supplier', 'certifications'])
+            ->where('passport_uid', $uid)
+            ->where('status', 'active')
+            ->firstOrFail();
+
+        return view('site.dpp.show', compact('passport'));
+    }
+
+    /**
+     * Show printable QR tag for a DPP.
+     */
+    public function showDppQrTag($uid)
+    {
+        $passport = DppPassport::with(['buyer', 'product.category', 'product.subcategory', 'materials.supplier', 'certifications'])
+            ->where('passport_uid', $uid)
+            ->where('status', 'active')
+            ->firstOrFail();
+
+        return view('site.dpp.qr-tag', compact('passport'));
     }
 
     /**

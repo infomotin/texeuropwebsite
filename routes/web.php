@@ -21,6 +21,8 @@ use App\Http\Controllers\Admin\TranslationController;
 use App\Http\Controllers\Admin\ContentBlockController;
 use App\Http\Controllers\Admin\OptimizationController;
 use App\Http\Controllers\Admin\BasicSettingsController;
+use App\Http\Controllers\Admin\DppController;
+use App\Http\Controllers\Admin\DppCrudController;
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
@@ -265,6 +267,30 @@ Route::prefix('admin')->group(function () {
             Route::put('/{id}', [CrudController::class, 'update'])->name('update');
             Route::delete('/{id}', [CrudController::class, 'destroy'])->name('destroy');
         });
+
+        // 15. Digital Product Passports (DPP) — Standalone system
+        Route::prefix('dpp')->name('admin.dpp.')->group(function () {
+            Route::get('/', [DppController::class, 'index'])->name('index');
+            Route::get('/import', [DppController::class, 'importForm'])->name('import');
+            Route::post('/import', [DppController::class, 'import'])->name('import.process');
+            Route::get('/template/download', [DppController::class, 'downloadTemplate'])->name('template.download');
+            Route::get('/create', [DppController::class, 'create'])->name('create');
+            Route::post('/', [DppController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [DppController::class, 'edit'])->name('edit');
+            Route::put('/{id}', [DppController::class, 'update'])->name('update');
+            Route::delete('/{id}', [DppController::class, 'destroy'])->name('destroy');
+            Route::get('/subcategories/{categoryId}', [DppController::class, 'getSubcategories'])->name('subcategories');
+        });
+
+        // 15b. DPP Supporting Entities CRUD (Buyers, Categories, Subcategories, Suppliers)
+        Route::prefix('dpp-crud')->name('admin.dpp-crud.')->group(function () {
+            Route::get('/{entity}', [DppCrudController::class, 'index'])->name('index');
+            Route::get('/{entity}/create', [DppCrudController::class, 'create'])->name('create');
+            Route::post('/{entity}', [DppCrudController::class, 'store'])->name('store');
+            Route::get('/{entity}/{id}/edit', [DppCrudController::class, 'edit'])->name('edit');
+            Route::put('/{entity}/{id}', [DppCrudController::class, 'update'])->name('update');
+            Route::delete('/{entity}/{id}', [DppCrudController::class, 'destroy'])->name('destroy');
+        });
         
     });
 });
@@ -287,6 +313,10 @@ Route::get('/supplier-directory', [HomeController::class, 'supplierDirectory'])-
 Route::get('/supply-chain', [HomeController::class, 'supplyChain'])->name('site.supply-chain');
 Route::get('/certifications', [HomeController::class, 'certifications'])->name('site.certifications');
 Route::get('/resources', [HomeController::class, 'resources'])->name('site.resources');
+
+// Public Digital Product Passport (DPP) page — for QR code scanning
+Route::get('/dpp/{uid}', [HomeController::class, 'showDpp'])->name('site.dpp.show');
+Route::get('/dpp/{uid}/tag', [HomeController::class, 'showDppQrTag'])->name('site.dpp.tag');
 
 // Dynamic Page slug catch-all (Must be last!)
 Route::get('/{slug}', [HomeController::class, 'showPage'])->name('site.page');

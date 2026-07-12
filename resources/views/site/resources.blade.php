@@ -1,6 +1,6 @@
 @extends('layouts/site')
 
-@section('title', 'Resources - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
+@section('title', __t('content.content_block.131.title', 'News & Resources') . ' - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
 
 @section('styles')
 <style>

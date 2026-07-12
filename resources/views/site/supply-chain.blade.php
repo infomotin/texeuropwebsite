@@ -1,6 +1,6 @@
 @extends('layouts/site')
 
-@section('title', 'Supply Chain & Process - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
+@section('title', __t('content.content_block.107.title', 'Supply Chain & Process') . ' - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
 
 @section('styles')
 <style>

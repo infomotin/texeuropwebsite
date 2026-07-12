@@ -237,6 +237,7 @@ class LanguageService
             'App\Models\Notice' => 'content.notice',
             'App\Models\Slider' => 'content.slider',
             'App\Models\ContentBlock' => 'content.content_block',
+            'App\Models\DigitalProductPassport' => 'content.digital_product_passport',
         ];
 
         return $map[$modelClass] ?? 'content.' . class_basename($modelClass);

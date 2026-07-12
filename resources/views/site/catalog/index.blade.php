@@ -1,6 +1,6 @@
 @extends('layouts/site')
 
-@section('title', 'Product Catalog - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
+@section('title', __t('catalog_page.title', 'Product Catalog') . ' - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
 
 @section('styles')
 <style>

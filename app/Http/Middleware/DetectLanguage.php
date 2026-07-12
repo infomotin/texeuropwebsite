@@ -11,7 +11,7 @@ class DetectLanguage
         'RU' => 'ru', 'UA' => 'ru', 'BY' => 'ru', 'KZ' => 'ru', 'KG' => 'ru',
         'UZ' => 'ru', 'TJ' => 'ru', 'TM' => 'ru', 'AZ' => 'ru', 'AM' => 'ru',
         'MD' => 'ru', 'GE' => 'ru', 'LT' => 'ru', 'LV' => 'ru', 'EE' => 'ru',
-        'DE' => 'de', 'AT' => 'de', 'CH' => 'de', 'LI' => 'de',
+        'DE' => 'de', 'AT' => 'de', 'LI' => 'de',
         'FR' => 'fr', 'BE' => 'fr', 'LU' => 'fr', 'MC' => 'fr', 'CH' => 'fr',
         'IT' => 'it', 'SM' => 'it', 'VA' => 'it',
     ];
