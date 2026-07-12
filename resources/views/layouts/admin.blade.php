@@ -202,6 +202,12 @@
                     <i class="fa-solid fa-share-nodes"></i> Social Planner
                 </a>
                 @endif
+
+                <!-- Group 9: Help & Documentation -->
+                <div class="menu-section" style="margin-top: 15px;">Manual</div>
+                <a href="{{ route('admin.user-manual') }}" class="menu-item {{ Route::is('admin.user-manual') ? 'active' : '' }}">
+                    <i class="fa-solid fa-book"></i> Website User Manual
+                </a>
             </nav>
         </aside>
         

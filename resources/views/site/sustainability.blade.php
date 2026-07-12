@@ -119,40 +119,40 @@
             <div style="display: grid; gap: 15px;">
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">Environmental Management Policy</h4>
-                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Comprehensive policy covering water, energy, waste, and chemical management across all operations.</p>
+                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_env_title', 'Environmental Management Policy') }}</h4>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">{{ __t('sustainability_page.policy_env_desc', 'Comprehensive policy covering water, energy, waste, and chemical management across all operations.') }}</p>
                     </div>
                     <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __('sustainability_page.download') }}</a>
                 </div>
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">Carbon Footprint Reduction Strategy</h4>
-                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Our roadmap to achieving carbon neutrality by 2030 through renewable energy and efficiency measures.</p>
+                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_carbon_title', 'Carbon Footprint Reduction Strategy') }}</h4>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">{{ __t('sustainability_page.policy_carbon_desc', 'Our roadmap to achieving carbon neutrality by 2030 through renewable energy and efficiency measures.') }}</p>
                     </div>
                     <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __('sustainability_page.download') }}</a>
                 </div>
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">Water Stewardship Policy</h4>
-                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Commitment to responsible water use, recycling, and zero liquid discharge from manufacturing.</p>
+                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_water_title', 'Water Stewardship Policy') }}</h4>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">{{ __t('sustainability_page.policy_water_desc', 'Commitment to responsible water use, recycling, and zero liquid discharge from manufacturing.') }}</p>
                     </div>
                     <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __('sustainability_page.download') }}</a>
                 </div>
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">Social Compliance & Worker Welfare Policy</h4>
-                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Fair labor practices, health & safety standards, and community development programs.</p>
+                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_social_title', 'Social Compliance & Worker Welfare Policy') }}</h4>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">{{ __t('sustainability_page.policy_social_desc', 'Fair labor practices, health & safety standards, and community development programs.') }}</p>
                     </div>
                     <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __('sustainability_page.download') }}</a>
                 </div>
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">ZDHC Chemical Management Policy</h4>
-                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Zero Discharge of Hazardous Chemicals compliance and MRSL adherence across supply chain.</p>
+                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_zdhc_title', 'ZDHC Chemical Management Policy') }}</h4>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">{{ __t('sustainability_page.policy_zdhc_desc', 'Zero Discharge of Hazardous Chemicals compliance and MRSL adherence across supply chain.') }}</p>
                     </div>
                     <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __('sustainability_page.download') }}</a>
                 </div>
@@ -167,7 +167,7 @@
         <div class="section-header">
             <div class="section-label">{{ __('sustainability_page.compliance_label') }}</div>
             <h2 class="section-title">{{ __('sustainability_page.compliance_heading') }}</h2>
-            <p class="section-subtitle">Internationally recognized certifications validating our commitment to quality and sustainability.</p>
+            <p class="section-subtitle">{{ __t('sustainability_page.compliance_subtitle', 'Internationally recognized certifications validating our commitment to quality and sustainability.') }}</p>
         </div>
 
         <div class="divisions-grid" style="grid-template-columns: repeat(4, 1fr);">
@@ -178,7 +178,7 @@
                 <p style="font-size: 13px;">{{ $cert->trans('content') }}</p>
             </div>
             @empty
-            <p style="color: var(--text-muted);">No certifications configured yet.</p>
+            <p style="color: var(--text-muted);">{{ __t('awards.no_certs', 'No certifications configured yet.') }}</p>
             @endforelse
         </div>
     </div>

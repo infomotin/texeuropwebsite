@@ -54,6 +54,9 @@ Route::prefix('admin')->group(function () {
         // Global Admin Search
         Route::get('search', [DashboardController::class, 'search'])->name('admin.search');
 
+        // Website User Manual
+        Route::get('user-manual', [DashboardController::class, 'userManual'])->name('admin.user-manual');
+
         // 1. RBAC (Roles & Permissions)
         Route::prefix('roles')->name('admin.roles.')->group(function () {
             Route::get('/', [RoleController::class, 'index'])->name('index')->middleware('permission:view-roles');

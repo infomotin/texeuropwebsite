@@ -167,4 +167,12 @@ class DashboardController extends Controller
 
         return view('admin.dashboard', compact('stats', 'recentSubmissions', 'recentResumes', 'upcomingSocialPlans'));
     }
+
+    /**
+     * Show the website user & developer manual.
+     */
+    public function userManual()
+    {
+        return view('admin.user-manual');
+    }
 }

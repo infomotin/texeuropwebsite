@@ -10,11 +10,11 @@
                     if (count($parts) > 1) {
                         $badgeText = trim($parts[0]);
                     } else {
-                        $badgeText = 'TexEurop Group';
+                        $badgeText = __t('hero.group_badge', 'TexEurop Group');
                         if (str_contains($slide->link, 'sustainability')) {
-                            $badgeText = 'Sustainability';
+                            $badgeText = __t('nav.sustainability', 'Sustainability');
                         } elseif (str_contains($slide->link, 'clients')) {
-                            $badgeText = 'Global Reach';
+                            $badgeText = __t('hero.global_reach', 'Global Reach');
                         }
                     }
                 }
@@ -26,30 +26,30 @@
                 // Description Text
                 $desc = $slide->description;
                 if (empty($desc)) {
-                    $desc = 'Vertically integrated garment manufacturing delivering quality, compliance and sustainable fashion globally.';
+                    $desc = __t('hero.main_text', 'Delivering premium garment solutions worldwide with sustainable operations, advanced manufacturing, and 30+ years of textile excellence.');
                     if (str_contains($slide->link, 'about')) {
-                        $desc = 'Established in 1995, we are a leading apparel exporter vertically integrated from yarn spinning to finished garments.';
+                        $desc = __t('hero.about_desc', 'Established in 1995, we are a leading apparel exporter vertically integrated from yarn spinning to finished garments.');
                     } elseif (str_contains($slide->link, 'sustainability')) {
-                        $desc = 'Operating a LEED Platinum certified green factory in Narayanganj EPZ with zero liquid discharge and solar power.';
+                        $desc = __t('hero.sustainability_desc', 'Operating a LEED Platinum certified green factory in Narayanganj EPZ with zero liquid discharge and solar power.');
                     } elseif (str_contains($slide->link, 'products') || str_contains($slide->link, 'supplier') || str_contains($slide->link, 'catalog')) {
-                        $desc = 'World-class knitwear, woven apparel, denim, activewear and outerwear produced with top-tier efficiency.';
+                        $desc = __t('hero.products_desc', 'World-class knitwear, woven apparel, denim, activewear and outerwear produced with top-tier efficiency.');
                     } elseif (str_contains($slide->link, 'clients')) {
-                        $desc = 'We manufacture and export premium apparel for world-leading fashion brands across 30+ countries.';
+                        $desc = __t('hero.clients_desc', 'We manufacture and export premium apparel for world-leading fashion brands across 30+ countries.');
                     }
                 }
 
                 // Button Text
                 $btnText = $slide->button_text;
                 if (empty($btnText)) {
-                    $btnText = 'Explore More';
+                    $btnText = __t('hero.explore_btn', 'Explore Division');
                     if (str_contains($slide->link, 'about')) {
-                        $btnText = 'About Us';
+                        $btnText = __t('hero.about_btn', 'About Us');
                     } elseif (str_contains($slide->link, 'sustainability')) {
-                        $btnText = 'Our Green Initiatives';
+                        $btnText = __t('hero.sustainability_btn', 'Our Sustainability');
                     } elseif (str_contains($slide->link, 'products') || str_contains($slide->link, 'supplier') || str_contains($slide->link, 'catalog')) {
-                        $btnText = 'Supplier Directory';
+                        $btnText = __t('hero.supplier_btn', 'Supplier Directory');
                     } elseif (str_contains($slide->link, 'clients')) {
-                        $btnText = 'Our Clients';
+                        $btnText = __t('hero.clients_btn', 'Our Clients');
                     }
                 }
             @endphp
@@ -67,7 +67,7 @@
                         <p class="hero-desc animate-item">{{ $desc }}</p>
                         <div class="hero-actions animate-item">
                             <a href="{{ $slide->link }}" class="btn btn-primary btn-lg"><i class="fa-solid fa-arrow-right"></i> {{ $btnText }}</a>
-                            <a href="/contact" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-envelope"></i> Request a Quote</a>
+                            <a href="/contact" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-envelope"></i> {{ __t('hero.request_quote', 'Request a Quote') }}</a>
                         </div>
                     </div>
                 </div>

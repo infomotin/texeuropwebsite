@@ -301,7 +301,7 @@
         <div class="footer-bottom">
             <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                 <div>
-                    {{ $footerConfig ? ($footerConfig->content_json['copyright'] ?? '') : '© ' . date('Y') . ' ' . ($siteBasic['copyright_text'] ?: 'TexEurop Ltd.') . '. All Rights Reserved.' }}
+                    {{ $footerConfig ? ($footerConfig->content_json['copyright'] ?? '') : '© ' . date('Y') . ' ' . ($siteBasic['copyright_text'] ?: 'TexEurop Ltd.') . '. ' . __t('footer.all_rights', 'All Rights Reserved') . '.' }}
                 </div>
                 <div class="footer-bottom-links">
                     <a href="/contact">{{ __t('footer.contact', 'Contact') }}</a>

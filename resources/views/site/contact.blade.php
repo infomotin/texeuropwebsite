@@ -1,6 +1,6 @@
 @extends('layouts/site')
 
-@section('title', 'Contact Us - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
+@section('title', __t('contact_page.title', 'Contact Us') . ' - ' . ($siteBasic['website_name'] ?: 'TexEurop'))
 
 @section('styles')
 <style>
