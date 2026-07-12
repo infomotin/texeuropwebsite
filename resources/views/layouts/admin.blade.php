@@ -208,11 +208,18 @@
         <!-- Main Panel Body -->
         <div class="main-wrapper">
             <header class="header">
-                <div class="header-search">
-                    <button type="button" id="sidebarToggle" class="sidebar-toggle-btn" title="Toggle Sidebar" style="display:inline-flex;align-items:center;justify-content:center;">
+                <div class="header-search" style="display: flex; align-items: center; gap: 15px; flex: 1;">
+                    <button type="button" id="sidebarToggle" class="sidebar-toggle-btn" title="Toggle Sidebar" style="display:inline-flex;align-items:center;justify-content:center; flex-shrink: 0;">
                         <i class="fa-solid fa-bars" style="margin:0;"></i>
                     </button>
-                    <span style="color: var(--text-muted); font-size: 13px; margin-left: 12px;">
+                    <form action="{{ route('admin.search') }}" method="GET" style="display: flex; align-items: center; position: relative; margin-left: 12px; flex: 1; max-width: 420px;" id="globalSearchForm">
+                        <input type="text" name="q" placeholder="Search posts, pages, options, products..." value="{{ request('q') }}" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 6px 12px 6px 36px; border-radius: 20px; font-size: 13px; width: 100%; transition: all 0.3s ease; outline: none;" id="globalSearchInput" autocomplete="off">
+                        <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4); font-size: 13px;"></i>
+                        <div id="searchDropdown" style="display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #152036; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); z-index: 1001; max-height: 350px; overflow-y: auto; text-align: left;">
+                            <!-- AJAX results populate here -->
+                        </div>
+                    </form>
+                    <span style="color: var(--text-muted); font-size: 13px; flex-shrink: 0;">
                         <i class="fa-solid fa-calendar-days"></i> {{ date('l, d F Y') }}
                     </span>
                 </div>
@@ -263,6 +270,79 @@
             container.classList.toggle('sidebar-collapsed');
             localStorage.setItem('sidebar_collapsed', sidebar.classList.contains('collapsed'));
         });
+
+        // Real-time Global AJAX Search
+        const searchInput = document.getElementById('globalSearchInput');
+        const searchDropdown = document.getElementById('searchDropdown');
+        let searchTimeout = null;
+
+        if (searchInput && searchDropdown) {
+            searchInput.addEventListener('input', function() {
+                const query = this.value.trim();
+                clearTimeout(searchTimeout);
+
+                if (query.length < 2) {
+                    searchDropdown.style.display = 'none';
+                    searchDropdown.innerHTML = '';
+                    return;
+                }
+
+                searchTimeout = setTimeout(function() {
+                    fetch('{{ route("admin.search") }}?q=' + encodeURIComponent(query), {
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        searchDropdown.innerHTML = '';
+                        if (data.length === 0) {
+                            searchDropdown.innerHTML = '<div style="padding: 12px; color: rgba(255,255,255,0.5); font-size: 13px;"><i class="fa-solid fa-circle-info"></i> No results found</div>';
+                        } else {
+                            data.forEach(item => {
+                                const row = document.createElement('a');
+                                row.href = item.url;
+                                row.style.display = 'flex';
+                                row.style.alignItems = 'center';
+                                row.style.gap = '12px';
+                                row.style.padding = '10px 12px';
+                                row.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
+                                row.style.color = '#fff';
+                                row.style.textDecoration = 'none';
+                                row.style.transition = 'background 0.2s';
+                                row.addEventListener('mouseenter', () => row.style.background = 'rgba(255,255,255,0.06)');
+                                row.addEventListener('mouseleave', () => row.style.background = 'transparent');
+
+                                row.innerHTML = `
+                                    <div style="font-size: 14px; color: var(--primary); width: 20px; text-align: center;"><i class="${item.icon}"></i></div>
+                                    <div style="flex: 1; min-width: 0;">
+                                        <div style="font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.title}</div>
+                                        <div style="font-size: 11px; color: rgba(255,255,255,0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.desc}</div>
+                                    </div>
+                                    <span style="font-size: 9px; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.1); text-transform: uppercase; font-weight: 700; flex-shrink: 0; color: rgba(255,255,255,0.7);">${item.type}</span>
+                                `;
+                                searchDropdown.appendChild(row);
+                            });
+                        }
+                        searchDropdown.style.display = 'block';
+                    });
+                }, 300);
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+                    searchDropdown.style.display = 'none';
+                }
+            });
+
+            // Re-open dropdown on focus if it has items
+            searchInput.addEventListener('focus', function() {
+                if (searchDropdown.children.length > 0 && this.value.trim().length >= 2) {
+                    searchDropdown.style.display = 'block';
+                }
+            });
+        }
     })();
     </script>
 </body>

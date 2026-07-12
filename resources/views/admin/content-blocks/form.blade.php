@@ -75,6 +75,9 @@
                     </label>
                 </div>
 
+                <!-- Inject Translation Tabs Component -->
+                @include('admin.partials.translations', ['module' => 'content_blocks', 'model' => $block])
+
                 <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color);">
                     <a href="{{ route('admin.content-blocks.index', ['group' => $group]) }}" class="btn btn-secondary" style="background: var(--border-color);">Cancel</a>
                     <button type="submit" class="btn btn-primary">

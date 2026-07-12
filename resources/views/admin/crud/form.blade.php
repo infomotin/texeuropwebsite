@@ -113,6 +113,9 @@
             <!-- Inject Custom Dynamic Metadata Fields -->
             @include('admin.partials.dynamic_fields', ['module' => $module, 'model' => $record])
 
+            <!-- Inject Translation Tabs Component -->
+            @include('admin.partials.translations', ['module' => $module, 'model' => $record])
+
             <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 30px;">
                 <a href="{{ route('admin.crud.index', $module) }}" class="btn btn-secondary" style="background-color: var(--border-color);">Cancel</a>
                 <button type="submit" class="btn btn-primary">

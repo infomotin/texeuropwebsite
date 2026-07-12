@@ -225,7 +225,7 @@ class LanguageService
         }
     }
 
-    protected function getModelPrefix(string $modelClass): string
+    public function getModelPrefix(string $modelClass): string
     {
         $map = [
             'App\Models\Post' => 'content.post',
