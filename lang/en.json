@@ -379,15 +379,15 @@
     "content.job_circular.6.description": "We are hiring a Compliance Officer to manage social compliance, health & safety, and environmental standards across our factory. The role involves preparing for buyer audits and maintaining certification renewals.",
     "content.job_circular.6.requirements": "3+ years in compliance role in RMG sector\nIn-depth knowledge of WRAP, BSCI, SEDEX, and Accord standards\nStrong documentation and report-writing skills\nExcellent English communication\nNEBOSH certification preferred",
     "content.job_circular.6.title": "Compliance Officer — Social & Environmental",
-    "content.menu.1.item_0.title": "Apparel Manufacturing",
+    "content.menu.1.item_0.title": "Catalog",
     "content.menu.1.item_1.child_0.title": "Company Overview",
     "content.menu.1.item_1.child_1.title": "Our Factories",
     "content.menu.1.item_1.child_2.title": "Certifications",
-    "content.menu.1.item_1.title": "Textiles & Spinning",
+    "content.menu.1.item_1.title": "Careers",
     "content.menu.1.item_2.child_0.title": "Apparel Manufacturing",
     "content.menu.1.item_2.child_1.title": "Textiles & Spinning",
     "content.menu.1.item_2.child_2.title": "R&D Innovation Lab",
-    "content.menu.1.item_2.title": "R&D Innovation Lab",
+    "content.menu.1.item_2.title": "Contact",
     "content.menu.1.item_3.title": "Sustainability",
     "content.menu.1.item_4.title": "Catalog",
     "content.menu.1.item_5.title": "Careers",
@@ -844,5 +844,8 @@
     "why.supply_chain": "Global Supply Chain",
     "why.supply_chain_desc": "Strategic partnerships with logistics providers ensuring on-time delivery to major fashion markets across Europe, USA, and Asia.",
     "why.workforce": "Skilled Workforce",
-    "why.workforce_desc": "2,500+ trained professionals with ongoing skill development programs ensuring precision craftsmanship and operational excellence."
+    "why.workforce_desc": "2,500+ trained professionals with ongoing skill development programs ensuring precision craftsmanship and operational excellence.",
+    "content.menu.1.item_3.child_0.title": "Catalog",
+    "content.menu.1.item_3.child_1.title": "Careers",
+    "content.menu.1.item_3.child_2.title": "Contact"
 }

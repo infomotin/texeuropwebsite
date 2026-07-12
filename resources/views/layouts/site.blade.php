@@ -40,13 +40,6 @@
                 <span><i class="fa-solid fa-location-dot"></i> {{ $siteBasic['contact_address'] ?: ($contactInfo ? $contactInfo->address : 'Dhaka, Bangladesh') }}</span>
             </div>
             <div class="top-bar-right">
-                <div class="lang-switcher">
-                    @foreach(['en' => '🇬🇧 EN', 'ru' => '🇷🇺 RU', 'de' => '🇩🇪 DE', 'fr' => '🇫🇷 FR', 'it' => '🇮🇹 IT'] as $code => $label)
-                        <a href="{{ route('lang.switch', $code) }}"
-                           class="lang-link {{ $currentLocale === $code ? 'active' : '' }}"
-                           title="{{ $label }}">{{ $label }}</a>
-                    @endforeach
-                </div>
                 @if($footerConfig && !empty($footerConfig->content_json['facebook_link']))
                     <a href="{{ $footerConfig->content_json['facebook_link'] }}" target="_blank" class="top-bar-social"><i class="fa-brands fa-facebook-f"></i></a>
                 @endif
@@ -57,6 +50,7 @@
                     <a href="{{ $footerConfig->content_json['twitter_link'] }}" target="_blank" class="top-bar-social"><i class="fa-brands fa-x-twitter"></i></a>
                 @endif
                 <a href="#" class="top-bar-social"><i class="fa-brands fa-youtube"></i></a>
+                <a href="/contact" class="top-bar-cta"><i class="fa-solid fa-paper-plane"></i> {{ __t('nav.get_quote', 'Get a Quote') }}</a>
             </div>
         </div>
     </div>
@@ -161,7 +155,6 @@
                         <a href="/resources" class="nav-link {{ Request::is('resources') ? 'active' : '' }}">{{ __t('nav.resources', 'Resources') }}</a>
                     </li>
                 </ul>
-                <a href="/contact" class="nav-cta"><i class="fa-solid fa-paper-plane"></i> {{ __t('nav.get_quote', 'Get a Quote') }}</a>
 
                 <!-- Mobile Language Switcher -->
                 <div class="mobile-lang-switcher">

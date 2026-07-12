@@ -1903,6 +1903,32 @@ body.dark-mode .site-header.header-scrolled {
     }
 }
 
+/* Top Bar CTA button */
+.top-bar-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 6px 14px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    transition: var(--transition);
+    border: 1px solid var(--accent);
+}
+
+.top-bar-cta:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+
 
 
 

@@ -4,9 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use App\Traits\Translatable;
 
 class Page extends Model
 {
+    use Translatable;
+
+    public array $translatable = ['title'];
+
     protected $fillable = ['title', 'slug', 'content_layout', 'status', 'custom_fields', 'selected_layout', 'template', 'meta_description', 'featured_image'];
 
     protected $casts = [

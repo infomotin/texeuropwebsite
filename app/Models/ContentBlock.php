@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\Translatable;
 
 class ContentBlock extends Model
 {
+    use Translatable;
+
     protected $fillable = ['group', 'key', 'title', 'content', 'subtitle', 'icon', 'image', 'url', 'sort_order', 'is_active'];
 
     protected $casts = [
