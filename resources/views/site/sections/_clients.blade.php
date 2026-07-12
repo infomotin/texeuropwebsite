@@ -2,9 +2,9 @@
 <section class="section" style="padding: {{ $section->padding_top ?? 80 }}px 0 {{ $section->padding_bottom ?? 80 }}px;">
     <div class="container">
         <div class="section-header">
-            <div class="section-label"><i class="fa-solid fa-handshake"></i> Our Partners</div>
-            <h2 class="section-title">Trusted by Global Brands</h2>
-            <p class="section-subtitle">Leading retailers and brands source from Bangladesh manufacturers.</p>
+            <div class="section-label"><i class="fa-solid fa-handshake"></i> {{ __t('clients.label', 'Our Partners') }}</div>
+            <h2 class="section-title">{{ __t('clients.heading', 'Trusted by Global Brands') }}</h2>
+            <p class="section-subtitle">{{ __t('clients.subtitle', 'Leading retailers and brands source from Bangladesh manufacturers.') }}</p>
         </div>
 
         @if(isset($clients) && $clients->count())
@@ -24,7 +24,7 @@
             @endforeach
         </div>
         @else
-        <p style="text-align: center; color: var(--text-muted);">No client logos available yet.</p>
+        <p style="text-align: center; color: var(--text-muted);">{{ __t('clients.no_clients', 'No client logos available yet.') }}</p>
         @endif
     </div>
 </section>

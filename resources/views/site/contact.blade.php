@@ -35,9 +35,9 @@
 @section('content')
 <div class="page-hero-custom">
     <div class="hero-inner">
-        <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Contact</span></div>
-        <h1>Get in <span class="highlight">Touch</span></h1>
-        <p>Connect with us for inquiries, quotes, and partnership opportunities.</p>
+        <div class="breadcrumb"><a href="/">{{ __t('breadcrumb.home', 'Home') }}</a> <span>/</span> <span>{{ __t('contact_page.breadcrumb_contact', 'Contact') }}</span></div>
+        <h1>{!! __t('contact_page.title_html', 'Get in <span class="highlight">Touch</span>') !!}</h1>
+        <p>{{ __t('contact_page.subtitle', 'Connect with us for inquiries, quotes, and partnership opportunities.') }}</p>
     </div>
 </div>
 
@@ -47,14 +47,14 @@
             <!-- Left: Contact Info Card -->
             <div class="contact-card">
                 <div>
-                    <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px;">Headquarters</h3>
-                    <p style="font-size: 14px; color: rgba(255,255,255,0.5);">We're here to help with your sourcing needs.</p>
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px;">{{ __t('contact_page.headquarters', 'Headquarters') }}</h3>
+                    <p style="font-size: 14px; color: rgba(255,255,255,0.5);">{{ __t('contact_page.headquarters_desc', "We're here to help with your sourcing needs.") }}</p>
                 </div>
 
                 <div class="contact-item">
                     <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
                     <div class="contact-item-details">
-                        <h4>Office Address</h4>
+                        <h4>{{ __t('contact_page.office_address', 'Office Address') }}</h4>
                         <p>{{ $siteBasic['contact_address'] ?: ($contact ? $contact->address : 'Vogra, Joydevpur, Gazipur, Bangladesh') }}</p>
                     </div>
                 </div>
@@ -62,7 +62,7 @@
                 <div class="contact-item">
                     <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
                     <div class="contact-item-details">
-                        <h4>Phone</h4>
+                        <h4>{{ __t('contact_page.phone', 'Phone') }}</h4>
                         <p>{{ $siteBasic['contact_phone'] ?: ($contact ? $contact->phone : '+880-2-9262163') }}</p>
                     </div>
                 </div>
@@ -70,7 +70,7 @@
                 <div class="contact-item">
                     <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
                     <div class="contact-item-details">
-                        <h4>Email</h4>
+                        <h4>{{ __t('contact_page.email', 'Email') }}</h4>
                         <p>{{ $siteBasic['contact_email'] ?: ($contact ? $contact->email : 'info@texeurop.com') }}</p>
                     </div>
                 </div>
@@ -78,8 +78,8 @@
                 <div class="contact-item">
                     <div class="contact-item-icon"><i class="fa-solid fa-clock"></i></div>
                     <div class="contact-item-details">
-                        <h4>Working Hours</h4>
-                        <p>Sunday - Thursday: 9:00 AM - 6:00 PM (BST)</p>
+                        <h4>{{ __t('contact_page.hours', 'Working Hours') }}</h4>
+                        <p>{{ __t('contact_page.hours_value', 'Sunday - Thursday: 9:00 AM - 6:00 PM (BST)') }}</p>
                     </div>
                 </div>
 
@@ -96,34 +96,34 @@
 
             <!-- Right: Contact Form -->
             <div>
-                <h3 style="font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">Send Us a Message</h3>
-                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 30px;">Fill out the form below and our team will respond within 24 hours.</p>
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">{{ __t('contact_page.form_heading', 'Send Us a Message') }}</h3>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 30px;">{{ __t('contact_page.form_desc', 'Fill out the form below and our team will respond within 24 hours.') }}</p>
 
                 <form action="{{ route('site.contact.submit') }}" method="POST">
                     @csrf
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
                         <div class="form-group">
-                            <label for="name" class="form-label">Full Name *</label>
-                            <input type="text" id="name" name="name" class="form-control" placeholder="Your full name" value="{{ old('name') }}" required>
+                            <label for="name" class="form-label">{{ __t('contact_page.name_label', 'Full Name *') }}</label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="{{ __t('contact_page.name_placeholder', 'Your full name') }}" value="{{ old('name') }}" required>
                             @error('name') <div style="color: #dc3545; font-size: 12px; margin-top: 5px;">{{ $message }}</div> @enderror
                         </div>
                         <div class="form-group">
-                            <label for="email" class="form-label">Email Address *</label>
-                            <input type="email" id="email" name="email" class="form-control" placeholder="your@email.com" value="{{ old('email') }}" required>
+                            <label for="email" class="form-label">{{ __t('contact_page.email_label', 'Email Address *') }}</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="{{ __t('contact_page.email_placeholder', 'your@email.com') }}" value="{{ old('email') }}" required>
                             @error('email') <div style="color: #dc3545; font-size: 12px; margin-top: 5px;">{{ $message }}</div> @enderror
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="subject" class="form-label">Subject</label>
-                        <input type="text" id="subject" name="subject" class="form-control" placeholder="How can we help?" value="{{ old('subject') }}">
+                        <label for="subject" class="form-label">{{ __t('contact_page.subject_label', 'Subject') }}</label>
+                        <input type="text" id="subject" name="subject" class="form-control" placeholder="{{ __t('contact_page.subject_placeholder', 'How can we help?') }}" value="{{ old('subject') }}">
                         @error('subject') <div style="color: #dc3545; font-size: 12px; margin-top: 5px;">{{ $message }}</div> @enderror
                     </div>
                     <div class="form-group">
-                        <label for="message" class="form-label">Message *</label>
-                        <textarea id="message" name="message" class="form-control" rows="6" placeholder="Tell us about your sourcing requirements..." required>{{ old('message') }}</textarea>
+                        <label for="message" class="form-label">{{ __t('contact_page.message_label', 'Message *') }}</label>
+                        <textarea id="message" name="message" class="form-control" rows="6" placeholder="{{ __t('contact_page.message_placeholder', 'Tell us about your sourcing requirements...') }}" required>{{ old('message') }}</textarea>
                         @error('message') <div style="color: #dc3545; font-size: 12px; margin-top: 5px;">{{ $message }}</div> @enderror
                     </div>
-                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> {{ __t('contact_page.send_btn', 'Send Message') }}</button>
                 </form>
             </div>
         </div>
@@ -135,9 +135,9 @@
 <section class="section section-bg">
     <div class="container">
         <div class="section-header">
-            <div class="section-label">Our Locations</div>
-            <h2 class="section-title">Office Locations</h2>
-            <p class="section-subtitle">Visit us at any of our offices worldwide.</p>
+            <div class="section-label">{{ __t('contact_page.locations_label', 'Our Locations') }}</div>
+            <h2 class="section-title">{{ __t('contact_page.locations_heading', 'Office Locations') }}</h2>
+            <p class="section-subtitle">{{ __t('contact_page.locations_subtitle', 'Visit us at any of our offices worldwide.') }}</p>
         </div>
         <div class="why-grid">
             @foreach($offices as $office)

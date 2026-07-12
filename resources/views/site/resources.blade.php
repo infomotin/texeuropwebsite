@@ -110,18 +110,18 @@
 @section('content')
 <div class="page-hero-custom">
     <div class="hero-inner">
-        <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Resources</span></div>
-        <h1>News & <span class="highlight">Resources</span></h1>
-        <p>Industry insights, company news, and downloadable documents from {{ $siteBasic['website_name'] ?: 'TexEurop' }}.</p>
+        <div class="breadcrumb"><a href="/">{{ __t('breadcrumb.home', 'Home') }}</a> <span>/</span> <span>{{ __t('resources_page.breadcrumb_resources', 'Resources') }}</span></div>
+        <h1>{!! __t('resources_page.title_html', 'News & <span class="highlight">Resources</span>') !!}</h1>
+        <p>{{ __t('resources_page.subtitle', 'Industry insights, company news, and downloadable documents from') }} {{ $siteBasic['website_name'] ?: 'TexEurop' }}.</p>
     </div>
 </div>
 
 <section class="section">
     <div class="container">
         <div class="resource-tabs">
-            <button class="resource-tab active" data-tab="blog" onclick="switchTab('blog')">News & Blog</button>
-            <button class="resource-tab" data-tab="notices" onclick="switchTab('notices')">Notices</button>
-            <button class="resource-tab" data-tab="downloads" onclick="switchTab('downloads')">Downloads</button>
+            <button class="resource-tab active" data-tab="blog" onclick="switchTab('blog')">{{ __t('resources_page.tab_blog', 'News & Blog') }}</button>
+            <button class="resource-tab" data-tab="notices" onclick="switchTab('notices')">{{ __t('resources_page.tab_notices', 'Notices') }}</button>
+            <button class="resource-tab" data-tab="downloads" onclick="switchTab('downloads')">{{ __t('resources_page.tab_downloads', 'Downloads') }}</button>
         </div>
 
         <div id="tab-blog" class="tab-content">
@@ -168,8 +168,8 @@
             @else
                 <div class="empty-state">
                     <i class="fa-solid fa-newspaper"></i>
-                    <h3>No articles yet</h3>
-                    <p>Check back soon for industry news and company updates.</p>
+                    <h3>{{ __t('resources_page.no_articles', 'No articles yet') }}</h3>
+                    <p>{{ __t('resources_page.no_articles_desc', 'Check back soon for industry news and company updates.') }}</p>
                 </div>
             @endif
         </div>
@@ -191,8 +191,8 @@
             @else
                 <div class="empty-state">
                     <i class="fa-solid fa-bullhorn"></i>
-                    <h3>No notices</h3>
-                    <p>There are no current notices or announcements.</p>
+                    <h3>{{ __t('resources_page.no_notices', 'No notices') }}</h3>
+                    <p>{{ __t('resources_page.no_notices_desc', 'There are no current notices or announcements.') }}</p>
                 </div>
             @endif
         </div>
@@ -206,7 +206,7 @@
                         <div>
                             <h4>{{ $doc->title }}</h4>
                             <p>{{ strtoupper($doc->file_type) }} @if($doc->description) &middot; {{ Str::limit($doc->description, 50) }} @endif</p>
-                            <a href="{{ asset('storage/' . $doc->file_path) }}" download>Download <i class="fa-solid fa-download" style="font-size: 11px;"></i></a>
+                            <a href="{{ asset('storage/' . $doc->file_path) }}" download>{{ __t('resources_page.download', 'Download') }} <i class="fa-solid fa-download" style="font-size: 11px;"></i></a>
                         </div>
                     </div>
                     @endforeach
@@ -214,8 +214,8 @@
             @else
                 <div class="empty-state">
                     <i class="fa-solid fa-file-arrow-down"></i>
-                    <h3>No downloads available</h3>
-                    <p>Downloadable documents will appear here once uploaded.</p>
+                    <h3>{{ __t('resources_page.no_downloads', 'No downloads available') }}</h3>
+                    <p>{{ __t('resources_page.no_downloads_desc', 'Downloadable documents will appear here once uploaded.') }}</p>
                 </div>
             @endif
         </div>
@@ -224,12 +224,12 @@
 
 <section class="cta-section" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); text-align: center; padding: 80px 0;">
     <div class="container">
-        <h2 style="font-size: 36px; color: #fff; margin-bottom: 14px;">Stay Informed</h2>
-        <p style="font-size: 16px; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 32px; line-height: 1.7; position: relative;">Subscribe for the latest industry insights and company updates.</p>
+        <h2 style="font-size: 36px; color: #fff; margin-bottom: 14px;">{{ __t('resources_page.cta_heading', 'Stay Informed') }}</h2>
+        <p style="font-size: 16px; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 32px; line-height: 1.7; position: relative;">{{ __t('resources_page.cta_subtitle', 'Subscribe for the latest industry insights and company updates.') }}</p>
         <form action="{{ route('site.subscribe') }}" method="POST" style="display: flex; gap: 10px; max-width: 450px; margin: 0 auto; position: relative;">
             @csrf
-            <input type="email" name="email" placeholder="Your email address" required style="flex: 1; padding: 12px 18px; border: none; border-radius: var(--radius); font-size: 14px; font-family: 'DM Sans', sans-serif;">
-            <button type="submit" class="btn btn-primary">Subscribe</button>
+            <input type="email" name="email" placeholder="{{ __t('resources_page.email_placeholder', 'Your email address') }}" required style="flex: 1; padding: 12px 18px; border: none; border-radius: var(--radius); font-size: 14px; font-family: 'DM Sans', sans-serif;">
+            <button type="submit" class="btn btn-primary">{{ __t('resources_page.subscribe_btn', 'Subscribe') }}</button>
         </form>
     </div>
 </section>

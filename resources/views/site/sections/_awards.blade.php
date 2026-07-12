@@ -2,9 +2,9 @@
 <section class="section {{ ($section->bg_type ?? '') === 'alt' ? 'section-bg' : '' }}" style="padding: {{ $section->padding_top ?? 80 }}px 0 {{ $section->padding_bottom ?? 80 }}px;">
     <div class="container">
         <div class="section-header">
-            <div class="section-label"><i class="fa-solid fa-award"></i> Recognition</div>
-            <h2 class="section-title">Industry Certifications</h2>
-            <p class="section-subtitle">Internationally recognized standards validating our commitment to quality and sustainability.</p>
+            <div class="section-label"><i class="fa-solid fa-award"></i> {{ __t('awards.label', 'Recognition') }}</div>
+            <h2 class="section-title">{{ __t('awards.heading', 'Industry Certifications') }}</h2>
+            <p class="section-subtitle">{{ __t('awards.subtitle', 'Internationally recognized standards validating our commitment to quality and sustainability.') }}</p>
         </div>
 
         @php
@@ -30,7 +30,7 @@
             @endforeach
         </div>
         @else
-        <p style="text-align: center; color: var(--text-muted);">No certifications configured yet.</p>
+        <p style="text-align: center; color: var(--text-muted);">{{ __t('awards.no_certs', 'No certifications configured yet.') }}</p>
         @endif
     </div>
 </section>

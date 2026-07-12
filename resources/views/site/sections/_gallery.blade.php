@@ -2,9 +2,9 @@
 <section class="section" style="padding: {{ $section->padding_top ?? 80 }}px 0 {{ $section->padding_bottom ?? 80 }}px;">
     <div class="container">
         <div class="section-header">
-            <div class="section-label"><i class="fa-solid fa-images"></i> Gallery</div>
-            <h2 class="section-title">Media Gallery</h2>
-            <p class="section-subtitle">Photos and videos from our facilities and events.</p>
+            <div class="section-label"><i class="fa-solid fa-images"></i> {{ __t('gallery.label', 'Gallery') }}</div>
+            <h2 class="section-title">{{ __t('gallery.title', 'Media Gallery') }}</h2>
+            <p class="section-subtitle">{{ __t('gallery.subtitle', 'Photos and videos from our facilities and events.') }}</p>
         </div>
 
         @php
@@ -26,7 +26,7 @@
             @endforeach
         </div>
         @else
-        <p style="text-align: center; color: var(--text-muted);">No gallery items available yet.</p>
+        <p style="text-align: center; color: var(--text-muted);">{{ __t('gallery.no_items', 'No gallery items available yet.') }}</p>
         @endif
     </div>
 </section>

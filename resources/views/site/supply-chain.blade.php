@@ -90,59 +90,59 @@
 @section('content')
 <div class="page-hero-custom">
     <div class="hero-inner">
-        <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Supply Chain</span></div>
-        <h1>Supply Chain <span class="highlight">& Process</span></h1>
-        <p>Transparent, efficient, and quality-driven manufacturing from raw material to final delivery.</p>
+        <div class="breadcrumb"><a href="/">{{ __t('breadcrumb.home', 'Home') }}</a> <span>/</span> <span>{{ __t('supply_page.breadcrumb_supply', 'Supply Chain') }}</span></div>
+        <h1>{!! __t('supply_page.title_html', 'Supply Chain <span class="highlight">& Process</span>') !!}</h1>
+        <p>{{ __t('supply_page.subtitle', 'Transparent, efficient, and quality-driven manufacturing from raw material to final delivery.') }}</p>
     </div>
 </div>
 
 <section class="section">
     <div class="container">
         <div class="section-header">
-            <div class="section-label">How We Work</div>
-            <h2 class="section-title">Manufacturing Process</h2>
-            <p class="section-subtitle">A structured 8-step process ensuring quality and timely delivery.</p>
+            <div class="section-label">{{ __t('supply_page.how_work', 'How We Work') }}</div>
+            <h2 class="section-title">{{ __t('supply_page.process_title', 'Manufacturing Process') }}</h2>
+            <p class="section-subtitle">{{ __t('supply_page.process_subtitle', 'A structured 8-step process ensuring quality and timely delivery.') }}</p>
         </div>
         <div class="process-steps">
             <div class="process-step">
                 <div class="process-step-num">01</div>
-                <h3>Sourcing</h3>
-                <p>Raw materials from certified suppliers with full traceability.</p>
+                <h3>{{ __t('supply_page.step_1_title', 'Sourcing') }}</h3>
+                <p>{{ __t('supply_page.step_1_desc', 'Raw materials from certified suppliers with full traceability.') }}</p>
             </div>
             <div class="process-step">
                 <div class="process-step-num">02</div>
-                <h3>Sampling</h3>
-                <p>Proto, fit, and production samples approved before bulk.</p>
+                <h3>{{ __t('supply_page.step_2_title', 'Sampling') }}</h3>
+                <p>{{ __t('supply_page.step_2_desc', 'Proto, fit, and production samples approved before bulk.') }}</p>
             </div>
             <div class="process-step">
                 <div class="process-step-num">03</div>
-                <h3>Cutting</h3>
-                <p>Automated CAD/CAM systems for precision and minimal waste.</p>
+                <h3>{{ __t('supply_page.step_3_title', 'Cutting') }}</h3>
+                <p>{{ __t('supply_page.step_3_desc', 'Automated CAD/CAM systems for precision and minimal waste.') }}</p>
             </div>
             <div class="process-step">
                 <div class="process-step-num">04</div>
-                <h3>Sewing</h3>
-                <p>Skilled operators with inline quality inspection.</p>
+                <h3>{{ __t('supply_page.step_4_title', 'Sewing') }}</h3>
+                <p>{{ __t('supply_page.step_4_desc', 'Skilled operators with inline quality inspection.') }}</p>
             </div>
             <div class="process-step">
                 <div class="process-step-num">05</div>
-                <h3>Finishing</h3>
-                <p>Washing, pressing, labeling per buyer specifications.</p>
+                <h3>{{ __t('supply_page.step_5_title', 'Finishing') }}</h3>
+                <p>{{ __t('supply_page.step_5_desc', 'Washing, pressing, labeling per buyer specifications.') }}</p>
             </div>
             <div class="process-step">
                 <div class="process-step-num">06</div>
-                <h3>Quality Control</h3>
-                <p>Multi-point AQL 2.5 inspection system.</p>
+                <h3>{{ __t('supply_page.step_6_title', 'Quality Control') }}</h3>
+                <p>{{ __t('supply_page.step_6_desc', 'Multi-point AQL 2.5 inspection system.') }}</p>
             </div>
             <div class="process-step">
                 <div class="process-step-num">07</div>
-                <h3>Packing</h3>
-                <p>Per buyer specs with accurate barcoding and labeling.</p>
+                <h3>{{ __t('supply_page.step_7_title', 'Packing') }}</h3>
+                <p>{{ __t('supply_page.step_7_desc', 'Per buyer specs with accurate barcoding and labeling.') }}</p>
             </div>
             <div class="process-step">
                 <div class="process-step-num">08</div>
-                <h3>Delivery</h3>
-                <p>Efficient logistics with real-time shipment tracking.</p>
+                <h3>{{ __t('supply_page.step_8_title', 'Delivery') }}</h3>
+                <p>{{ __t('supply_page.step_8_desc', 'Efficient logistics with real-time shipment tracking.') }}</p>
             </div>
         </div>
     </div>
@@ -151,40 +151,40 @@
 <section class="section section-bg">
     <div class="container">
         <div class="section-header">
-            <div class="section-label">Quality First</div>
-            <h2 class="section-title">Quality Assurance System</h2>
-            <p class="section-subtitle">Rigorous quality management at every stage.</p>
+            <div class="section-label">{{ __t('supply_page.quality_label', 'Quality First') }}</div>
+            <h2 class="section-title">{{ __t('supply_page.quality_heading', 'Quality Assurance System') }}</h2>
+            <p class="section-subtitle">{{ __t('supply_page.quality_subtitle', 'Rigorous quality management at every stage.') }}</p>
         </div>
         <div class="quality-grid">
             <div class="quality-card">
                 <div class="quality-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-                <h3>Inline Inspection</h3>
-                <p>Real-time monitoring during sewing with dedicated QC inspectors.</p>
+                <h3>{{ __t('supply_page.qa_inline', 'Inline Inspection') }}</h3>
+                <p>{{ __t('supply_page.qa_inline_desc', 'Real-time monitoring during sewing with dedicated QC inspectors.') }}</p>
             </div>
             <div class="quality-card">
                 <div class="quality-icon"><i class="fa-solid fa-clipboard-check"></i></div>
-                <h3>End-Line Check</h3>
-                <p>100% inspection of finished garments before packaging.</p>
+                <h3>{{ __t('supply_page.qa_endline', 'End-Line Check') }}</h3>
+                <p>{{ __t('supply_page.qa_endline_desc', '100% inspection of finished garments before packaging.') }}</p>
             </div>
             <div class="quality-card">
                 <div class="quality-icon"><i class="fa-solid fa-flask-vial"></i></div>
-                <h3>Lab Testing</h3>
-                <p>In-house and third-party testing for strength, colorfastness, compliance.</p>
+                <h3>{{ __t('supply_page.qa_lab', 'Lab Testing') }}</h3>
+                <p>{{ __t('supply_page.qa_lab_desc', 'In-house and third-party testing for strength, colorfastness, compliance.') }}</p>
             </div>
             <div class="quality-card">
                 <div class="quality-icon"><i class="fa-solid fa-chart-bar"></i></div>
-                <h3>AQL Audit</h3>
-                <p>Final random inspection using AQL 2.5 standards.</p>
+                <h3>{{ __t('supply_page.qa_aql', 'AQL Audit') }}</h3>
+                <p>{{ __t('supply_page.qa_aql_desc', 'Final random inspection using AQL 2.5 standards.') }}</p>
             </div>
             <div class="quality-card">
                 <div class="quality-icon"><i class="fa-solid fa-certificate"></i></div>
-                <h3>Compliance Check</h3>
-                <p>Verification of labels, tags, and packaging against tech packs.</p>
+                <h3>{{ __t('supply_page.qa_compliance', 'Compliance Check') }}</h3>
+                <p>{{ __t('supply_page.qa_compliance_desc', 'Verification of labels, tags, and packaging against tech packs.') }}</p>
             </div>
             <div class="quality-card">
                 <div class="quality-icon"><i class="fa-solid fa-database"></i></div>
-                <h3>Traceability</h3>
-                <p>Full batch traceability from fiber to finished garment.</p>
+                <h3>{{ __t('supply_page.qa_trace', 'Traceability') }}</h3>
+                <p>{{ __t('supply_page.qa_trace_desc', 'Full batch traceability from fiber to finished garment.') }}</p>
             </div>
         </div>
     </div>
@@ -193,30 +193,30 @@
 <section class="section">
     <div class="container">
         <div class="section-header">
-            <div class="section-label">Integrated Operations</div>
-            <h2 class="section-title">Vertical Integration</h2>
-            <p class="section-subtitle">Full control from yarn to finished garment.</p>
+            <div class="section-label">{{ __t('supply_page.ops_label', 'Integrated Operations') }}</div>
+            <h2 class="section-title">{{ __t('supply_page.ops_heading', 'Vertical Integration') }}</h2>
+            <p class="section-subtitle">{{ __t('supply_page.ops_subtitle', 'Full control from yarn to finished garment.') }}</p>
         </div>
         <div class="timeline-vertical">
             <div class="tv-item">
-                <h3>Spinning & Yarn Production</h3>
-                <p>In-house mills produce premium yarn from raw cotton and synthetic fibers.</p>
+                <h3>{{ __t('supply_page.ops_spinning', 'Spinning & Yarn Production') }}</h3>
+                <p>{{ __t('supply_page.ops_spinning_desc', 'In-house mills produce premium yarn from raw cotton and synthetic fibers.') }}</p>
             </div>
             <div class="tv-item">
-                <h3>Weaving & Knitting</h3>
-                <p>State-of-the-art looms and knitting machines produce a wide range of fabrics.</p>
+                <h3>{{ __t('supply_page.ops_knitting', 'Weaving & Knitting') }}</h3>
+                <p>{{ __t('supply_page.ops_knitting_desc', 'State-of-the-art looms and knitting machines produce a wide range of fabrics.') }}</p>
             </div>
             <div class="tv-item">
-                <h3>Dyeing & Finishing</h3>
-                <p>Computerized color matching, low-liquor ratio machines, and effluent treatment.</p>
+                <h3>{{ __t('supply_page.ops_dyeing', 'Dyeing & Finishing') }}</h3>
+                <p>{{ __t('supply_page.ops_dyeing_desc', 'Computerized color matching, low-liquor ratio machines, and effluent treatment.') }}</p>
             </div>
             <div class="tv-item">
-                <h3>Printing & Embellishment</h3>
-                <p>Screen, digital, sublimation printing, and embroidery under one roof.</p>
+                <h3>{{ __t('supply_page.ops_printing', 'Printing & Embellishment') }}</h3>
+                <p>{{ __t('supply_page.ops_printing_desc', 'Screen, digital, sublimation printing, and embroidery under one roof.') }}</p>
             </div>
             <div class="tv-item">
-                <h3>Cut-Make-Trim</h3>
-                <p>Full CMT operations with automated cutting and comprehensive finishing.</p>
+                <h3>{{ __t('supply_page.ops_cmt', 'Cut-Make-Trim') }}</h3>
+                <p>{{ __t('supply_page.ops_cmt_desc', 'Full CMT operations with automated cutting and comprehensive finishing.') }}</p>
             </div>
         </div>
     </div>
@@ -224,11 +224,11 @@
 
 <section class="cta-section" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); text-align: center; padding: 80px 0;">
     <div class="container">
-        <h2 style="font-size: 36px; color: #fff; margin-bottom: 14px;">Let's Build Your Supply Chain</h2>
-        <p style="font-size: 16px; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 32px; line-height: 1.7; position: relative;">Partner with us for a reliable, transparent, and quality-driven manufacturing supply chain.</p>
+        <h2 style="font-size: 36px; color: #fff; margin-bottom: 14px;">{{ __t('supply_page.cta_heading', "Let's Build Your Supply Chain") }}</h2>
+        <p style="font-size: 16px; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 32px; line-height: 1.7; position: relative;">{{ __t('supply_page.cta_subtitle', 'Partner with us for a reliable, transparent, and quality-driven manufacturing supply chain.') }}</p>
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative;">
-            <a href="/contact" class="btn btn-primary btn-lg">Start Your Order</a>
-            <a href="/supplier-directory" class="btn btn-outline-light btn-lg">Browse Products</a>
+            <a href="/contact" class="btn btn-primary btn-lg">{{ __t('supply_page.cta_order', 'Start Your Order') }}</a>
+            <a href="/supplier-directory" class="btn btn-outline-light btn-lg">{{ __t('supply_page.cta_browse', 'Browse Products') }}</a>
         </div>
     </div>
 </section>

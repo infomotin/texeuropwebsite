@@ -2,9 +2,9 @@
 <section class="section {{ ($section->bg_type ?? '') === 'alt' ? 'section-bg' : '' }}" style="padding: {{ $section->padding_top ?? 80 }}px 0 {{ $section->padding_bottom ?? 80 }}px;">
     <div class="container">
         <div class="section-header">
-            <div class="section-label"><i class="fa-solid fa-layer-group"></i> What We Make</div>
-            <h2 class="section-title">Product Categories</h2>
-            <p class="section-subtitle">Bangladesh specializes in a diverse range of garment categories for global markets.</p>
+            <div class="section-label"><i class="fa-solid fa-layer-group"></i> {{ __t('catalog_page.label', 'What We Make') }}</div>
+            <h2 class="section-title">{{ __t('catalog_page.title', 'Product Categories') }}</h2>
+            <p class="section-subtitle">{{ __t('catalog_page.subtitle', 'Bangladesh specializes in a diverse range of garment categories for global markets.') }}</p>
         </div>
 
         @php
@@ -30,12 +30,12 @@
                 @if($category->description)
                     <p class="catalog-category-desc">{{ Str::limit($category->description, 100) }}</p>
                 @endif
-                <a href="/catalog/{{ $category->slug }}" class="btn btn-outline btn-sm catalog-btn"><i class="fa-solid fa-arrow-right"></i> View Products</a>
+                <a href="/catalog/{{ $category->slug }}" class="btn btn-outline btn-sm catalog-btn"><i class="fa-solid fa-arrow-right"></i> {{ __t('catalog_page.view_products', 'View Products') }}</a>
             </div>
             @endforeach
         </div>
         @else
-        <p style="text-align: center; color: var(--text-muted);">No product categories available yet.</p>
+        <p style="text-align: center; color: var(--text-muted);">{{ __t('catalog_page.no_categories', 'No product categories available yet.') }}</p>
         @endif
     </div>
 </section>

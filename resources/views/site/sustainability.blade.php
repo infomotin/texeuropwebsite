@@ -22,8 +22,8 @@
             <div class="about-content">
                 <div class="section-label">{{ __('sustainability_page.vision_label') }}</div>
                 <h2>{{ __('sustainability_page.vision_heading') }}</h2>
-                <p>At {{ $siteBasic['website_name'] ?: 'TexEurop' }}, sustainability is not just a policy — it is the foundation of everything we do. As a vertically integrated textile manufacturer in Bangladesh, we recognize our responsibility to protect the environment while delivering world-class garments.</p>
-                <p>Our sustainability strategy encompasses water conservation, renewable energy, waste reduction, chemical management, and community development across all our manufacturing facilities.</p>
+                <p>{{ __t('sustainability_page.vision_text1', 'At TexEurop, sustainability is not just a policy — it is the foundation of everything we do. As a vertically integrated textile manufacturer in Bangladesh, we recognize our responsibility to protect the environment while delivering world-class garments.') }}</p>
+                <p>{{ __t('sustainability_page.vision_text2', 'Our sustainability strategy encompasses water conservation, renewable energy, waste reduction, chemical management, and community development across all our manufacturing facilities.') }}</p>
 
                 <div class="about-features">
                     <div class="about-feature-item">
@@ -58,7 +58,7 @@
         <div class="section-header">
             <div class="section-label">{{ __('sustainability_page.pillars_label') }}</div>
             <h2 class="section-title">{{ __('sustainability_page.pillars_heading') }}</h2>
-            <p class="section-subtitle">Six core focus areas driving our environmental and social responsibility initiatives.</p>
+            <p class="section-subtitle">{{ __t('sustainability_page.pillars_subtitle', 'Six core focus areas driving our environmental and social responsibility initiatives.') }}</p>
         </div>
 
         <div class="divisions-grid" style="grid-template-columns: repeat(3, 1fr);">
@@ -74,7 +74,7 @@
                 </div>
             </div>
             @empty
-            <p style="color: var(--text-muted);">No sustainability pillars configured yet.</p>
+            <p style="color: var(--text-muted);">{{ __t('sustainability_page.no_pillars', 'No sustainability pillars configured yet.') }}</p>
             @endforelse
         </div>
     </div>
@@ -86,7 +86,7 @@
         <div class="section-header">
             <div class="section-label">{{ __('sustainability_page.reports_label') }}</div>
             <h2 class="section-title">{{ __('sustainability_page.reports_heading') }}</h2>
-            <p class="section-subtitle">Access our sustainability reports, environmental policies, and compliance documentation.</p>
+            <p class="section-subtitle">{{ __t('sustainability_page.reports_subtitle', 'Access our sustainability reports, environmental policies, and compliance documentation.') }}</p>
         </div>
 
         <div class="report-grid">
@@ -187,8 +187,8 @@
 <!-- CTA -->
 <section class="section-dark section" style="text-align: center;">
     <div class="container">
-        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 20px;">Partner With Us for Sustainable Fashion</h2>
-        <p style="font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">Join leading global brands who choose {{ $siteBasic['website_name'] ?: 'TexEurop' }} for responsible, sustainable, and premium quality garment manufacturing.</p>
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 20px;">{{ __t('sustainability_page.cta_heading', 'Partner With Us for Sustainable Fashion') }}</h2>
+        <p style="font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">{{ __t('sustainability_page.cta_desc', 'Join leading global brands who choose TexEurop for responsible, sustainable, and premium quality garment manufacturing.') }}</p>
         <a href="/contact" class="btn btn-primary">{{ __('cta.get_in_touch') }}</a>
     </div>
 </section>

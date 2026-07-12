@@ -1842,6 +1842,68 @@ body.dark-mode .site-header.header-scrolled {
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+/* Floating Language Bar on Right Edge */
+.lang-bar {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition);
+}
+
+.lang-bar a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.lang-bar a:last-child {
+    border-bottom: none;
+}
+
+.lang-bar a:hover {
+    color: #ffffff;
+    background: var(--accent);
+    padding-left: 18px;
+}
+
+.lang-bar a.active {
+    color: #ffffff;
+    background: var(--accent);
+}
+
+.lang-bar a .flag {
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* Hide floating language bar on mobile to fix layout overlap issues */
+@media (max-width: 768px) {
+    .lang-bar {
+        display: none !important;
+    }
+}
+
+
 
 
 

@@ -343,10 +343,10 @@
 <!-- Hero -->
 <div class="directory-hero">
     <div class="container">
-        <h1>RMG Supplier Directory</h1>
-        <p>Direct access to verified garment manufacturers and vertical factories in Bangladesh. Match your production scope, volume, and certifications.</p>
+        <h1>{{ __t('supplier_page.title', 'RMG Supplier Directory') }}</h1>
+        <p>{{ __t('supplier_page.subtitle', 'Direct access to verified garment manufacturers and vertical factories in Bangladesh. Match your production scope, volume, and certifications.') }}</p>
         <div class="breadcrumb" style="justify-content: center; margin-top: 16px;">
-            <a href="/" style="color: rgba(255,255,255,0.7); text-decoration: none;">Home</a> <span style="margin: 0 8px; color: rgba(255,255,255,0.4);">/</span> <span style="color: #fff;">Supplier Directory</span>
+            <a href="/" style="color: rgba(255,255,255,0.7); text-decoration: none;">{{ __t('breadcrumb.home', 'Home') }}</a> <span style="margin: 0 8px; color: rgba(255,255,255,0.4);">/</span> <span style="color: #fff;">Supplier Directory</span>
         </div>
     </div>
 </div>
@@ -361,14 +361,14 @@
                 <form method="GET" action="{{ route('site.supplier-directory') }}">
                     
                     <div class="filter-section">
-                        <h4 class="filter-title">Search Directory</h4>
-                        <input type="text" name="search" class="filter-input" value="{{ request('search') }}" placeholder="Factory name, keyword...">
+                        <h4 class="filter-title">{{ __t('supplier_page.search_label', 'Search Directory') }}</h4>
+                        <input type="text" name="search" class="filter-input" value="{{ request('search') }}" placeholder="{{ __t('supplier_page.search_placeholder', 'Factory name, keyword...') }}">
                     </div>
                     
                     <div class="filter-section">
-                        <h4 class="filter-title">Product Category</h4>
+                        <h4 class="filter-title">{{ __t('supplier_page.category_label', 'Product Category') }}</h4>
                         <select name="category" class="filter-select">
-                            <option value="">All Categories</option>
+                            <option value="">{{ __t('supplier_page.all_categories', 'All Categories') }}</option>
                             @foreach($distinctCategories as $cat)
                                 <option value="{{ $cat }}" {{ request('category') == $cat ? 'selected' : '' }}>{{ $cat }}</option>
                             @endforeach
@@ -376,9 +376,9 @@
                     </div>
 
                     <div class="filter-section">
-                        <h4 class="filter-title">Certification</h4>
+                        <h4 class="filter-title">{{ __t('supplier_page.certification_label', 'Certification') }}</h4>
                         <select name="certification" class="filter-select">
-                            <option value="">All Certifications</option>
+                            <option value="">{{ __t('supplier_page.all_certifications', 'All Certifications') }}</option>
                             @foreach($distinctCertifications as $cert)
                                 <option value="{{ $cert }}" {{ request('certification') == $cert ? 'selected' : '' }}>{{ $cert }}</option>
                             @endforeach
@@ -386,17 +386,17 @@
                     </div>
 
                     <div class="filter-section">
-                        <h4 class="filter-title">Location Region</h4>
+                        <h4 class="filter-title">{{ __t('supplier_page.location_label', 'Location Region') }}</h4>
                         <select name="location" class="filter-select">
-                            <option value="">All Regions</option>
+                            <option value="">{{ __t('supplier_page.all_regions', 'All Regions') }}</option>
                             @foreach($distinctLocations as $loc)
                                 <option value="{{ $loc }}" {{ request('location') == $loc ? 'selected' : '' }}>{{ $loc }}</option>
                             @endforeach
                         </select>
                     </div>
 
-                    <button type="submit" class="btn-apply"><i class="fa-solid fa-filter"></i> Apply Filters</button>
-                    <a href="{{ route('site.supplier-directory') }}" class="btn-clear">Clear All</a>
+                    <button type="submit" class="btn-apply"><i class="fa-solid fa-filter"></i> {{ __t('supplier_page.apply_filters', 'Apply Filters') }}</button>
+                    <a href="{{ route('site.supplier-directory') }}" class="btn-clear">{{ __t('supplier_page.clear_all', 'Clear All') }}</a>
                 </form>
             </aside>
 
@@ -404,7 +404,7 @@
             <main>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                     <p style="font-size: 14px; color: var(--text-muted); font-weight: 500;">
-                        Showing {{ $suppliers->firstItem() ?? 0 }}-{{ $suppliers->lastItem() ?? 0 }} of {{ $suppliers->total() }} Sourcing Partners
+                        Showing {{ $suppliers->firstItem() ?? 0 }}-{{ $suppliers->lastItem() ?? 0 }} {{ __t('supplier_page.of', 'of') }} {{ $suppliers->total() }} {{ __t('supplier_page.partners', 'Sourcing Partners') }}
                     </p>
                 </div>
 
@@ -440,14 +440,14 @@
                                 </div>
                                 <div class="supplier-metrics">
                                     <div class="metric-item">
-                                        <div class="metric-label">Monthly Capacity</div>
+                                        <div class="metric-label">{{ __t('supplier_page.monthly_capacity', 'Monthly Capacity') }}</div>
                                         <div class="metric-value">{{ $supplier->capacity ?? 'N/A' }}</div>
                                     </div>
                                     <div class="metric-item">
-                                        <div class="metric-label">Trust Score</div>
-                                        <div class="metric-value" style="color: #006A4E;">Verified</div>
+                                        <div class="metric-label">{{ __t('supplier_page.trust_score', 'Trust Score') }}</div>
+                                        <div class="metric-value" style="color: #006A4E;">{{ __t('supplier_page.verified', 'Verified') }}</div>
                                     </div>
-                                    <a href="/contact?category={{ urlencode($supplier->product_categories[0] ?? '') }}&company={{ urlencode($supplier->name) }}" class="btn-inquire">Send B2B RFQ</a>
+                                    <a href="/contact?category={{ urlencode($supplier->product_categories[0] ?? '') }}&company={{ urlencode($supplier->name) }}" class="btn-inquire">{{ __t('supplier_page.send_rfq', 'Send B2B RFQ') }}</a>
                                 </div>
                             </div>
                         @endforeach
@@ -474,9 +474,9 @@
                 @else
                     <div class="empty-state">
                         <i class="fa-solid fa-industry" style="opacity: 0.3;"></i>
-                        <h3>No factories match your filter</h3>
-                        <p>Try clearing some options or entering a different search term.</p>
-                        <a href="{{ route('site.supplier-directory') }}" class="btn" style="background: #006A4E; color: #fff; margin-top: 16px; border-color: #006A4E;">Reset Sourcing Filters</a>
+                        <h3>{{ __t('supplier_page.no_results', 'No factories match your filter') }}</h3>
+                        <p>{{ __t('supplier_page.no_results_desc', 'Try clearing some options or entering a different search term.') }}</p>
+                        <a href="{{ route('site.supplier-directory') }}" class="btn" style="background: #006A4E; color: #fff; margin-top: 16px; border-color: #006A4E;">{{ __t('supplier_page.reset_filters', 'Reset Sourcing Filters') }}</a>
                     </div>
                 @endif
             </main>
@@ -488,9 +488,9 @@
 <!-- Sustainability & Compliance CTA -->
 <section class="section" style="background: #006A4E; color: #fff; text-align: center; padding: 75px 0;">
     <div class="container">
-        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 16px;">Leading Global Green Manufacturing</h2>
-        <p style="font-size: 15px; color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">Our factories are checked regularly to maintain international safety, social audits, and carbon-neutral targets. Contact our head merchandising office directly for large-scale custom contracts.</p>
-        <a href="/contact" class="btn" style="background: #fff; color: #006A4E; border-color: #fff; font-weight: 700;">Initiate Global Sourcing RFQ</a>
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 16px;">{{ __t('supplier_page.cta_heading', 'Leading Global Green Manufacturing') }}</h2>
+        <p style="font-size: 15px; color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">{{ __t('supplier_page.cta_subtitle', 'Our factories are checked regularly to maintain international safety, social audits, and carbon-neutral targets. Contact our head merchandising office directly for large-scale custom contracts.') }}</p>
+        <a href="/contact" class="btn" style="background: #fff; color: #006A4E; border-color: #fff; font-weight: 700;">{{ __t('supplier_page.cta_btn', 'Initiate Global Sourcing RFQ') }}</a>
     </div>
 </section>
 @endsection

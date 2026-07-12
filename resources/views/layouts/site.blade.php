@@ -21,6 +21,15 @@
         $currentLocale = app()->getLocale();
     @endphp
 
+    <!-- Language Switcher Bar -->
+    <div class="lang-bar">
+        <a href="{{ route('lang.switch', 'en') }}" class="{{ $currentLocale === 'en' ? 'active' : '' }}"><span class="flag">🇬🇧</span> EN</a>
+        <a href="{{ route('lang.switch', 'ru') }}" class="{{ $currentLocale === 'ru' ? 'active' : '' }}"><span class="flag">🇷🇺</span> RU</a>
+        <a href="{{ route('lang.switch', 'de') }}" class="{{ $currentLocale === 'de' ? 'active' : '' }}"><span class="flag">🇩🇪</span> DE</a>
+        <a href="{{ route('lang.switch', 'fr') }}" class="{{ $currentLocale === 'fr' ? 'active' : '' }}"><span class="flag">🇫🇷</span> FR</a>
+        <a href="{{ route('lang.switch', 'it') }}" class="{{ $currentLocale === 'it' ? 'active' : '' }}"><span class="flag">🇮🇹</span> IT</a>
+    </div>
+
     <!-- Top Bar -->
     @if(($siteSettings['show_top_bar'] ?? '1') === '1')
     <div class="top-bar">
@@ -60,15 +69,15 @@
         <div class="container">
             <div class="cert-banner-inner">
                 <div class="cert-badges">
-                    <span class="cert-badge"><i class="fa-solid fa-leaf"></i> OEKO-TEX</span>
-                    <span class="cert-badge"><i class="fa-solid fa-seedling"></i> GOTS</span>
-                    <span class="cert-badge"><i class="fa-solid fa-check-double"></i> WRAP</span>
+                    <span class="cert-badge"><i class="fa-solid fa-leaf"></i> {{ __t('nav.oeko_tex', 'OEKO-TEX') }}</span>
+                    <span class="cert-badge"><i class="fa-solid fa-seedling"></i> {{ __t('nav.gots', 'GOTS') }}</span>
+                    <span class="cert-badge"><i class="fa-solid fa-check-double"></i> {{ __t('nav.wrap', 'WRAP') }}</span>
                 </div>
                 <div class="cert-banner-text">
                     <i class="{{ $certBanner->icon }}"></i>
                     <span>{!! $certBanner->content !!}</span>
                 </div>
-                <a href="{{ $certBanner->url }}" class="cert-banner-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="{{ $certBanner->url }}" class="cert-banner-link">{{ __t('topbar.learn_more', 'Learn More') }} <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
     </div>
@@ -137,22 +146,22 @@
 
                     <!-- Dedicated Inner Pages -->
                     <li class="nav-item">
-                        <a href="/industry" class="nav-link {{ Request::is('industry') ? 'active' : '' }}">Industry</a>
+                        <a href="/industry" class="nav-link {{ Request::is('industry') ? 'active' : '' }}">{{ __t('nav.industry', 'Industry') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a href="/supplier-directory" class="nav-link {{ Request::is('supplier-directory') ? 'active' : '' }}">Products</a>
+                        <a href="/supplier-directory" class="nav-link {{ Request::is('supplier-directory') ? 'active' : '' }}">{{ __t('nav.products', 'Products') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a href="/supply-chain" class="nav-link {{ Request::is('supply-chain') ? 'active' : '' }}">Supply Chain</a>
+                        <a href="/supply-chain" class="nav-link {{ Request::is('supply-chain') ? 'active' : '' }}">{{ __t('nav.supply_chain', 'Supply Chain') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a href="/certifications" class="nav-link {{ Request::is('certifications') ? 'active' : '' }}">Certifications</a>
+                        <a href="/certifications" class="nav-link {{ Request::is('certifications') ? 'active' : '' }}">{{ __t('nav.certifications', 'Certifications') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a href="/resources" class="nav-link {{ Request::is('resources') ? 'active' : '' }}">Resources</a>
+                        <a href="/resources" class="nav-link {{ Request::is('resources') ? 'active' : '' }}">{{ __t('nav.resources', 'Resources') }}</a>
                     </li>
                 </ul>
-                <a href="/contact" class="nav-cta"><i class="fa-solid fa-paper-plane"></i> Get a Quote</a>
+                <a href="/contact" class="nav-cta"><i class="fa-solid fa-paper-plane"></i> {{ __t('nav.get_quote', 'Get a Quote') }}</a>
 
                 <!-- Mobile Language Switcher -->
                 <div class="mobile-lang-switcher">
@@ -224,21 +233,21 @@
 
                     <!-- Quick Links -->
                     <div class="footer-column">
-                        <h4>Quick Links</h4>
+                        <h4>{{ __t('footer.quick_links', 'Quick Links') }}</h4>
                         <ul class="footer-links">
-                            <li><a href="/industry">Industry Overview</a></li>
-                            <li><a href="/supplier-directory">Supplier Directory</a></li>
-                            <li><a href="/supply-chain">Supply Chain</a></li>
-                            <li><a href="/certifications">Certifications</a></li>
-                            <li><a href="/sustainability">Sustainability</a></li>
-                            <li><a href="/resources">Resources</a></li>
-                            <li><a href="/careers">Careers</a></li>
+                            <li><a href="/industry">{{ __t('footer.industry_overview', 'Industry Overview') }}</a></li>
+                            <li><a href="/supplier-directory">{{ __t('footer.supplier_directory', 'Supplier Directory') }}</a></li>
+                            <li><a href="/supply-chain">{{ __t('footer.supply_chain', 'Supply Chain') }}</a></li>
+                            <li><a href="/certifications">{{ __t('footer.certifications', 'Certifications') }}</a></li>
+                            <li><a href="/sustainability">{{ __t('footer.sustainability', 'Sustainability') }}</a></li>
+                            <li><a href="/resources">{{ __t('footer.resources', 'Resources') }}</a></li>
+                            <li><a href="/careers">{{ __t('footer.careers', 'Careers') }}</a></li>
                         </ul>
                     </div>
 
                     <!-- Contact Info -->
                     <div class="footer-column">
-                        <h4>Contact Us</h4>
+                        <h4>{{ __t('footer.contact_us', 'Contact Us') }}</h4>
                         <ul class="footer-links">
                             @php
                                 $address = $siteBasic['contact_address'] ?: ($contactInfo ? $contactInfo->address : 'Vogra, Joydevpur, Gazipur, Bangladesh');
@@ -267,9 +276,9 @@
 
                         <!-- Newsletter -->
                         <div class="footer-newsletter">
-                            <h4 style="margin-top: 24px; font-size: 14px;">Stay Updated</h4>
+                            <h4 style="margin-top: 24px; font-size: 14px;">{{ __t('footer.stay_updated', 'Stay Updated') }}</h4>
                             <form class="footer-newsletter-form" onsubmit="return false;">
-                                <input type="email" class="footer-newsletter-input" placeholder="Your email address">
+                                <input type="email" class="footer-newsletter-input" placeholder="{{ __t('footer.email_placeholder', 'Your email address') }}">
                                 <button type="submit" class="footer-newsletter-btn"><i class="fa-solid fa-paper-plane"></i></button>
                             </form>
                         </div>
@@ -277,9 +286,9 @@
 
                     <!-- Industry Stats + CTA -->
                     <div class="footer-column footer-subscribe">
-                        <h4>Bangladesh RMG</h4>
+                        <h4>{{ __t('footer.rmg_heading', 'Bangladesh RMG') }}</h4>
                         <p style="font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 20px;">
-                            The world's 2nd largest apparel exporter with 4,500+ factories, 4M+ skilled workers, and 230+ LEED-certified green factories.
+                            {{ __t('footer.rmg_desc', "The world's 2nd largest apparel exporter with 4,500+ factories, 4M+ skilled workers, and 230+ LEED-certified green factories.") }}
                         </p>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;">
                             @foreach(cbGroup('footer_stat') as $fstat)
@@ -289,7 +298,7 @@
                             </div>
                             @endforeach
                         </div>
-                        <a href="/contact" class="nav-cta" style="width: 100%; justify-content: center;"><i class="fa-solid fa-rocket"></i> Start Sourcing Today</a>
+                        <a href="/contact" class="nav-cta" style="width: 100%; justify-content: center;"><i class="fa-solid fa-rocket"></i> {{ __t('footer.start_sourcing', 'Start Sourcing Today') }}</a>
                     </div>
                 </div>
             </div>
@@ -302,10 +311,10 @@
                     {{ $footerConfig ? ($footerConfig->content_json['copyright'] ?? '') : '© ' . date('Y') . ' ' . ($siteBasic['copyright_text'] ?: 'TexEurop Ltd.') . '. All Rights Reserved.' }}
                 </div>
                 <div class="footer-bottom-links">
-                    <a href="/contact">Contact</a>
-                    <a href="/privacy">Privacy Policy</a>
-                    <a href="/terms">Terms of Service</a>
-                    <a href="/admin/login">Admin</a>
+                    <a href="/contact">{{ __t('footer.contact', 'Contact') }}</a>
+                    <a href="/privacy">{{ __t('footer.privacy_policy', 'Privacy Policy') }}</a>
+                    <a href="/terms">{{ __t('footer.terms_of_service', 'Terms of Service') }}</a>
+                    <a href="/admin/login">{{ __t('footer.admin', 'Admin') }}</a>
                 </div>
             </div>
         </div>

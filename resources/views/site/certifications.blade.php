@@ -91,9 +91,9 @@
 @section('content')
 <div class="page-hero-custom">
     <div class="hero-inner">
-        <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Certifications</span></div>
-        <h1>Certifications <span class="highlight">& Compliance</span></h1>
-        <p>Internationally recognized standards validating our commitment to quality, safety, and ethical manufacturing.</p>
+        <div class="breadcrumb"><a href="/">{{ __t('breadcrumb.home', 'Home') }}</a> <span>/</span> <span>{{ __t('certifications_page.breadcrumb_certifications', 'Certifications') }}</span></div>
+        <h1>{!! __t('certifications_page.title_html', 'Certifications <span class="highlight">& Compliance</span>') !!}</h1>
+        <p>{{ __t('certifications_page.subtitle', 'Internationally recognized standards validating our commitment to quality, safety, and ethical manufacturing.') }}</p>
     </div>
 </div>
 
@@ -101,9 +101,9 @@
 <section class="section">
     <div class="container">
         <div class="section-header">
-            <div class="section-label">Our Certifications</div>
-            <h2 class="section-title">Verified & Accredited</h2>
-            <p class="section-subtitle">Every certification represents a commitment to international standards.</p>
+            <div class="section-label">{{ __t('certifications_page.our_certifications', 'Our Certifications') }}</div>
+            <h2 class="section-title">{{ __t('certifications_page.verified_accredited', 'Verified & Accredited') }}</h2>
+            <p class="section-subtitle">{{ __t('certifications_page.every_cert_desc', 'Every certification represents a commitment to international standards.') }}</p>
         </div>
         <div class="cert-showcase">
             @foreach($certifications as $cert)
@@ -116,7 +116,7 @@
                 <h3>{{ $cert->name }}</h3>
                 <p>{{ $cert->description ?? 'Internationally recognized certification validating compliance with global standards.' }}</p>
                 @if($cert->extranet_link)
-                    <a href="{{ $cert->extranet_link }}" target="_blank">Verify Certification <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></a>
+                    <a href="{{ $cert->extranet_link }}" target="_blank">{{ __t('certifications_page.verify_cert', 'Verify Certification') }} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></a>
                 @endif
             </div>
             @endforeach
@@ -127,9 +127,9 @@
 <section class="section">
     <div class="container">
         <div class="section-header">
-            <div class="section-label">Our Certifications</div>
-            <h2 class="section-title">Verified & Accredited</h2>
-            <p class="section-subtitle">Every certification represents a commitment to international standards.</p>
+            <div class="section-label">{{ __t('certifications_page.our_certifications', 'Our Certifications') }}</div>
+            <h2 class="section-title">{{ __t('certifications_page.verified_accredited', 'Verified & Accredited') }}</h2>
+            <p class="section-subtitle">{{ __t('certifications_page.every_cert_desc', 'Every certification represents a commitment to international standards.') }}</p>
         </div>
         <div class="cert-showcase">
             @php
@@ -159,51 +159,51 @@
 <section class="section section-bg">
     <div class="container">
         <div class="section-header">
-            <div class="section-label">Compliance Framework</div>
-            <h2 class="section-title">Safety & Compliance Programs</h2>
-            <p class="section-subtitle">Industry-leading compliance programs ensuring worker safety.</p>
+            <div class="section-label">{{ __t('certifications_page.compliance_framework', 'Compliance Framework') }}</div>
+            <h2 class="section-title">{{ __t('certifications_page.safety_compliance_programs', 'Safety & Compliance Programs') }}</h2>
+            <p class="section-subtitle">{{ __t('certifications_page.compliance_subtitle', 'Industry-leading compliance programs ensuring worker safety.') }}</p>
         </div>
         <div class="compliance-grid">
             <div class="compliance-card">
                 <div class="compliance-icon"><i class="fa-solid fa-shield-halved"></i></div>
                 <div>
-                    <h3>National Building Code</h3>
-                    <p>Structural, fire, and electrical safety inspections across all factory buildings.</p>
+                    <h3>{{ __t('certifications_page.national_code', 'National Building Code') }}</h3>
+                    <p>{{ __t('certifications_page.national_code_desc', 'Structural, fire, and electrical safety inspections across all factory buildings.') }}</p>
                 </div>
             </div>
             <div class="compliance-card">
                 <div class="compliance-icon"><i class="fa-solid fa-fire-extinguisher"></i></div>
                 <div>
-                    <h3>Fire Safety Program</h3>
-                    <p>Prevention, detection, and evacuation systems with regular drills.</p>
+                    <h3>{{ __t('certifications_page.fire_program', 'Fire Safety Program') }}</h3>
+                    <p>{{ __t('certifications_page.fire_program_desc', 'Prevention, detection, and evacuation systems with regular drills.') }}</p>
                 </div>
             </div>
             <div class="compliance-card">
                 <div class="compliance-icon"><i class="fa-solid fa-person-falling-burst"></i></div>
                 <div>
-                    <h3>Structural Integrity</h3>
-                    <p>Regular assessments by independent engineers with remediation programs.</p>
+                    <h3>{{ __t('certifications_page.structural', 'Structural Integrity') }}</h3>
+                    <p>{{ __t('certifications_page.structural_desc', 'Regular assessments by independent engineers with remediation programs.') }}</p>
                 </div>
             </div>
             <div class="compliance-card">
                 <div class="compliance-icon"><i class="fa-solid fa-heart-pulse"></i></div>
                 <div>
-                    <h3>Worker Health & Safety</h3>
-                    <p>On-site medical facilities, occupational health programs, and PPE provision.</p>
+                    <h3>{{ __t('certifications_page.worker_safety', 'Worker Health & Safety') }}</h3>
+                    <p>{{ __t('certifications_page.worker_safety_desc', 'On-site medical facilities, occupational health programs, and PPE provision.') }}</p>
                 </div>
             </div>
             <div class="compliance-card">
                 <div class="compliance-icon"><i class="fa-solid fa-droplet"></i></div>
                 <div>
-                    <h3>Chemical Management</h3>
-                    <p>ZDHC MRSL compliance and restricted substance lists.</p>
+                    <h3>{{ __t('certifications_page.chemical', 'Chemical Management') }}</h3>
+                    <p>{{ __t('certifications_page.chemical_desc', 'ZDHC MRSL compliance and restricted substance lists.') }}</p>
                 </div>
             </div>
             <div class="compliance-card">
                 <div class="compliance-icon"><i class="fa-solid fa-leaf"></i></div>
                 <div>
-                    <h3>Environmental Compliance</h3>
-                    <p>Effluent treatment, emissions monitoring, and waste management.</p>
+                    <h3>{{ __t('certifications_page.environmental', 'Environmental Compliance') }}</h3>
+                    <p>{{ __t('certifications_page.environmental_desc', 'Effluent treatment, emissions monitoring, and waste management.') }}</p>
                 </div>
             </div>
         </div>
@@ -212,9 +212,9 @@
 
 <section class="cta-section" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); text-align: center; padding: 80px 0;">
     <div class="container">
-        <h2 style="font-size: 36px; color: #fff; margin-bottom: 14px;">Compliance You Can Trust</h2>
-        <p style="font-size: 16px; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 32px; line-height: 1.7; position: relative;">Request our compliance documentation or schedule a factory visit to see our standards firsthand.</p>
-        <a href="/contact" class="btn btn-primary btn-lg" style="position: relative;">Request Documentation</a>
+        <h2 style="font-size: 36px; color: #fff; margin-bottom: 14px;">{{ __t('certifications_page.trust_heading', 'Compliance You Can Trust') }}</h2>
+        <p style="font-size: 16px; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 32px; line-height: 1.7; position: relative;">{{ __t('certifications_page.trust_desc', 'Request our compliance documentation or schedule a factory visit to see our standards firsthand.') }}</p>
+        <a href="/contact" class="btn btn-primary btn-lg" style="position: relative;">{{ __t('certifications_page.request_doc', 'Request Documentation') }}</a>
     </div>
 </section>
 @endsection
