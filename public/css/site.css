@@ -1928,6 +1928,39 @@ body.dark-mode .site-header.header-scrolled {
     box-shadow: var(--shadow-sm);
 }
 
+/* ===== DPP CERTIFICATIONS MARQUEE ===== */
+.cert-marquee-wrapper {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    padding: 10px 0;
+}
+.cert-marquee-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    width: max-content;
+    animation: cert-marquee 20s linear infinite;
+}
+.cert-marquee-track .cert-tag {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 6px 16px;
+    font-size: 13px;
+    background: rgba(16,126,182,0.1);
+    color: #107eb6;
+    border: 1px solid rgba(16,126,182,0.2);
+    border-radius: 20px;
+    font-weight: 600;
+}
+@keyframes cert-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.cert-marquee-wrapper:hover .cert-marquee-track {
+    animation-play-state: paused;
+}
+
 
 
 

@@ -158,10 +158,16 @@
             @if($passport->certifications && count($passport->certifications) > 0)
             <div class="dpp-card full-width">
                 <div class="dpp-card-title"><i class="fa-solid fa-award"></i> Certifications</div>
-                <div>
-                    @foreach($passport->certifications as $cert)
-                        <span class="cert-tag">{{ $cert->certificate_name }}</span>
-                    @endforeach
+                @php $certs = $passport->certifications; @endphp
+                <div class="cert-marquee-wrapper">
+                    <div class="cert-marquee-track" style="animation-duration: {{ max(count($certs) * 4, 16) }}s;">
+                        @foreach($certs as $cert)
+                            <span class="cert-tag"><i class="fa-solid fa-check-circle" style="margin-right: 5px;"></i>{{ $cert->certificate_name }}</span>
+                        @endforeach
+                        @foreach($certs as $cert)
+                            <span class="cert-tag"><i class="fa-solid fa-check-circle" style="margin-right: 5px;"></i>{{ $cert->certificate_name }}</span>
+                        @endforeach
+                    </div>
                 </div>
             </div>
             @endif
