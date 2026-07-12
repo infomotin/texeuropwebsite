@@ -3,26 +3,54 @@
     <div class="hero-slider-container">
         @foreach($sliders as $index => $slide)
             @php
+                // Subtitle / Badge Text
+                $badgeText = $slide->subtitle;
+                if (empty($badgeText)) {
+                    $parts = preg_split('/\s*(?:—|–|-)\s*/u', $slide->title, 2);
+                    if (count($parts) > 1) {
+                        $badgeText = trim($parts[0]);
+                    } else {
+                        $badgeText = 'TexEurop Group';
+                        if (str_contains($slide->link, 'sustainability')) {
+                            $badgeText = 'Sustainability';
+                        } elseif (str_contains($slide->link, 'clients')) {
+                            $badgeText = 'Global Reach';
+                        }
+                    }
+                }
+                
+                // Title Text
                 $parts = preg_split('/\s*(?:—|–|-)\s*/u', $slide->title, 2);
-                $badgeText = count($parts) > 1 ? trim($parts[0]) : 'TexEurop Group';
                 $titleText = count($parts) > 1 ? trim($parts[1]) : $slide->title;
 
-                $desc = 'Vertically integrated garment manufacturing delivering quality, compliance and sustainable fashion globally.';
-                $btnText = 'Explore More';
-                if (str_contains($slide->link, 'about')) {
-                    $desc = 'Established in 1995, we are a leading apparel exporter vertically integrated from yarn spinning to finished garments.';
-                    $btnText = 'About Us';
-                } elseif (str_contains($slide->link, 'sustainability')) {
-                    $badgeText = 'Sustainability';
-                    $desc = 'Operating a LEED Platinum certified green factory in Narayanganj EPZ with zero liquid discharge and solar power.';
-                    $btnText = 'Our Green Initiatives';
-                } elseif (str_contains($slide->link, 'products') || str_contains($slide->link, 'supplier') || str_contains($slide->link, 'catalog')) {
-                    $desc = 'World-class knitwear, woven apparel, denim, activewear and outerwear produced with top-tier efficiency.';
-                    $btnText = 'Supplier Directory';
-                } elseif (str_contains($slide->link, 'clients')) {
-                    $badgeText = 'Global Reach';
-                    $desc = 'We manufacture and export premium apparel for world-leading fashion brands across 30+ countries.';
-                    $btnText = 'Our Clients';
+                // Description Text
+                $desc = $slide->description;
+                if (empty($desc)) {
+                    $desc = 'Vertically integrated garment manufacturing delivering quality, compliance and sustainable fashion globally.';
+                    if (str_contains($slide->link, 'about')) {
+                        $desc = 'Established in 1995, we are a leading apparel exporter vertically integrated from yarn spinning to finished garments.';
+                    } elseif (str_contains($slide->link, 'sustainability')) {
+                        $desc = 'Operating a LEED Platinum certified green factory in Narayanganj EPZ with zero liquid discharge and solar power.';
+                    } elseif (str_contains($slide->link, 'products') || str_contains($slide->link, 'supplier') || str_contains($slide->link, 'catalog')) {
+                        $desc = 'World-class knitwear, woven apparel, denim, activewear and outerwear produced with top-tier efficiency.';
+                    } elseif (str_contains($slide->link, 'clients')) {
+                        $desc = 'We manufacture and export premium apparel for world-leading fashion brands across 30+ countries.';
+                    }
+                }
+
+                // Button Text
+                $btnText = $slide->button_text;
+                if (empty($btnText)) {
+                    $btnText = 'Explore More';
+                    if (str_contains($slide->link, 'about')) {
+                        $btnText = 'About Us';
+                    } elseif (str_contains($slide->link, 'sustainability')) {
+                        $btnText = 'Our Green Initiatives';
+                    } elseif (str_contains($slide->link, 'products') || str_contains($slide->link, 'supplier') || str_contains($slide->link, 'catalog')) {
+                        $btnText = 'Supplier Directory';
+                    } elseif (str_contains($slide->link, 'clients')) {
+                        $btnText = 'Our Clients';
+                    }
                 }
             @endphp
             <div class="hero-slide {{ $index === 0 ? 'active' : '' }}">

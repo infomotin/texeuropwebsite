@@ -9,9 +9,9 @@ class Slider extends Model
 {
     use Translatable;
 
-    public array $translatable = ['title'];
+    public array $translatable = ['title', 'subtitle', 'description', 'button_text'];
 
-    protected $fillable = ['title', 'image', 'link', 'order', 'status', 'custom_fields'];
+    protected $fillable = ['title', 'subtitle', 'description', 'button_text', 'image', 'link', 'order', 'status', 'custom_fields'];
 
     protected $casts = [
         'custom_fields' => 'array',

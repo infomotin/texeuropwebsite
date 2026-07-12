@@ -276,6 +276,9 @@
                 <div class="form-group config-full"><label class="form-label">Meta Description (SEO)</label><textarea name="meta_description" class="form-control" rows="2" placeholder="SEO description..."></textarea></div>
                 <div class="form-group config-full"><label class="form-label">Featured Image URL</label><input type="text" name="featured_image" class="form-control" placeholder="Path to featured image..."></div>
             </div>
+            <!-- Inject Translation Tabs Component -->
+            @include('admin.partials.translations', ['module' => 'pages', 'model' => null])
+
             <div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end;">
                 <a href="{{ route('admin.pages.index') }}" class="btn btn-danger">Cancel</a>
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Create Page</button>

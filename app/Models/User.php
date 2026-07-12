@@ -77,8 +77,59 @@ class User extends Authenticatable
             return true;
         }
 
-        return $this->roles()->whereHas('permissions', function ($query) use ($permission) {
-            $query->where('name', $permission);
+        $normalized = $this->normalizePermission($permission);
+
+        return $this->roles()->whereHas('permissions', function ($query) use ($permission, $normalized) {
+            $query->where('name', $permission)
+                  ->orWhere('name', $normalized);
         })->exists();
+    }
+
+    /**
+     * Normalize permission from view-sliders format to slider.read format
+     */
+    protected function normalizePermission(string $permission): string
+    {
+        if (str_contains($permission, '-')) {
+            [$action, $module] = explode('-', $permission, 2);
+            
+            // Map actions
+            $actionMap = [
+                'view' => 'read',
+                'create' => 'create',
+                'edit' => 'update',
+                'manage' => 'update',
+                'delete' => 'delete',
+            ];
+            $mappedAction = $actionMap[$action] ?? $action;
+
+            // Map modules
+            $moduleMap = [
+                'sliders' => 'slider',
+                'posts' => 'post',
+                'pages' => 'page',
+                'notices' => 'notice',
+                'roles' => 'role',
+                'users' => 'user',
+                'subscribers' => 'subscriber',
+                'contact_submissions' => 'contact',
+                'contact_configs' => 'setting',
+                'basic-settings' => 'setting',
+                'resumes' => 'job',
+                'job_circulars' => 'job',
+                'downloadable_documents' => 'document',
+                'image_galleries' => 'gallery',
+                'video_galleries' => 'gallery',
+                'clients' => 'client',
+                'award_certifications' => 'award',
+                'product_categories' => 'product',
+                'products' => 'product',
+            ];
+            $mappedModule = $moduleMap[$module] ?? \Illuminate\Support\Str::singular($module);
+
+            return "{$mappedModule}.{$mappedAction}";
+        }
+
+        return $permission;
     }
 }

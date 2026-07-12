@@ -17,10 +17,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        ContentBlock::observe(ContentBlockObserver::class);
         Menu::observe(MenuObserver::class);
 
         // Register TranslationObserver for other models
+        \App\Models\ContentBlock::observe(\App\Observers\TranslationObserver::class);
         \App\Models\Post::observe(\App\Observers\TranslationObserver::class);
         \App\Models\Page::observe(\App\Observers\TranslationObserver::class);
         \App\Models\Product::observe(\App\Observers\TranslationObserver::class);

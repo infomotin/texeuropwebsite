@@ -656,6 +656,9 @@
                     <input type="text" name="featured_image" class="form-control" value="{{ $page->featured_image ?? '' }}" placeholder="Path to featured image...">
                 </div>
             </div>
+            <!-- Inject Translation Tabs Component -->
+            @include('admin.partials.translations', ['module' => 'pages', 'model' => $page])
+
             <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
                 <a href="{{ route('admin.pages.index') }}" class="btn btn-danger">Cancel</a>
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Update Page</button>
