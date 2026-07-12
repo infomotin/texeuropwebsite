@@ -1770,3 +1770,78 @@ select.form-control {
 .animate-fade-in-up { animation: fadeInUp 0.6s ease forwards; }
 .animate-fade-in { animation: fadeIn 0.6s ease forwards; }
 .animate-slide-in { animation: slideInRight 0.6s ease forwards; }
+
+/* ===== PREMIUM TRANSPARENT & STICKY GLASSMORPHIC HEADER OVERLAYS ===== */
+.site-header {
+    transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scroll Transition Spacing for Homepage Hero overlap */
+.hero-section {
+    margin-top: calc(-1 * var(--nav-height));
+    padding-top: var(--nav-height);
+}
+
+/* Homepage Transparent Header Style (at scroll top) */
+.site-header.header-transparent {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.site-header.header-transparent .logo-text {
+    color: #ffffff;
+}
+
+.site-header.header-transparent .logo-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.site-header.header-transparent .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.site-header.header-transparent .nav-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.site-header.header-transparent .nav-link.active {
+    color: var(--accent);
+}
+
+.site-header.header-transparent .nav-link.active::after {
+    background: var(--gradient-accent);
+}
+
+.site-header.header-transparent .nav-cta::before {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.site-header.header-transparent .mobile-menu-toggle span {
+    background: #ffffff;
+}
+
+/* Homepage Glassmorphism Scrolled Header Style */
+.site-header.header-scrolled {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow-md);
+}
+
+/* Scrolled Header Styling in Dark Mode */
+body.dark-mode .site-header.header-scrolled {
+    background: rgba(15, 23, 42, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+
+
+
