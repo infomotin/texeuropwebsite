@@ -14,7 +14,7 @@ class SyncContentTranslations extends Command
     {
         $this->info('Syncing all models to translation files...');
         $synced = $languageService->scanAll();
-        $this->info("Synced {$synced} translation keys.");
+        $this->info("Synced " . count($synced) . " translation keys.");
 
         $this->info('Filling missing translations from English...');
         $filled = $languageService->fillMissingFromEnglish();
@@ -22,7 +22,7 @@ class SyncContentTranslations extends Command
 
         foreach (['de', 'fr', 'it', 'ru'] as $locale) {
             $missing = $languageService->getMissingKeys($locale);
-            $this->info("{$locale}: {$missing} missing keys remaining.");
+            $this->info("{$locale}: " . count($missing) . " missing keys remaining.");
         }
 
         $this->info('Done.');

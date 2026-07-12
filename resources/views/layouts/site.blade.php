@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', __('nav.home')) | {{ $siteBasic['website_name'] }}</title>
+    <title>@yield('title', __t('nav.home', 'Home')) | {{ $siteBasic['website_name'] }}</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     @if(!empty($siteBasic['favicon']))

@@ -8,7 +8,7 @@
     <div class="container">
         <h1 style="font-size: 38px; font-weight: 700; margin-bottom: 10px;">{{ $page->title }}</h1>
         <div style="font-size: 13px; color: var(--text-muted);">
-            <a href="/" style="color: #fff; text-decoration: underline;">{{ __('breadcrumb.home') }}</a> / <span style="color: var(--primary);">{{ $page->title }}</span>
+            <a href="/" style="color: #fff; text-decoration: underline;">{{ __t('breadcrumb.home', 'Home') }}</a> / <span style="color: var(--primary);">{{ $page->title }}</span>
         </div>
     </div>
 </div>
@@ -18,7 +18,7 @@
     <div class="container" style="max-width: 900px;">
         <div class="page-builder-content">
             @if(empty($page->content_layout) || !is_array($page->content_layout))
-                <p style="color: var(--text-muted); text-align: center; padding: 50px 0;">{{ __('page.no_content') }}</p>
+                <p style="color: var(--text-muted); text-align: center; padding: 50px 0;">{{ __t('page.no_content', 'This page has no content blocks configured yet.') }}</p>
             @else
                 @foreach($page->content_layout as $block)
                     @php
@@ -69,7 +69,7 @@
                         @if(!empty($block['url']))
                             <div class="pb-link-container">
                                 <a href="{{ $block['url'] }}" target="{{ $block['target'] ?? '_self' }}" class="btn btn-primary">
-                                    {{ $block['text'] ?: __('page.read_more') }}
+                                    {{ $block['text'] ?: __t('page.read_more', 'Read More') }}
                                 </a>
                             </div>
                         @endif
@@ -80,8 +80,8 @@
                                 <a href="{{ asset('storage/' . $block['path']) }}" class="pb-file-download" download>
                                     <i class="fa-solid fa-file-pdf" style="font-size: 28px; color: #ef4444;"></i>
                                     <div style="text-align: left;">
-                                        <div style="font-size: 14px; font-weight: bold; color: var(--dark);">{{ $block['label'] ?: __('page.download_attachment') }}</div>
-                                        <div style="font-size: 11px; color: var(--text-muted);">{{ __('page.download_hint') }}</div>
+                                        <div style="font-size: 14px; font-weight: bold; color: var(--dark);">{{ $block['label'] ?: __t('page.download_attachment', 'Download Attachment') }}</div>
+                                        <div style="font-size: 11px; color: var(--text-muted);">{{ __t('page.download_hint', 'Click to download (PDF/Doc file)') }}</div>
                                     </div>
                                 </a>
                             </div>
