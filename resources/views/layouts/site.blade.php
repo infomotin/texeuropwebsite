@@ -58,8 +58,11 @@
     @endif
 
     <!-- Certification Banner -->
-    @php $certBanner = cbFirst('cert_banner'); @endphp
-    @if($certBanner)
+    @php
+        $certBanner = cbFirst('cert_banner');
+        $showCertBanner = \App\Models\SiteSetting::get('show_cert_banner', '1') === '1';
+    @endphp
+    @if($certBanner && $showCertBanner)
     <div class="cert-banner">
         <div class="container">
             <div class="cert-banner-inner">

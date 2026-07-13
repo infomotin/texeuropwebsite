@@ -158,6 +158,13 @@
                                 <option value="0" {{ ($settings['show_top_bar']->value ?? '1') === '0' ? 'selected' : '' }}>Hide</option>
                             </select>
                         </div>
+                        <div class="form-group">
+                            <label class="form-label">Show Certification Banner</label>
+                            <select name="show_cert_banner" class="form-control">
+                                <option value="1" {{ ($settings['show_cert_banner']->value ?? '1') === '1' ? 'selected' : '' }}>Show</option>
+                                <option value="0" {{ ($settings['show_cert_banner']->value ?? '1') === '0' ? 'selected' : '' }}>Hide</option>
+                            </select>
+                        </div>
                     </div>
                     <div>
                         <h4 style="color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 20px;">Footer & Sections</h4>

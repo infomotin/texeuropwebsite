@@ -37,6 +37,7 @@ class ThemeController extends Controller
         SiteSetting::set('header_layout', $request->input('header_layout', 'standard'), 'layout', 'select');
         SiteSetting::set('footer_style', $request->input('footer_style', 'default'), 'layout', 'select');
         SiteSetting::set('show_top_bar', $request->input('show_top_bar', '1'), 'layout', 'toggle');
+        SiteSetting::set('show_cert_banner', $request->input('show_cert_banner', '1'), 'layout', 'toggle');
         SiteSetting::set('hero_height', $request->input('hero_height', '600'), 'layout', 'number');
         SiteSetting::set('section_spacing', $request->input('section_spacing', '100'), 'layout', 'number');
 
@@ -65,6 +66,7 @@ class ThemeController extends Controller
         SiteSetting::set('header_layout', 'standard', 'layout', 'select');
         SiteSetting::set('footer_style', 'default', 'layout', 'select');
         SiteSetting::set('show_top_bar', '1', 'layout', 'toggle');
+        SiteSetting::set('show_cert_banner', '1', 'layout', 'toggle');
         SiteSetting::set('hero_height', '600', 'layout', 'number');
         SiteSetting::set('section_spacing', '100', 'layout', 'number');
 

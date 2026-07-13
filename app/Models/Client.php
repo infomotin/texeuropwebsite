@@ -7,11 +7,27 @@ use Illuminate\Support\Str;
 
 class Client extends Model
 {
-    protected $fillable = ['name', 'description', 'logo', 'website_url', 'url_link', 'sort_order', 'status', 'custom_fields'];
+    protected $fillable = ['name', 'slug', 'description', 'long_description', 'logo', 'website_url', 'url_link', 'industry', 'location', 'partnership_since', 'sort_order', 'status', 'custom_fields'];
 
     protected $casts = [
         'custom_fields' => 'array',
+        'partnership_since' => 'integer',
     ];
+
+    protected static function booted()
+    {
+        static::creating(function ($client) {
+            if (!$client->slug) {
+                $client->slug = Str::slug($client->name);
+            }
+        });
+
+        static::updating(function ($client) {
+            if ($client->isDirty('name') && !$client->isDirty('slug')) {
+                $client->slug = Str::slug($client->name);
+            }
+        });
+    }
 
     public function getLogoUrlAttribute(): ?string
     {

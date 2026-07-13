@@ -328,6 +328,7 @@ Route::get('/supplier-directory', [HomeController::class, 'supplierDirectory'])-
 Route::get('/supply-chain', [HomeController::class, 'supplyChain'])->name('site.supply-chain');
 Route::get('/certifications', [HomeController::class, 'certifications'])->name('site.certifications');
 Route::get('/certifications/{id}/{slug?}', [HomeController::class, 'certificationDetail'])->name('site.certifications.detail');
+Route::get('/partners/{slug}', [HomeController::class, 'clientDetail'])->name('site.client.detail');
 Route::get('/resources', [HomeController::class, 'resources'])->name('site.resources');
 
 // Public Digital Product Passport (DPP) page — for QR code scanning

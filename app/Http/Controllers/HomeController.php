@@ -281,6 +281,22 @@ class HomeController extends Controller
     }
 
     /**
+     * Display a single client/partner detail page.
+     */
+    public function clientDetail($slug)
+    {
+        $client = \App\Models\Client::where('slug', $slug)->where('status', 'active')->firstOrFail();
+
+        $otherClients = \App\Models\Client::where('status', 'active')
+            ->where('id', '!=', $client->id)
+            ->inRandomOrder()
+            ->limit(4)
+            ->get();
+
+        return view('site.client-detail', compact('client', 'otherClients'));
+    }
+
+    /**
      * Display the resources page (news, blog, downloads).
      */
     public function resources()
