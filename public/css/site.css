@@ -1785,6 +1785,7 @@ select.form-control {
 .hero-section {
     margin-top: 0;
     padding-top: 0;
+    position: relative;
 }
 
 /* Homepage Transparent Header Style (at scroll top) */

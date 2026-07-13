@@ -135,7 +135,7 @@
     /* Slider Arrow Controls */
     .slider-arrow {
         position: absolute;
-        top: 50%;
+        top: calc(50% - 80px);
         transform: translateY(-50%);
         width: 50px;
         height: 50px;
@@ -168,6 +168,9 @@
         border-color: var(--accent);
         transform: translateY(-50%) scale(1.1);
         box-shadow: 0 0 15px rgba(249, 115, 22, 0.4);
+    }
+    @media (max-width: 768px) {
+        .slider-arrow { display: none; }
     }
     
     /* Slider Dots Indicators */
