@@ -39,6 +39,11 @@
                         $val = old($key, $record->$key ?? '');
                     }
                     
+                    // Convert arrays to newline-separated string for textarea display
+                    if (is_array($val)) {
+                        $val = implode("\n", $val);
+                    }
+                    
                     $isDisabled = !empty($fieldConf['disabled']);
                 @endphp
 

@@ -107,18 +107,23 @@
         </div>
         <div class="cert-showcase">
             @foreach($certifications as $cert)
-            <div class="cert-card">
-                @if($cert->logo)
-                    <img src="{{ Str::startsWith($cert->logo, 'http') ? $cert->logo : asset('storage/' . $cert->logo) }}" alt="{{ $cert->name }}" class="cert-card-logo">
-                @else
-                    <div class="cert-card-icon"><i class="fa-solid fa-award"></i></div>
-                @endif
-                <h3>{{ $cert->name }}</h3>
-                <p>{{ $cert->description ?? 'Internationally recognized certification validating compliance with global standards.' }}</p>
-                @if($cert->extranet_link)
-                    <a href="{{ $cert->extranet_link }}" target="_blank">{{ __t('certifications_page.verify_cert', 'Verify Certification') }} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></a>
-                @endif
-            </div>
+            <a href="{{ route('site.certifications.detail', [$cert->id, \Illuminate\Support\Str::slug($cert->name)]) }}" style="text-decoration: none; display: block;">
+                <div class="cert-card">
+                    @if($cert->logo)
+                        <img src="{{ Str::startsWith($cert->logo, 'http') ? $cert->logo : asset('storage/' . $cert->logo) }}" alt="{{ $cert->name }}" class="cert-card-logo">
+                    @else
+                        <div class="cert-card-icon"><i class="fa-solid fa-award"></i></div>
+                    @endif
+                    <h3>{{ $cert->name }}</h3>
+                    <p>{{ $cert->description ?? 'Internationally recognized certification validating compliance with global standards.' }}</p>
+                    <div style="margin-top: 12px; font-size: 13px; color: var(--accent); font-weight: 600;">
+                        {{ __t('certifications_page.learn_more', 'Learn More') }} <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i>
+                    </div>
+                    @if($cert->extranet_link)
+                        <a href="{{ $cert->extranet_link }}" target="_blank" onclick="event.stopPropagation();" style="font-size: 13px; color: var(--accent); font-weight: 600; display: inline-block; margin-top: 8px;">{{ __t('certifications_page.verify_cert', 'Verify Certification') }} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></a>
+                    @endif
+                </div>
+            </a>
             @endforeach
         </div>
     </div>

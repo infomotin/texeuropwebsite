@@ -255,6 +255,32 @@ class HomeController extends Controller
     }
 
     /**
+     * Display a single award/certification detail page.
+     */
+    public function certificationDetail($id, $slug = null)
+    {
+        $certification = \App\Models\AwardCertification::findOrFail($id);
+
+        if ($certification->status !== 'active') {
+            abort(404);
+        }
+
+        // Redirect to correct slug for SEO
+        $expectedSlug = \Illuminate\Support\Str::slug($certification->name);
+        if ($slug && $slug !== $expectedSlug) {
+            return redirect()->route('site.certifications.detail', [$id, $expectedSlug]);
+        }
+
+        $related = \App\Models\AwardCertification::where('status', 'active')
+            ->where('id', '!=', $id)
+            ->inRandomOrder()
+            ->limit(3)
+            ->get();
+
+        return view('site.certification-detail', compact('certification', 'related'));
+    }
+
+    /**
      * Display the resources page (news, blog, downloads).
      */
     public function resources()
