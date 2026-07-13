@@ -85,11 +85,19 @@
 
                 @if(!empty($siteBasic['google_map_embed']))
                     <div style="border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); margin-top: 24px;">
-                        {!! $siteBasic['google_map_embed'] !!}
+                        @if(str_contains($siteBasic['google_map_embed'], '<iframe'))
+                            {!! $siteBasic['google_map_embed'] !!}
+                        @else
+                            <iframe src="{{ $siteBasic['google_map_embed'] }}" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        @endif
                     </div>
                 @elseif($contact && $contact->map_iframe)
                     <div style="border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); margin-top: 24px;">
-                        {!! $contact->map_iframe !!}
+                        @if(str_contains($contact->map_iframe, '<iframe'))
+                            {!! $contact->map_iframe !!}
+                        @else
+                            <iframe src="{{ $contact->map_iframe }}" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        @endif
                     </div>
                 @endif
             </div>

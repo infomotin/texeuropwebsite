@@ -1125,5 +1125,8 @@ class DatabaseSeeder extends Seeder
         $this->call(HomepageTemplateSeeder::class);
         $this->call(ContentBlockSeeder::class);
         $this->call(GarmentPostSeeder::class);
+
+        // === DPP (Digital Product Passport) ===
+        $this->call(DppSeeder::class);
     }
 }

@@ -1152,6 +1152,8 @@ nav {
     padding: 36px;
     color: #fff;
     border: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+    word-break: break-word;
 }
 .contact-item {
     display: flex;

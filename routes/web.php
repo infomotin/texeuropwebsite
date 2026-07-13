@@ -23,6 +23,7 @@ use App\Http\Controllers\Admin\OptimizationController;
 use App\Http\Controllers\Admin\BasicSettingsController;
 use App\Http\Controllers\Admin\DppController;
 use App\Http\Controllers\Admin\DppCrudController;
+use App\Http\Controllers\Admin\HeroSliderController;
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
@@ -254,6 +255,20 @@ Route::prefix('admin')->group(function () {
             Route::get('/missing', [TranslationController::class, 'missing'])->name('missing');
             Route::post('/scan', [TranslationController::class, 'scan'])->name('scan');
             Route::post('/fill-missing', [TranslationController::class, 'fillMissing'])->name('fillMissing');
+        });
+
+        // 8b. Hero Slider Management (Unified slides + stats)
+        Route::prefix('hero-slider')->name('admin.hero-slider.')->group(function () {
+            Route::get('/', [HeroSliderController::class, 'index'])->name('index');
+            Route::post('/slides', [HeroSliderController::class, 'storeSlide'])->name('slide.store');
+            Route::put('/slides/{slide}', [HeroSliderController::class, 'updateSlide'])->name('slide.update');
+            Route::delete('/slides/{slide}', [HeroSliderController::class, 'destroySlide'])->name('slide.destroy');
+            Route::post('/slides/{slide}/toggle', [HeroSliderController::class, 'toggleSlide'])->name('slide.toggle');
+            Route::post('/slides/reorder', [HeroSliderController::class, 'reorderSlides'])->name('slides.reorder');
+            Route::post('/stats', [HeroSliderController::class, 'storeStat'])->name('stat.store');
+            Route::put('/stats/{stat}', [HeroSliderController::class, 'updateStat'])->name('stat.update');
+            Route::delete('/stats/{stat}', [HeroSliderController::class, 'destroyStat'])->name('stat.destroy');
+            Route::post('/stats/reorder', [HeroSliderController::class, 'reorderStats'])->name('stats.reorder');
         });
 
         // 9. Generic CRUD Route (Sliders, Notices, Banners, Footer, Contact Config, Subscribers, Submissions, Circulars, Galleries)

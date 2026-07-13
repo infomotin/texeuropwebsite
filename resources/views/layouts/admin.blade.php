@@ -85,8 +85,8 @@
                     <i class="fa-solid fa-globe"></i> Website Setup
                 </a>
                 @if(Auth::user()->hasPermission('view-sliders'))
-                <a href="{{ route('admin.crud.index', 'sliders') }}" class="menu-item {{ request()->is('admin/crud/sliders*') ? 'active' : '' }}">
-                    <i class="fa-solid fa-images"></i> Sliders Carousel
+                <a href="{{ route('admin.hero-slider.index') }}" class="menu-item {{ request()->is('admin/hero-slider*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-images"></i> Hero Slider
                 </a>
                 @endif
                 @if(Auth::user()->hasPermission('view-header_banners'))

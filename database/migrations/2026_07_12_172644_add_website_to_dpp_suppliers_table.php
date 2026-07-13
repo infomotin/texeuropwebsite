@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('dpp_suppliers', function (Blueprint $table) {
-            $table->string('website')->nullable()->after('contact_email');
-        });
+        if (!Schema::hasColumn('dpp_suppliers', 'website')) {
+            Schema::table('dpp_suppliers', function (Blueprint $table) {
+                $table->string('website')->nullable()->after('contact_email');
+            });
+        }
     }
 
     /**

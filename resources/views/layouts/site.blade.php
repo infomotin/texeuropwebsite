@@ -16,6 +16,7 @@
     @php
         $topBanner = \App\Models\HeaderBanner::where('status', 'active')->first();
         $navMenu = \App\Models\Menu::where('location', 'header')->first();
+        $footerQuickLinks = \App\Models\Menu::where('location', 'footer_column_1')->first();
         $footerConfig = \App\Models\FooterContent::where('status', 'active')->first();
         $contactInfo = \App\Models\ContactConfig::first();
         $currentLocale = app()->getLocale();
@@ -63,9 +64,17 @@
         <div class="container">
             <div class="cert-banner-inner">
                 <div class="cert-badges">
-                    <span class="cert-badge"><i class="fa-solid fa-leaf"></i> {{ __t('nav.oeko_tex', 'OEKO-TEX') }}</span>
-                    <span class="cert-badge"><i class="fa-solid fa-seedling"></i> {{ __t('nav.gots', 'GOTS') }}</span>
-                    <span class="cert-badge"><i class="fa-solid fa-check-double"></i> {{ __t('nav.wrap', 'WRAP') }}</span>
+                    @php
+                        $badgeIcons = ['oeko-tex' => 'fa-solid fa-leaf', 'gots' => 'fa-solid fa-seedling', 'wrap' => 'fa-solid fa-check-double', 'bsci' => 'fa-solid fa-shield-halved', 'sedex' => 'fa-solid fa-certificate', 'iso' => 'fa-solid fa-award', 'leed' => 'fa-solid fa-building', 'grs' => 'fa-solid fa-recycle', 'default' => 'fa-solid fa-certificate'];
+                    @endphp
+                    @foreach(explode(',', $certBanner->subtitle ?? 'OEKO-TEX,GOTS,WRAP') as $badge)
+                        @php
+                            $badge = trim($badge);
+                            $badgeKey = strtolower(str_replace([' ', '-'], ['-', '-'], $badge));
+                            $icon = $badgeIcons[$badgeKey] ?? ($badgeIcons[Str::slug($badge)] ?? $badgeIcons['default']);
+                        @endphp
+                        <span class="cert-badge"><i class="{{ $icon }}"></i> {{ $badge }}</span>
+                    @endforeach
                 </div>
                 <div class="cert-banner-text">
                     <i class="{{ $certBanner->icon }}"></i>
@@ -137,23 +146,6 @@
                             </li>
                         @endforeach
                     @endif
-
-                    <!-- Dedicated Inner Pages -->
-                    <li class="nav-item">
-                        <a href="/industry" class="nav-link {{ Request::is('industry') ? 'active' : '' }}">{{ __t('nav.industry', 'Industry') }}</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="/supplier-directory" class="nav-link {{ Request::is('supplier-directory') ? 'active' : '' }}">{{ __t('nav.products', 'Products') }}</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="/supply-chain" class="nav-link {{ Request::is('supply-chain') ? 'active' : '' }}">{{ __t('nav.supply_chain', 'Supply Chain') }}</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="/certifications" class="nav-link {{ Request::is('certifications') ? 'active' : '' }}">{{ __t('nav.certifications', 'Certifications') }}</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="/resources" class="nav-link {{ Request::is('resources') ? 'active' : '' }}">{{ __t('nav.resources', 'Resources') }}</a>
-                    </li>
                 </ul>
 
                 <!-- Mobile Language Switcher -->
@@ -228,13 +220,11 @@
                     <div class="footer-column">
                         <h4>{{ __t('footer.quick_links', 'Quick Links') }}</h4>
                         <ul class="footer-links">
-                            <li><a href="/industry">{{ __t('footer.industry_overview', 'Industry Overview') }}</a></li>
-                            <li><a href="/supplier-directory">{{ __t('footer.supplier_directory', 'Supplier Directory') }}</a></li>
-                            <li><a href="/supply-chain">{{ __t('footer.supply_chain', 'Supply Chain') }}</a></li>
-                            <li><a href="/certifications">{{ __t('footer.certifications', 'Certifications') }}</a></li>
-                            <li><a href="/sustainability">{{ __t('footer.sustainability', 'Sustainability') }}</a></li>
-                            <li><a href="/resources">{{ __t('footer.resources', 'Resources') }}</a></li>
-                            <li><a href="/careers">{{ __t('footer.careers', 'Careers') }}</a></li>
+                            @if($footerQuickLinks && is_array($footerQuickLinks->items))
+                                @foreach($footerQuickLinks->items as $flItem)
+                                    <li><a href="{{ $flItem['url'] ?? '#' }}">{{ $flItem['title'] ?? '' }}</a></li>
+                                @endforeach
+                            @endif
                         </ul>
                     </div>
 

@@ -35,7 +35,7 @@ class SeedPageContent extends Command
     {
         return [
             // ===== CERTIFICATION BANNER =====
-            ['group' => 'cert_banner', 'key' => 'cert_banner_text', 'title' => 'OEKO-TEX, GOTS & WRAP Certified Garment Manufacturer', 'content' => 'Premium quality garments made in Bangladesh. <strong>Book your production capacity today!</strong> Minimum order 500 pieces.', 'subtitle' => '', 'icon' => 'fa-solid fa-shield-halved', 'url' => '/certifications', 'sort_order' => 0, 'is_active' => true],
+            ['group' => 'cert_banner', 'key' => 'cert_banner_text', 'title' => 'OEKO-TEX, GOTS & WRAP Certified Garment Manufacturer', 'content' => 'Premium quality garments made in Bangladesh. <strong>Book your production capacity today!</strong> Minimum order 500 pieces.', 'subtitle' => 'OEKO-TEX,GOTS,WRAP', 'icon' => 'fa-solid fa-shield-halved', 'url' => '/certifications', 'sort_order' => 0, 'is_active' => true],
 
             // ===== HOMEPAGE HERO =====
             ['group' => 'home_hero', 'key' => 'hero_badge', 'title' => 'Bangladesh Garment Industry', 'content' => '', 'subtitle' => '', 'icon' => 'fa-solid fa-industry', 'url' => '', 'sort_order' => 0, 'is_active' => true],
