@@ -331,19 +331,15 @@
                 localStorage.setItem(STORAGE_KEY, body.classList.contains('dark-mode'));
             });
 
-            // Header scroll logic for transparent overlay on homepage
+            // Header scroll logic for homepage
             const header = document.querySelector('.site-header');
             const isHomepage = {{ Request::is('/') ? 'true' : 'false' }};
 
             if (isHomepage && header) {
-                header.classList.add('header-transparent');
-                
                 function handleHeaderScroll() {
                     if (window.scrollY > 50) {
-                        header.classList.remove('header-transparent');
                         header.classList.add('header-scrolled');
                     } else {
-                        header.classList.add('header-transparent');
                         header.classList.remove('header-scrolled');
                     }
                 }

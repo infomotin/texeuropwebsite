@@ -1783,8 +1783,8 @@ select.form-control {
 
 /* Scroll Transition Spacing for Homepage Hero overlap */
 .hero-section {
-    margin-top: calc(-1 * var(--nav-height));
-    padding-top: var(--nav-height);
+    margin-top: 0;
+    padding-top: 0;
 }
 
 /* Homepage Transparent Header Style (at scroll top) */
