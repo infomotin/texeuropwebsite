@@ -20,6 +20,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'security.headers' => \App\Http\Middleware\SecurityHeaders::class,
             'honeypot' => \App\Http\Middleware\HoneypotGuard::class,
             'throttle' => \App\Http\Middleware\LocalBypassThrottle::class,
+            'log.visitor' => \App\Http\Middleware\LogVisitor::class,
+            'block.ip' => \App\Http\Middleware\BlockIp::class,
         ]);
         $middleware->web(append: [
             \App\Http\Middleware\DetectLanguage::class,
@@ -27,6 +29,8 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\SecurityGuard::class,
             \App\Http\Middleware\SecurityHeaders::class,
             \App\Http\Middleware\CspGuard::class,
+            \App\Http\Middleware\LogVisitor::class,
+            \App\Http\Middleware\BlockIp::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

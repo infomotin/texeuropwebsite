@@ -12,6 +12,11 @@
     <!-- Custom Nalika Theme CSS -->
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     @yield('styles')
+    <style>
+    .stat-item { padding: 12px 20px; background: var(--bg-dark); border-radius: 8px; border: 1px solid var(--border-color); font-size: 13px; }
+    .stat-item .stat-num { font-size: 22px; font-weight: 700; color: #fff; }
+    .stat-item .stat-label { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    </style>
 </head>
 <body>
     <div class="admin-container">
@@ -219,6 +224,12 @@
                     <i class="fa-solid fa-share-nodes"></i> Social Planner
                 </a>
                 @endif
+
+                <!-- Group 10: SOC -->
+                <div class="menu-section" style="margin-top: 15px;">SOC</div>
+                <a href="{{ route('admin.soc.index') }}" class="menu-item {{ Route::is('admin.soc.*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-shield-halved"></i> SOC Dashboard
+                </a>
 
                 <!-- Group 9: Help & Documentation -->
                 <div class="menu-section" style="margin-top: 15px;">Manual</div>

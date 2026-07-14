@@ -24,11 +24,11 @@
 
     <!-- Language Switcher Bar -->
     <div class="lang-bar">
-        <a href="{{ route('lang.switch', 'en') }}" class="{{ $currentLocale === 'en' ? 'active' : '' }}"><span class="flag">🇬🇧</span> EN</a>
-        <a href="{{ route('lang.switch', 'ru') }}" class="{{ $currentLocale === 'ru' ? 'active' : '' }}"><span class="flag">🇷🇺</span> RU</a>
-        <a href="{{ route('lang.switch', 'de') }}" class="{{ $currentLocale === 'de' ? 'active' : '' }}"><span class="flag">🇩🇪</span> DE</a>
-        <a href="{{ route('lang.switch', 'fr') }}" class="{{ $currentLocale === 'fr' ? 'active' : '' }}"><span class="flag">🇫🇷</span> FR</a>
-        <a href="{{ route('lang.switch', 'it') }}" class="{{ $currentLocale === 'it' ? 'active' : '' }}"><span class="flag">🇮🇹</span> IT</a>
+        <a href="{{ route('lang.switch', 'en') }}" class="{{ $currentLocale === 'en' ? 'active' : '' }}"><img src="https://flagcdn.com/16x12/gb.png" srcset="https://flagcdn.com/32x24/gb.png 2x" alt="" class="flag-img"> EN</a>
+        <a href="{{ route('lang.switch', 'ru') }}" class="{{ $currentLocale === 'ru' ? 'active' : '' }}"><img src="https://flagcdn.com/16x12/ru.png" srcset="https://flagcdn.com/32x24/ru.png 2x" alt="" class="flag-img"> RU</a>
+        <a href="{{ route('lang.switch', 'de') }}" class="{{ $currentLocale === 'de' ? 'active' : '' }}"><img src="https://flagcdn.com/16x12/de.png" srcset="https://flagcdn.com/32x24/de.png 2x" alt="" class="flag-img"> DE</a>
+        <a href="{{ route('lang.switch', 'fr') }}" class="{{ $currentLocale === 'fr' ? 'active' : '' }}"><img src="https://flagcdn.com/16x12/fr.png" srcset="https://flagcdn.com/32x24/fr.png 2x" alt="" class="flag-img"> FR</a>
+        <a href="{{ route('lang.switch', 'it') }}" class="{{ $currentLocale === 'it' ? 'active' : '' }}"><img src="https://flagcdn.com/16x12/it.png" srcset="https://flagcdn.com/32x24/it.png 2x" alt="" class="flag-img"> IT</a>
     </div>
 
     <!-- Top Bar -->
@@ -48,7 +48,7 @@
                     <a href="{{ $footerConfig->content_json['linkedin_link'] }}" target="_blank" class="top-bar-social"><i class="fa-brands fa-linkedin-in"></i></a>
                 @endif
                 @if($footerConfig && !empty($footerConfig->content_json['twitter_link']))
-                    <a href="{{ $footerConfig->content_json['twitter_link'] }}" target="_blank" class="top-bar-social"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="{{ $footerConfig->content_json['twitter_link'] }}" target="_blank" class="top-bar-social"><i class="fa-brands fa-twitter"></i></a>
                 @endif
                 <a href="#" class="top-bar-social"><i class="fa-brands fa-youtube"></i></a>
                 <a href="/contact" class="top-bar-cta"><i class="fa-solid fa-paper-plane"></i> {{ __t('nav.get_quote', 'Get a Quote') }}</a>
@@ -153,10 +153,10 @@
 
                 <!-- Mobile Language Switcher -->
                 <div class="mobile-lang-switcher">
-                    @foreach(['en' => '🇬🇧 EN', 'ru' => '🇷🇺 RU', 'de' => '🇩🇪 DE', 'fr' => '🇫🇷 FR', 'it' => '🇮🇹 IT'] as $code => $label)
+                    @foreach(['en' => ['GB', 'EN'], 'ru' => ['RU', 'RU'], 'de' => ['DE', 'DE'], 'fr' => ['FR', 'FR'], 'it' => ['IT', 'IT']] as $code => $info)
                         <a href="{{ route('lang.switch', $code) }}"
                            class="lang-link {{ $currentLocale === $code ? 'active' : '' }}"
-                           title="{{ $label }}">{{ $label }}</a>
+                           title="{{ $info[1] }}"><img src="https://flagcdn.com/16x12/{{ strtolower($info[0]) }}.png" srcset="https://flagcdn.com/32x24/{{ strtolower($info[0]) }}.png 2x" alt="" class="flag-img"> {{ $info[1] }}</a>
                     @endforeach
                 </div>
             </nav>
@@ -210,7 +210,7 @@
                                 <a href="{{ $footerConfig->content_json['facebook_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
                             @endif
                             @if($footerConfig && !empty($footerConfig->content_json['twitter_link']))
-                                <a href="{{ $footerConfig->content_json['twitter_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                                <a href="{{ $footerConfig->content_json['twitter_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-twitter"></i></a>
                             @endif
                             @if($footerConfig && !empty($footerConfig->content_json['linkedin_link']))
                                 <a href="{{ $footerConfig->content_json['linkedin_link'] }}" target="_blank" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>

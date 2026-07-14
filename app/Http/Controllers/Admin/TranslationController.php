@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\TranslationLog;
 use App\Services\AutoTranslator;
 use App\Services\LanguageService;
 use App\Services\TranslationScanner;
@@ -22,6 +23,7 @@ class TranslationController extends Controller
 
     public function index(Request $request)
     {
+        $tab = $request->get('tab', 'translations');
         $locale = $request->get('locale', 'en');
         $search = $request->get('search', '');
 
@@ -52,8 +54,37 @@ class TranslationController extends Controller
             }
         }
 
+        $logs = TranslationLog::with('user')
+            ->recent(100)
+            ->get();
+
+        $rawStats = TranslationLog::getModelStats();
+        $modelStats = [];
+        foreach ($rawStats as $stat) {
+            $total = $stat['total'];
+            $translated = 0;
+            foreach (array_diff($locales, ['en']) as $loc) {
+                $localeKeys = $this->languageService->getKeys($loc);
+                foreach ($stat['keys'] as $k) {
+                    if (!empty($localeKeys[$k])) $translated++;
+                }
+            }
+            $langCount = count($locales) - 1;
+            $maxPossible = $total * $langCount;
+            $pct = $maxPossible > 0 ? round($translated / $maxPossible * 100) : 0;
+            $modelStats[] = [
+                'label' => $stat['label'],
+                'prefix' => $stat['prefix'],
+                'total' => $total,
+                'translated' => $translated,
+                'missing' => $maxPossible - $translated,
+                'pct' => $pct,
+            ];
+        }
+
         return view('admin.translations.index', compact(
-            'allKeys', 'locales', 'locale', 'search', 'missingCount'
+            'allKeys', 'locales', 'locale', 'search', 'missingCount',
+            'tab', 'logs', 'modelStats'
         ));
     }
 

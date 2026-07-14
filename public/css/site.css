@@ -1894,9 +1894,20 @@ body.dark-mode .site-header.header-scrolled {
     background: var(--accent);
 }
 
-.lang-bar a .flag {
-    font-size: 16px;
-    line-height: 1;
+.lang-bar a .flag-img {
+    width: 16px;
+    height: 12px;
+    vertical-align: middle;
+    margin-right: 4px;
+    border-radius: 2px;
+}
+
+.mobile-lang-switcher .flag-img {
+    width: 16px;
+    height: 12px;
+    vertical-align: middle;
+    margin-right: 4px;
+    border-radius: 2px;
 }
 
 /* Hide floating language bar on mobile to fix layout overlap issues */

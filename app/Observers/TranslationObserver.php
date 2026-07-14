@@ -34,7 +34,7 @@ class TranslationObserver
                 if (is_array($fields)) {
                     foreach ($fields as $field => $value) {
                         $key = "{$prefix}.{$model->id}.{$field}";
-                        $this->languageService->updateKey($key, $value ?? '', $locale);
+                        $this->languageService->updateKey($key, $value ?? '', $locale, 'model_form');
                     }
                 }
             }

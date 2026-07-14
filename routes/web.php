@@ -306,7 +306,62 @@ Route::prefix('admin')->group(function () {
             Route::put('/{entity}/{id}', [DppCrudController::class, 'update'])->name('update');
             Route::delete('/{entity}/{id}', [DppCrudController::class, 'destroy'])->name('destroy');
         });
-        
+
+        // 16. SOC (Security Observation & Control)
+        Route::prefix('soc')->name('admin.soc.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\SocController::class, 'index'])->name('index');
+
+            // Visitor Log
+            Route::get('/visitor-log', [\App\Http\Controllers\Admin\SocController::class, 'visitorLog'])->name('visitor-log');
+            Route::post('/visitor-log/clear', [\App\Http\Controllers\Admin\SocController::class, 'visitorLogClear'])->name('visitor-log.clear');
+
+            // Visitor Uploads
+            Route::get('/visitor-uploads', [\App\Http\Controllers\Admin\SocController::class, 'visitorUploads'])->name('visitor-uploads');
+
+            // Download Log
+            Route::get('/download-log', [\App\Http\Controllers\Admin\SocController::class, 'downloadLog'])->name('download-log');
+
+            // Security Log
+            Route::get('/security-log', [\App\Http\Controllers\Admin\SocController::class, 'securityLog'])->name('security-log');
+            Route::post('/security-log/run', [\App\Http\Controllers\Admin\SocController::class, 'securityLogRun'])->name('security-log.run');
+
+            // Security Test
+            Route::get('/security-test', [\App\Http\Controllers\Admin\SocController::class, 'securityTest'])->name('security-test');
+            Route::post('/security-test/run', [\App\Http\Controllers\Admin\SocController::class, 'securityTestRun'])->name('security-test.run');
+
+            // Performance
+            Route::get('/performance', [\App\Http\Controllers\Admin\SocController::class, 'performance'])->name('performance');
+            Route::post('/performance/run', [\App\Http\Controllers\Admin\SocController::class, 'performanceRun'])->name('performance.run');
+
+            // Optimization
+            Route::get('/optimize', [\App\Http\Controllers\Admin\SocController::class, 'optimize'])->name('optimize');
+            Route::post('/optimize/run', [\App\Http\Controllers\Admin\SocController::class, 'optimizeRun'])->name('optimize.run');
+            Route::post('/optimize/all', [\App\Http\Controllers\Admin\SocController::class, 'optimizeAll'])->name('optimize.all');
+
+            // DNS & Speed
+            Route::get('/dns-speed', [\App\Http\Controllers\Admin\SocController::class, 'dnsSpeed'])->name('dns-speed');
+            Route::post('/dns-speed/run', [\App\Http\Controllers\Admin\SocController::class, 'dnsSpeedRun'])->name('dns-speed.run');
+
+            // Crawler
+            Route::get('/crawler', [\App\Http\Controllers\Admin\SocController::class, 'crawler'])->name('crawler');
+            Route::post('/crawler/run', [\App\Http\Controllers\Admin\SocController::class, 'crawlerRun'])->name('crawler.run');
+            Route::get('/crawler/{crawl_job}', [\App\Http\Controllers\Admin\SocController::class, 'crawlerView'])->name('crawler.view');
+            Route::get('/crawler/{crawl_job}/download-all', [\App\Http\Controllers\Admin\SocController::class, 'crawlerDownloadAll'])->name('crawler.download-all');
+            Route::post('/crawler/{crawl_job}/download-selected', [\App\Http\Controllers\Admin\SocController::class, 'crawlerDownloadSelected'])->name('crawler.download-selected');
+            Route::post('/crawler/{crawl_job}/export', [\App\Http\Controllers\Admin\SocController::class, 'crawlerExport'])->name('crawler.export');
+            Route::delete('/crawler/{crawl_job}/delete-selected', [\App\Http\Controllers\Admin\SocController::class, 'crawlerDeleteSelected'])->name('crawler.delete-selected');
+            Route::delete('/crawler/{crawl_job}', [\App\Http\Controllers\Admin\SocController::class, 'crawlerDelete'])->name('crawler.delete');
+
+            // IP & Country Blocking
+            Route::get('/blocking', [\App\Http\Controllers\Admin\SocController::class, 'blocking'])->name('blocking');
+            Route::post('/blocking/store', [\App\Http\Controllers\Admin\SocController::class, 'blockingStore'])->name('blocking.store');
+            Route::post('/blocking/{blocked_ip}/toggle', [\App\Http\Controllers\Admin\SocController::class, 'blockingToggle'])->name('blocking.toggle');
+            Route::delete('/blocking/{blocked_ip}', [\App\Http\Controllers\Admin\SocController::class, 'blockingDelete'])->name('blocking.delete');
+
+            // VPN Toggle
+            Route::post('/vpn-toggle', [\App\Http\Controllers\Admin\SocController::class, 'vpnToggle'])->name('vpn-toggle');
+            Route::get('/vpn-status', [\App\Http\Controllers\Admin\SocController::class, 'vpnStatus'])->name('vpn-status');
+        });
     });
 });
 

@@ -74,10 +74,21 @@
                             </div>
                         @endif
 
+                    @elseif($type === 'banner')
+                        <div class="pb-banner" style="background-color: {{ $block['bg_color'] ?? '#003849' }}; color: {{ $block['text_color'] ?? '#fff' }}; padding: {{ $block['height'] ?? '300' }}px 20px; @if(!empty($block['bg_image']))background-image: url('{{ Str::startsWith($block['bg_image'], 'http') ? $block['bg_image'] : asset('storage/' . $block['bg_image']) }}'); background-size: cover; background-position: center; @endif">
+                            @if(!empty($block['title']))
+                                <h2>{{ $block['title'] }}</h2>
+                            @endif
+                            @if(!empty($block['subtitle']))
+                                <p>{{ $block['subtitle'] }}</p>
+                            @endif
+                        </div>
+
                     @elseif($type === 'file')
                         @if(!empty($block['path']))
+                            @php $fileUrl = Str::startsWith($block['path'], 'http') ? $block['path'] : asset('storage/' . $block['path']); @endphp
                             <div class="pb-link-container" style="margin: 30px 0;">
-                                <a href="{{ asset('storage/' . $block['path']) }}" class="pb-file-download" download>
+                                <a href="{{ $fileUrl }}" class="pb-file-download" download>
                                     <i class="fa-solid fa-file-pdf" style="font-size: 28px; color: #ef4444;"></i>
                                     <div style="text-align: left;">
                                         <div style="font-size: 14px; font-weight: bold; color: var(--dark);">{{ $block['label'] ?: __t('page.download_attachment', 'Download Attachment') }}</div>

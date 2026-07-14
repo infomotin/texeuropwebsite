@@ -2,12 +2,30 @@
 
 namespace App\Services;
 
+use App\Models\TranslationLog;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 
 class LanguageService
 {
     protected array $locales = ['en', 'ru', 'de', 'fr', 'it'];
+
+    protected function log(string $locale, string $key, ?string $oldValue, ?string $newValue, string $action): void
+    {
+        [$modelType, $modelId, $field] = TranslationLog::parseKey($key);
+
+        TranslationLog::create([
+            'locale' => $locale,
+            'translation_key' => $key,
+            'old_value' => $oldValue,
+            'new_value' => $newValue,
+            'model_type' => $modelType,
+            'model_id' => $modelId,
+            'field' => $field,
+            'action' => $action,
+            'user_id' => auth()->id(),
+        ]);
+    }
 
     public function getLocales(): array
     {
@@ -30,20 +48,26 @@ class LanguageService
         return $keys[$key] ?? null;
     }
 
-    public function updateKey(string $key, string $value, ?string $locale = null): void
+    public function updateKey(string $key, string $value, ?string $locale = null, ?string $action = null): void
     {
         $locale = $locale ?? app()->getLocale();
         $keys = $this->getKeys($locale);
+        $oldValue = $keys[$key] ?? null;
         $keys[$key] = $value;
         $this->saveKeys($locale, $keys);
+
+        $this->log($locale, $key, $oldValue, $value, $action ?? ($oldValue === null ? 'created' : 'updated'));
     }
 
     public function updateKeyForAllLocales(string $key, array $values): void
     {
         foreach ($this->locales as $locale) {
             $keys = $this->getKeys($locale);
-            $keys[$key] = $values[$locale] ?? $values['en'] ?? $key;
+            $oldValue = $keys[$key] ?? null;
+            $newValue = $values[$locale] ?? $values['en'] ?? $key;
+            $keys[$key] = $newValue;
             $this->saveKeys($locale, $keys);
+            $this->log($locale, $key, $oldValue, $newValue, 'bulk_updated');
         }
     }
 
@@ -51,8 +75,10 @@ class LanguageService
     {
         foreach ($this->locales as $locale) {
             $keys = $this->getKeys($locale);
+            $oldValue = $keys[$key] ?? null;
             unset($keys[$key]);
             $this->saveKeys($locale, $keys);
+            $this->log($locale, $key, $oldValue, null, 'deleted');
         }
     }
 
@@ -66,12 +92,12 @@ class LanguageService
         foreach ($translatable as $field) {
             if (!empty($model->$field)) {
                 $key = "{$prefix}.{$model->id}.{$field}";
-                $this->updateKey($key, $model->$field, 'en');
+                $this->updateKey($key, $model->$field, 'en', 'synced');
 
                 foreach (array_diff($locales, ['en']) as $locale) {
                     $existing = $this->getKey($key, $locale);
                     if ($existing === null || $existing === '') {
-                        $this->updateKey($key, $model->$field, $locale);
+                        $this->updateKey($key, $model->$field, $locale, 'synced');
                     }
                 }
             }
@@ -102,7 +128,11 @@ class LanguageService
         foreach ($translations as $locale => $keys) {
             $existing = $this->getKeys($locale);
             foreach ($keys as $key => $value) {
+                $oldValue = $existing[$key] ?? null;
                 $existing[$key] = $value;
+                if ($oldValue !== $value) {
+                    $this->log($locale, $key, $oldValue, $value, 'bulk_updated');
+                }
             }
             $this->saveKeys($locale, $existing);
         }
@@ -161,11 +191,11 @@ class LanguageService
                 foreach ($translatable as $field) {
                     if (!empty($model->$field)) {
                         $key = "{$prefix}.{$model->id}.{$field}";
-                        $this->updateKey($key, $model->$field, 'en');
+                        $this->updateKey($key, $model->$field, 'en', 'scanned');
                         foreach (array_diff($this->locales, ['en']) as $locale) {
                             $existing = $this->getKey($key, $locale);
                             if ($existing === null || $existing === '') {
-                                $this->updateKey($key, '', $locale);
+                                $this->updateKey($key, '', $locale, 'scanned');
                             }
                         }
                         $synced[] = $key;
@@ -196,6 +226,7 @@ class LanguageService
             foreach ($enKeys as $key => $enValue) {
                 if ((!isset($localeKeys[$key]) || $localeKeys[$key] === '') && !empty($enValue)) {
                     $localeKeys[$key] = $enValue;
+                    $this->log($locale, $key, null, $enValue, 'filled');
                     $filled++;
                 }
             }
@@ -210,11 +241,11 @@ class LanguageService
         foreach ($items as $index => $item) {
             if (!empty($item['title'])) {
                 $key = "{$prefix}.{$menuId}.item_{$index}.title";
-                $this->updateKey($key, $item['title'], 'en');
+                $this->updateKey($key, $item['title'], 'en', 'scanned');
                 foreach (array_diff($this->locales, ['en']) as $locale) {
                     $existing = $this->getKey($key, $locale);
                     if ($existing === null || $existing === '') {
-                        $this->updateKey($key, '', $locale);
+                        $this->updateKey($key, '', $locale, 'scanned');
                     }
                 }
                 $synced[] = $key;

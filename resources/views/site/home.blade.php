@@ -176,7 +176,7 @@
     /* Slider Dots Indicators */
     .slider-dots {
         position: absolute;
-        bottom: 110px;
+        bottom: 120px;
         left: 50%;
         transform: translateX(-50%);
         display: flex;
@@ -204,23 +204,27 @@
         bottom: 0;
         left: 0;
         right: 0;
+        height: 100px;
         background: rgba(15,23,42,0.65);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border-top: 1px solid rgba(255,255,255,0.06);
         z-index: 3;
+        overflow: hidden;
     }
     .hero-stats-inner {
         max-width: 1240px;
         margin: 0 auto;
-        padding: 28px 24px;
+        padding: 12px 24px;
         display: grid;
         grid-template-columns: repeat(6, 1fr);
-        gap: 20px;
+        gap: 12px;
+        height: 100%;
+        align-items: center;
     }
     .hero-stat {
         text-align: center;
-        padding: 12px;
+        padding: 6px;
         border-radius: var(--radius-lg);
         transition: var(--transition);
     }
@@ -229,17 +233,18 @@
     }
     .hero-stat-num {
         font-family: 'Playfair Display', serif;
-        font-size: 28px;
+        font-size: 26px;
         font-weight: 700;
         color: var(--accent);
-        line-height: 1;
+        line-height: 1.1;
     }
     .hero-stat-label {
-        font-size: 11px;
+        font-size: 10px;
         color: rgba(255,255,255,0.45);
         text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-top: 6px;
+        letter-spacing: 0.5px;
+        margin-top: 4px;
+        line-height: 1.3;
     }
     .trust-bar { background: var(--white); border-bottom: 1px solid var(--border); padding: 18px 0; }
     .trust-bar-inner { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 32px; }
@@ -304,9 +309,12 @@
     @media (max-width: 768px) {
         .hero-title { font-size: 34px; }
         .hero-desc { font-size: 15px; }
-        .hero-stats-inner { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-        .hero-stat { padding: 8px; }
-        .hero-stat-num { font-size: 22px; }
+        .slider-dots { bottom: 120px; }
+        .hero-stats { height: 90px; }
+        .hero-stats-inner { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 8px 16px; }
+        .hero-stat { padding: 4px; }
+        .hero-stat-num { font-size: 20px; }
+        .hero-stat-label { font-size: 9px; }
         .stats-grid { grid-template-columns: 1fr; }
         .process-steps { grid-template-columns: 1fr; }
         .cta-section h2 { font-size: 28px; }
