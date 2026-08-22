@@ -70,7 +70,11 @@
         <div class="clients-marquee">
             <div class="clients-track">
                 @foreach($clients as $client)
+                @if($client->slug)
                 <a href="{{ route('site.client.detail', $client->slug) }}" class="client-card">
+                @else
+                <div class="client-card">
+                @endif
                     @if($client->logo)
                         @if(Str::startsWith($client->logo, 'http'))
                             <img src="{{ $client->logo }}" alt="{{ $client->name }}">
@@ -80,10 +84,18 @@
                     @else
                         <div class="client-name">{{ $client->name }}</div>
                     @endif
+                @if($client->slug)
                 </a>
+                @else
+                </div>
+                @endif
                 @endforeach
                 @foreach($clients as $client)
+                @if($client->slug)
                 <a href="{{ route('site.client.detail', $client->slug) }}" class="client-card" aria-hidden="true">
+                @else
+                <div class="client-card" aria-hidden="true">
+                @endif
                     @if($client->logo)
                         @if(Str::startsWith($client->logo, 'http'))
                             <img src="{{ $client->logo }}" alt="{{ $client->name }}">
@@ -93,7 +105,11 @@
                     @else
                         <div class="client-name">{{ $client->name }}</div>
                     @endif
+                @if($client->slug)
                 </a>
+                @else
+                </div>
+                @endif
                 @endforeach
             </div>
         </div>

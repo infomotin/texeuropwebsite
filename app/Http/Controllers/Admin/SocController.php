@@ -181,7 +181,7 @@ class SocController extends Controller
         } catch (\Throwable $e) {
             $scan->update([
                 'status' => 'failed',
-                'error_message' => $e->getMessage(),
+                'result' => ['error' => $e->getMessage()],
                 'completed_at' => now(),
             ]);
         }
