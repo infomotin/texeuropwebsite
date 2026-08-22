@@ -122,7 +122,7 @@
                 <div class="form-group" style="margin-top: 10px;">
                     <label class="form-label" for="product_image">Product Image (Optional)</label>
                     <input type="file" name="product_image" id="product_image" class="form-control" accept=".jpg,.jpeg,.png,.webp">
-                    @if($passport->product->product_image ?? false)
+                    @if(!empty($passport->product) && !empty($passport->product->product_image))
                         <div style="margin-top: 8px;">
                             <img src="{{ asset('storage/' . $passport->product->product_image) }}" 
                                  alt="Current product image" style="max-width: 200px; max-height: 150px; border-radius: 6px; border: 1px solid var(--border-color);">

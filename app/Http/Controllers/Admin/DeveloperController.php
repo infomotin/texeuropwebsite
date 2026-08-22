@@ -419,6 +419,15 @@ class DeveloperController extends Controller
     public function optimizeTable(Request $request)
     {
         $table = $request->input('table');
+        $allowedTables = DB::select('SHOW TABLES');
+        $dbName = config('database.connections.mysql.database');
+        $key = 'Tables_in_' . $dbName;
+        $tableNames = array_column($allowedTables, $key);
+
+        if (!in_array($table, $tableNames)) {
+            return back()->with('error', 'Invalid table name.');
+        }
+
         try {
             DB::statement("OPTIMIZE TABLE `{$table}`");
             return back()->with('success', "Table {$table} optimized successfully.");
@@ -449,6 +458,9 @@ class DeveloperController extends Controller
     public function killQuery(Request $request)
     {
         $processId = $request->input('process_id');
+        if (!ctype_digit((string) $processId)) {
+            return back()->with('error', 'Invalid process ID.');
+        }
         try {
             DB::statement("KILL {$processId}");
             return back()->with('success', "Query process #{$processId} killed.");

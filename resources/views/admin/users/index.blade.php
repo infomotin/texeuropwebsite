@@ -4,25 +4,6 @@
 
 @php
     use App\Models\BanLog;
-
-    /**
-     * Helper to check if a user is currently banned and get the ban info
-     */
-    function getUserBanInfo($user): ?array
-    {
-        $ban = BanLog::where('banable_type', get_class($user))
-            ->where('banable_id', $user->id)
-            ->active()
-            ->first();
-        if ($ban) {
-            return [
-                'id' => $ban->id,
-                'expires_at' => $ban->expires_at,
-                'reason' => $ban->reason,
-            ];
-        }
-        return null;
-    }
 @endphp
 
 @section('content')
@@ -108,7 +89,10 @@
                             @endforeach
                         </td>
                         <td>
-                            @php $banInfo = getUserBanInfo($user); @endphp
+                            @php
+                                $banLog = BanLog::where('banable_type', get_class($user))->where('banable_id', $user->id)->active()->first();
+                                $banInfo = $banLog ? ['id' => $banLog->id, 'expires_at' => $banLog->expires_at, 'reason' => $banLog->reason] : null;
+                            @endphp
                             @if($banInfo)
                                 <span class="badge badge-danger" style="font-size: 10px;" title="{{ $banInfo['reason'] }}">
                                     <i class="fa-solid fa-ban"></i> Banned
@@ -147,8 +131,11 @@
                                     </a>
                                 @endif
                                 @if(Auth::user()->hasPermission('create-bans') && !$user->hasRole('super-admin') && $user->id !== Auth::id())
-                                    @php $banInfo = getUserBanInfo($user); @endphp
-                                    @if($banInfo)
+                                    @php
+                                        $banLog2 = BanLog::where('banable_type', get_class($user))->where('banable_id', $user->id)->active()->first();
+                                        $banInfo2 = $banLog2 ? ['id' => $banLog2->id] : null;
+                                    @endphp
+                                    @if($banInfo2)
                                         <a href="{{ route('admin.bans.index', ['prefill_type' => 'user', 'prefill_identifier' => $user->email]) }}" class="btn btn-success btn-sm" style="padding: 4px 8px; font-size: 11px;" title="Ban is active — click to manage">
                                             <i class="fa-solid fa-unlock"></i> Banned
                                         </a>

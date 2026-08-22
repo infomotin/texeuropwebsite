@@ -23,7 +23,7 @@ class DppController extends Controller
      */
     public function index()
     {
-        $passports = DppPassport::with(['buyer', 'product.category', 'materials.supplier', 'certifications'])
+        $passports = DppPassport::with(['buyer', 'product.category', 'product.subcategory', 'materials.supplier', 'certifications'])
             ->latest()
             ->paginate(15);
         return view('admin.dpp.index', compact('passports'));
@@ -156,7 +156,8 @@ class DppController extends Controller
         $buyers = DppBuyer::orderBy('name')->get();
         $categories = DppProductCategory::with('subcategories')->orderBy('name')->get();
         $suppliers = DppSupplier::orderBy('name')->get();
-        return view('admin.dpp.form', compact('passport', 'buyers', 'categories', 'suppliers'));
+        $suggestedUid = null;
+        return view('admin.dpp.form', compact('passport', 'buyers', 'categories', 'suppliers', 'suggestedUid'));
     }
 
     /**
@@ -187,6 +188,10 @@ class DppController extends Controller
         // Handle product image upload
         $productImagePath = null;
         if ($request->hasFile('product_image')) {
+            // Delete old product image if exists
+            if ($passport->product && $passport->product->product_image) {
+                Storage::disk('public')->delete($passport->product->product_image);
+            }
             $productImagePath = $request->file('product_image')->store('dpp/products', 'public');
         }
 
@@ -290,8 +295,27 @@ class DppController extends Controller
     public function destroy($id)
     {
         $passport = DppPassport::findOrFail($id);
+
+        // Clean up product image file
+        if ($passport->product && $passport->product->product_image) {
+            Storage::disk('public')->delete($passport->product->product_image);
+        }
+
+        // Clean up certificate files from materials and certifications
+        $passport->materials->each(function ($material) {
+            if ($material->certificate_file) {
+                Storage::disk('public')->delete($material->certificate_file);
+            }
+        });
+        $passport->certifications->each(function ($cert) {
+            if ($cert->certificate_file) {
+                Storage::disk('public')->delete($cert->certificate_file);
+            }
+        });
+
         $passport->materials()->delete();
         $passport->certifications()->delete();
+        $passport->product()->delete();
         $passport->delete();
 
         return redirect()->route('admin.dpp.index')
@@ -446,7 +470,10 @@ class DppController extends Controller
             $writer->addRow(new \OpenSpout\Common\Entity\Row($row2));
 
             $writer->close();
-        }, $fileName, $headers);
+        }, $fileName, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Content-Disposition' => "attachment; filename=\"{$fileName}\"",
+        ]);
 
         return $response;
     }

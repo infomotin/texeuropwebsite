@@ -133,7 +133,7 @@
                                     $typeLabel = 'Post';
                                     $typeIcon = 'fa-solid fa-file-pen';
                                     $display = $target->title . ' (ID: ' . $target->id . ')';
-                                    $frontendLink = route('site.posts.show', $target->slug);
+                                    $frontendLink = url('/' . $target->slug);
                                     $adminLink = route('admin.posts.edit', $target->id);
                                 } elseif ($target instanceof \App\Models\Page) {
                                     $typeLabel = 'Page';

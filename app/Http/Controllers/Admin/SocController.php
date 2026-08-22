@@ -164,9 +164,11 @@ class SocController extends Controller
 
             // Check headers
             $headers = get_headers(config('app.url'), 1);
-            $headerIssues = $this->checkSecurityHeaders($headers);
-            $issues = array_merge($issues, $headerIssues);
-            $score -= count($headerIssues) * 5;
+            if ($headers !== false) {
+                $headerIssues = $this->checkSecurityHeaders($headers);
+                $issues = array_merge($issues, $headerIssues);
+                $score -= count($headerIssues) * 5;
+            }
 
             $score = max(0, $score);
 
@@ -455,7 +457,17 @@ class SocController extends Controller
     {
         $request->validate(['file' => 'required|string']);
 
-        $filePath = storage_path('app/public/' . str_replace('storage/', '', $request->file));
+        $relativePath = str_replace('storage/', '', $request->file);
+        // Prevent path traversal
+        if (str_contains($relativePath, '..')) {
+            return back()->with('error', 'Invalid file path.');
+        }
+        $filePath = storage_path('app/public/' . $relativePath);
+        $realPath = realpath($filePath);
+        $storageBase = realpath(storage_path('app/public'));
+        if (!$realPath || !$storageBase || !str_starts_with($realPath, $storageBase)) {
+            return back()->with('error', 'Invalid file path.');
+        }
         if (!File::exists($filePath)) {
             return back()->with('error', 'File not found.');
         }
