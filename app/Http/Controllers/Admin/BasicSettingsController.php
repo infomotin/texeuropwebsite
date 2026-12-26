@@ -17,6 +17,7 @@ class BasicSettingsController extends Controller
 
     public function update(Request $request)
     {
+
         $request->validate([
             'website_name' => 'required|string|max:200',
             'website_tagline' => 'nullable|string|max:300',
@@ -31,8 +32,9 @@ class BasicSettingsController extends Controller
             'copyright_text' => 'nullable|string|max:300',
             'logo' => 'nullable|image|mimes:jpg,jpeg,png,svg|max:2048',
             'footer_logo' => 'nullable|image|mimes:jpg,jpeg,png,svg|max:2048',
-            'favicon' => 'nullable|image|mimes:ico,png,jpg,jpeg,svg|max:1024',
+            'favicon' => 'nullable|file|mimetypes:image/x-icon,image/vnd.microsoft.icon,image/png,image/jpeg,image/svg+xml|max:1024',
         ]);
+                // dd($request->all());
 
         // Text settings
         $textSettings = [
