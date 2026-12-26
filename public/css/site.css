@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
+@font-face {
+    font-family: 'Neuropol';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/NEUROPOL.woff') format('woff');
+}
+
 :root {
     /* ===== BRIGHT MULTI-COLOR SYSTEM ===== */
     --primary: #0f172a;
@@ -135,6 +143,13 @@ body {
 
 a { color: inherit; text-decoration: none; transition: var(--transition); }
 img { max-width: 100%; height: auto; display: block; }
+.logo img {
+    height: 55px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
 
 /* ===== TYPOGRAPHY ===== */
 h1, h2, h3, h4, h5, h6 {
@@ -494,23 +509,30 @@ p:last-child { margin-bottom: 0; }
 .logo-text-wrap {
     display: flex;
     flex-direction: column;
-    min-width: 0;
+    min-width: 200px;
     overflow: hidden;
 }
 .logo-text {
+    /* --- Neuropol Font (Active) --- */
+    /* font-family: 'Neuropol', sans-serif !important;
+    font-weight: 400; */
+
+    /* --- Normal Font (Playfair Display) --- */
     font-family: 'Playfair Display', serif;
-    font-size: 18px;
     font-weight: 800;
+
+    font-size: 18px;
     line-height: 1.15;
     color: var(--primary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
+.logo-text .logo-accent { font-family: inherit; }
 .logo-accent { color: var(--accent); }
 .logo-subtitle {
     font-family: 'DM Sans', sans-serif;
-    font-size: 7.5px;
+    font-size: 9.5px;
     color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 1px;

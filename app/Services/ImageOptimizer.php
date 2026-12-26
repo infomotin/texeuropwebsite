@@ -50,6 +50,23 @@ class ImageOptimizer
             return;
         }
 
+        // Preserve transparency for PNG and WebP (including palette PNGs)
+        if ($type === IMAGETYPE_PNG || $type === IMAGETYPE_WEBP) {
+            if (!imageistruecolor($image)) {
+                imagepalettetotruecolor($image);
+            }
+            imagealphablending($image, false);
+            imagesavealpha($image, true);
+        }
+
+        // Save original as .original if keepOriginal is enabled
+        if ($this->keepOriginal && $needsResize) {
+            $originalPath = $info['dirname'] . '/' . $info['filename'] . '.original.' . $ext;
+            if (!file_exists($originalPath)) {
+                copy($filePath, $originalPath);
+            }
+        }
+
         // Resize if needed
         if ($needsResize) {
             $newWidth = $width;
@@ -65,7 +82,7 @@ class ImageOptimizer
                 $newWidth = (int) round($newWidth * $ratio);
             }
             $resampled = imagecreatetruecolor($newWidth, $newHeight);
-            if ($type === IMAGETYPE_PNG || $ext === 'webp') {
+            if ($type === IMAGETYPE_PNG || $type === IMAGETYPE_WEBP) {
                 imagealphablending($resampled, false);
                 imagesavealpha($resampled, true);
                 $transparent = imagecolorallocatealpha($resampled, 255, 255, 255, 127);
@@ -76,39 +93,21 @@ class ImageOptimizer
             $image = $resampled;
         }
 
-        // Save original as .original if keepOriginal is enabled
-        if ($this->keepOriginal && $needsResize) {
-            $originalPath = $info['dirname'] . '/' . $info['filename'] . '.original.' . $ext;
-            if (!file_exists($originalPath)) {
-                copy($filePath, $originalPath);
-            }
-        }
-
         // Save optimized version (overwrite original)
         $this->saveImage($image, $filePath, $type, $ext);
-        imagedestroy($image);
 
         // Generate WebP version alongside
         if ($this->convertToWebp && function_exists('imagewebp')) {
             $webpPath = $info['dirname'] . '/' . $info['filename'] . '.webp';
-            $webpImage = $this->createImage($filePath, $type);
-            if ($webpImage) {
-                if ($needsResize) {
-                    $w = imagesx($image);
-                    $h = imagesy($image);
-                    $resampled = imagecreatetruecolor($w, $h);
-                    imagealphablending($resampled, false);
-                    imagesavealpha($resampled, true);
-                    $transparent = imagecolorallocatealpha($resampled, 255, 255, 255, 127);
-                    imagefilledrectangle($resampled, 0, 0, $w, $h, $transparent);
-                    imagecopyresampled($resampled, $webpImage, 0, 0, 0, 0, $w, $h, $width, $height);
-                    imagedestroy($webpImage);
-                    $webpImage = $resampled;
-                }
-                imagewebp($webpImage, $webpPath, $this->quality);
-                imagedestroy($webpImage);
+            if (!imageistruecolor($image)) {
+                imagepalettetotruecolor($image);
             }
+            imagealphablending($image, false);
+            imagesavealpha($image, true);
+            imagewebp($image, $webpPath, $this->quality);
         }
+
+        imagedestroy($image);
     }
 
     public function optimizeFromUpload(UploadedFile $file, string $storagePath, string $disk = 'public'): string
