@@ -528,8 +528,6 @@
     "content.slider.3.title": "Verticalmente integrati — Dal filo al capo finito sotto un unico tetto",
     "content.slider.4.title": "Fornitori dei principali marchi di moda in Europa, USA e Asia",
     "content.slider.5.title": "Texeurop (BD) Ltd. - Produttore di maglieria per esportazione al 100%",
-    "content.slider.6.title": "Benvenuto da Texeurop (BD) Ltd. - Produttore di maglieria a pacchetto completo",
-    "content.slider.7.title": "Texeurop (BD) Ltd - Produzione verticalmente integrata di maglieria",
     "content.slider.8.title": "Benvenuto da Texeurop (BD) Ltd. - Produzione di qualità per marchi globali",
     "cta.get_in_touch": "Contattaci",
     "cta.heading": "Pronto a diventare partner di TexEurop?",
@@ -866,12 +864,6 @@
     "content.slider.5.subtitle": "TexEurop Group",
     "content.slider.5.description": "Delivering premium garment solutions worldwide with sustainable operations, advanced manufacturing, and 30+ years of textile excellence.",
     "content.slider.5.button_text": "Explore Division",
-    "content.slider.6.subtitle": "About TexEurop",
-    "content.slider.6.description": "End-to-end manufacturing with world-class quality at every stage. Vertically integrated from yarn spinning to finished garments.",
-    "content.slider.6.button_text": "About Us",
-    "content.slider.7.subtitle": "Our Process",
-    "content.slider.7.description": "Design & Development, Sourcing & Production, Quality Assurance, and Logistics — all under one roof.",
-    "content.slider.7.button_text": "Our Supply Chain",
     "content.slider.8.subtitle": "Quality Manufacturing",
     "content.slider.8.description": "We manufacture and export premium apparel for world-leading fashion brands across 30+ countries.",
     "content.slider.8.button_text": "Our Clients",
@@ -964,5 +956,9 @@
     "content.post.45.title": "Training Academy Graduation: 50 Female Operators Promote to Line Supervisors",
     "content.post.45.content": "<p>The TexEurop Training Academy celebrated the graduation of 50 female sewing operators who have been promoted to line supervisor roles.</p><p>This graduation represents our commitment to professional development and women's leadership in RMG manufacturing.</p>",
     "content.post.46.title": "TexEurop Invests in State-of-the-Art Fabric Quality Inspection Labs",
-    "content.post.46.content": "<p>We have upgraded our quality laboratory with new testing equipment from SDL Atlas, including pilling testers and yarn count analyzers.</p><p>This lab ensures that every roll of fabric meets our clients' physical strength and shrinkage standards.</p>"
+    "content.post.46.content": "<p>We have upgraded our quality laboratory with new testing equipment from SDL Atlas, including pilling testers and yarn count analyzers.</p><p>This lab ensures that every roll of fabric meets our clients' physical strength and shrinkage standards.</p>",
+    "content.slider.1.subtitle": "Texeurop (BD) Ltd",
+    "content.slider.1.button_text": "Read More",
+    "content.slider.4.subtitle": "Texeurop (BD) Ltd",
+    "content.slider.4.button_text": "Read More"
 }

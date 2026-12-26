@@ -100,12 +100,12 @@
         <div class="form-card-body">
             <div class="hs-row">
                 <div class="hs-field">
-                    <label>Badge / Subtitle <span class="req">*</span></label>
-                    <input type="text" name="subtitle" class="hs-input" placeholder="e.g. TexEurop Group" required>
+                    <label>Badge / Subtitle</label>
+                    <input type="text" name="subtitle" class="hs-input" placeholder="e.g. TexEurop Group">
                 </div>
                 <div class="hs-field">
-                    <label>Button Text <span class="req">*</span></label>
-                    <input type="text" name="button_text" class="hs-input" placeholder="e.g. Explore Division" required>
+                    <label>Button Text</label>
+                    <input type="text" name="button_text" class="hs-input" placeholder="e.g. Explore Division">
                 </div>
             </div>
             <div class="hs-field">
@@ -117,8 +117,8 @@
                 <textarea name="description" class="hs-input hs-textarea" placeholder="Brief description for this slide..."></textarea>
             </div>
             <div class="hs-field">
-                <label>Target Link <span class="req">*</span></label>
-                <input type="text" name="link" class="hs-input" placeholder="e.g. /industry or /sustainability" required>
+                <label>Target Link</label>
+                <input type="text" name="link" class="hs-input" placeholder="e.g. /industry or /sustainability">
             </div>
             <div class="hs-row">
                 <div class="hs-field">
@@ -238,12 +238,12 @@
         <div class="form-card-body">
             <div class="hs-row">
                 <div class="hs-field">
-                    <label>Badge / Subtitle <span class="req">*</span></label>
-                    <input type="text" name="subtitle" id="edit_subtitle" class="hs-input" required>
+                    <label>Badge / Subtitle</label>
+                    <input type="text" name="subtitle" id="edit_subtitle" class="hs-input">
                 </div>
                 <div class="hs-field">
-                    <label>Button Text <span class="req">*</span></label>
-                    <input type="text" name="button_text" id="edit_button_text" class="hs-input" required>
+                    <label>Button Text</label>
+                    <input type="text" name="button_text" id="edit_button_text" class="hs-input">
                 </div>
             </div>
             <div class="hs-field">
@@ -255,8 +255,8 @@
                 <textarea name="description" id="edit_description" class="hs-input hs-textarea"></textarea>
             </div>
             <div class="hs-field">
-                <label>Target Link <span class="req">*</span></label>
-                <input type="text" name="link" id="edit_link" class="hs-input" required>
+                <label>Target Link</label>
+                <input type="text" name="link" id="edit_link" class="hs-input">
             </div>
             <div class="hs-row">
                 <div class="hs-field">

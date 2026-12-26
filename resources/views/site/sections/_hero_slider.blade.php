@@ -10,7 +10,7 @@
                 $slideLink = $slide->link ?: '#';
             @endphp
             <div class="hero-slide {{ $index === 0 ? 'active' : '' }}">
-                <div class="slide-bg" style="background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.55) 50%, rgba(15, 23, 42, 0.8) 100%), url('{{ $slide->image }}');"></div>
+                <div class="slide-bg" style="background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.55) 50%, rgba(15, 23, 42, 0.8) 100%), url('{{ asset('storage/' . $slide->image) }}');"></div>
                 <div class="hero-content">
                     <div class="hero-inner">
                         @if($badgeText)
