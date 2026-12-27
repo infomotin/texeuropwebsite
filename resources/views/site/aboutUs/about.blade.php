@@ -234,11 +234,81 @@
             }
         }
 
-        /* ===== Stats Strip ===== */
+        /* ===== Stats Strip (Grid <= 4, Auto-Slider > 4) ===== */
         .about-stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 20px;
+        }
+
+        .about-stats-slider-wrap {
+            position: relative;
+        }
+
+        .about-stats-viewport {
+            overflow: hidden;
+            width: 100%;
+            padding: 6px 0;
+        }
+
+        .about-stats-track {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .about-stats-track .about-stat-card {
+            flex: 0 0 calc((100% - 60px) / 4);
+            min-width: 0;
+        }
+
+        .about-stats-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            font-size: 13px;
+            transition: var(--transition-fast);
+        }
+
+        .about-stats-nav:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .about-stats-nav.prev { left: -16px; }
+        .about-stats-nav.next { right: -16px; }
+
+        body.dark-mode .about-stats-nav {
+            background: var(--dark-alt);
+            color: #fff;
+        }
+
+        @media (max-width: 1024px) {
+            .about-stats-track .about-stat-card {
+                flex: 0 0 calc((100% - 20px) / 2);
+            }
+            .about-stats-nav.prev { left: 6px; }
+            .about-stats-nav.next { right: 6px; }
+        }
+
+        @media (max-width: 640px) {
+            .about-stats-track .about-stat-card {
+                flex: 0 0 100%;
+            }
         }
 
         .about-stat-card {
@@ -263,19 +333,19 @@
             transition: var(--transition);
         }
 
-        .about-stat-card:nth-child(1)::before {
+        .about-stat-card:nth-child(4n+1)::before {
             background: linear-gradient(90deg, #f97316, #f59e0b);
         }
 
-        .about-stat-card:nth-child(2)::before {
+        .about-stat-card:nth-child(4n+2)::before {
             background: linear-gradient(90deg, #06b6d4, #0891b2);
         }
 
-        .about-stat-card:nth-child(3)::before {
+        .about-stat-card:nth-child(4n+3)::before {
             background: linear-gradient(90deg, #8b5cf6, #7c3aed);
         }
 
-        .about-stat-card:nth-child(4)::before {
+        .about-stat-card:nth-child(4n+4)::before {
             background: linear-gradient(90deg, #22c55e, #84cc16);
         }
 
@@ -809,26 +879,52 @@
     </section>
 
     <!-- 2. Factory Key Facts Strip -->
+    @php
+        $aboutStats = $about->stats ?? null;
+        if (is_string($aboutStats)) {
+            $aboutStats = json_decode($aboutStats, true);
+        }
+        if (empty($aboutStats) || !is_array($aboutStats)) {
+            $aboutStats = [
+                ['value' => __t('about_page.stat_1_value', '30+'), 'label' => __t('about_page.stat_1_label', 'Years of Experience')],
+                ['value' => __t('about_page.stat_2_value', '2,500+'), 'label' => __t('about_page.stat_2_label', 'Skilled Workforce')],
+                ['value' => __t('about_page.stat_3_value', '1M+'), 'label' => __t('about_page.stat_3_label', 'Monthly Capacity (Pcs)')],
+                ['value' => __t('about_page.stat_4_value', '20+'), 'label' => __t('about_page.stat_4_label', 'Export Countries')],
+            ];
+        }
+        $isStatsSlider = count($aboutStats) > 4;
+    @endphp
     <section class="section section-bg" style="padding: 56px 0;">
         <div class="about-container">
-            <div class="about-stats-grid">
-                <div class="about-stat-card">
-                    <div class="about-stat-num">{{ __t('about_page.stat_1_value', '30+') }}</div>
-                    <div class="about-stat-label">{{ __t('about_page.stat_1_label', 'Years of Experience') }}</div>
+            @if ($isStatsSlider)
+                <div class="about-stats-slider-wrap" id="aboutStatsSlider">
+                    <button type="button" class="about-stats-nav prev" id="aboutStatsPrev" aria-label="Previous stats">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="about-stats-viewport">
+                        <div class="about-stats-track" id="aboutStatsTrack">
+                            @foreach ($aboutStats as $st)
+                                <div class="about-stat-card">
+                                    <div class="about-stat-num">{{ $st['value'] ?? '' }}</div>
+                                    <div class="about-stat-label">{{ $st['label'] ?? '' }}</div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                    <button type="button" class="about-stats-nav next" id="aboutStatsNext" aria-label="Next stats">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
                 </div>
-                <div class="about-stat-card">
-                    <div class="about-stat-num">{{ __t('about_page.stat_2_value', '2,500+') }}</div>
-                    <div class="about-stat-label">{{ __t('about_page.stat_2_label', 'Skilled Workforce') }}</div>
+            @else
+                <div class="about-stats-grid">
+                    @foreach ($aboutStats as $st)
+                        <div class="about-stat-card">
+                            <div class="about-stat-num">{{ $st['value'] ?? '' }}</div>
+                            <div class="about-stat-label">{{ $st['label'] ?? '' }}</div>
+                        </div>
+                    @endforeach
                 </div>
-                <div class="about-stat-card">
-                    <div class="about-stat-num">{{ __t('about_page.stat_3_value', '1M+') }}</div>
-                    <div class="about-stat-label">{{ __t('about_page.stat_3_label', 'Monthly Capacity (Pcs)') }}</div>
-                </div>
-                <div class="about-stat-card">
-                    <div class="about-stat-num">{{ __t('about_page.stat_4_value', '20+') }}</div>
-                    <div class="about-stat-label">{{ __t('about_page.stat_4_label', 'Export Countries') }}</div>
-                </div>
-            </div>
+            @endif
         </div>
     </section>
 
@@ -1048,6 +1144,61 @@
             });
 
             requestAnimationFrame(render);
+        });
+
+        // Auto-sliding Stats Strip (only active when > 4 stats)
+        document.addEventListener('DOMContentLoaded', function() {
+            const wrap = document.getElementById('aboutStatsSlider');
+            const track = document.getElementById('aboutStatsTrack');
+            const prevBtn = document.getElementById('aboutStatsPrev');
+            const nextBtn = document.getElementById('aboutStatsNext');
+            if (!wrap || !track) return;
+
+            const cards = track.querySelectorAll('.about-stat-card');
+            if (cards.length <= 4) return;
+
+            let index = 0;
+            let timer = null;
+            const gap = 20;
+
+            function visibleCount() {
+                if (window.innerWidth <= 640) return 1;
+                if (window.innerWidth <= 1024) return 2;
+                return 4;
+            }
+
+            function maxIndex() {
+                return Math.max(0, cards.length - visibleCount());
+            }
+
+            function updateSlide() {
+                const max = maxIndex();
+                if (index > max) index = 0;
+                if (index < 0) index = max;
+                const step = cards[0].getBoundingClientRect().width + gap;
+                track.style.transform = 'translateX(-' + (index * step) + 'px)';
+            }
+
+            function start() {
+                stop();
+                timer = setInterval(function() {
+                    index++;
+                    updateSlide();
+                }, 3500);
+            }
+
+            function stop() {
+                if (timer) clearInterval(timer);
+            }
+
+            if (prevBtn) prevBtn.addEventListener('click', function() { index--; updateSlide(); start(); });
+            if (nextBtn) nextBtn.addEventListener('click', function() { index++; updateSlide(); start(); });
+            wrap.addEventListener('mouseenter', stop);
+            wrap.addEventListener('mouseleave', start);
+            window.addEventListener('resize', updateSlide);
+
+            updateSlide();
+            start();
         });
     </script>
 
