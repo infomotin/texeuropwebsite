@@ -137,78 +137,77 @@
         font-size: 15px;
         flex-shrink: 0;
     }
-    .about-highlight-panel {
+    /* ===== Infinite 3D Spiral / Tornado Gallery ===== */
+    .infinite-spiral-wrap {
         position: relative;
-        background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
-        border-radius: var(--radius-2xl);
+        width: 100%;
+        height: 560px;
         overflow: hidden;
-        box-shadow: var(--shadow-lg);
-        height: 380px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
     }
-    .about-overview-slider {
+    .infinite-spiral {
+        isolation: isolate;
+        width: 100%;
+        height: 100%;
+        min-height: 360px;
+        position: relative;
+        overflow: hidden;
+        perspective: 1000px;
+        user-select: none;
+    }
+    .infinite-spiral__stage {
         position: relative;
         width: 100%;
         height: 100%;
     }
-    .about-overview-slide {
+    .infinite-spiral__item {
         position: absolute;
-        inset: 0;
+        top: 50%;
+        left: 50%;
+        width: 155px;
+        height: 205px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+        background: var(--light-bg);
+        will-change: transform, opacity, filter;
+        transform-origin: center center;
+        cursor: pointer;
+    }
+    .infinite-spiral__item img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        opacity: 0;
-        transition: opacity 0.9s ease;
-        z-index: 1;
         display: block;
+        pointer-events: none;
     }
-    .about-overview-slide.active {
-        opacity: 1;
-        z-index: 2;
+    .infinite-spiral__item:hover {
+        filter: none !important;
+        opacity: 1 !important;
+        z-index: 200 !important;
+        box-shadow: 0 24px 55px rgba(15, 23, 42, 0.28);
     }
-    .about-overview-dots {
-        position: absolute;
-        bottom: 14px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        gap: 8px;
-        z-index: 3;
-        padding: 6px 10px;
-        background: rgba(15, 23, 42, 0.45);
-        backdrop-filter: blur(6px);
-        border-radius: var(--radius-full);
+
+    @media (max-width: 1024px) {
+        .infinite-spiral-wrap {
+            height: 480px;
+        }
+        .infinite-spiral__item {
+            width: 135px;
+            height: 180px;
+        }
     }
-    .about-overview-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.45);
-        border: none;
-        padding: 0;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-    .about-overview-dot.active {
-        width: 22px;
-        border-radius: 999px;
-        background: var(--accent);
-    }
-    .about-highlight-fallback {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        color: rgba(255,255,255,0.45);
-        font-size: 13px;
-        padding: 40px;
-    }
-    .about-highlight-fallback i {
-        font-size: 56px;
-        opacity: 0.45;
+    @media (max-width: 640px) {
+        .infinite-spiral-wrap {
+            height: 400px;
+        }
+        .infinite-spiral__item {
+            width: 115px;
+            height: 152px;
+            border-radius: 12px;
+        }
     }
 
     /* ===== Stats Strip ===== */
@@ -374,6 +373,16 @@
         left: 0;
         right: 0;
         height: 4px;
+    }
+    .about-mv-card.vision {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+        border-color: transparent;
+    }
+    .about-mv-card.vision h3 {
+        color: #ffffff;
+    }
+    .about-mv-card.vision p {
+        color: rgba(255, 255, 255, 0.78);
     }
     .about-mv-card.mission::before { background: linear-gradient(90deg, #f97316, #f59e0b); }
     .about-mv-card.vision::before { background: linear-gradient(90deg, #06b6d4, #8b5cf6); }
@@ -609,29 +618,34 @@
                 $overviewImages = is_array($overviewImages) ? array_values(array_filter($overviewImages)) : [];
                 if (empty($overviewImages)) {
                     $overviewImages = [
-                        'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1000&auto=format&fit=crop',
-                        'https://images.unsplash.com/photo-1520006403909-838d6b92c22e?q=80&w=1000&auto=format&fit=crop',
-                        'https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=1000&auto=format&fit=crop',
+                        'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=700&auto=format&fit=crop',
+                        'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=700&auto=format&fit=crop',
+                        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=700&auto=format&fit=crop',
+                        'https://images.unsplash.com/photo-1520006403909-838d6b92c22e?q=80&w=800&auto=format&fit=crop',
+                        'https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?q=80&w=800&auto=format&fit=crop',
+                        'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=700&auto=format&fit=crop',
+                        'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=700&auto=format&fit=crop',
+                        'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?q=80&w=700&auto=format&fit=crop',
+                        'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?q=80&w=700&auto=format&fit=crop',
+                        'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=700&auto=format&fit=crop',
                     ];
                 }
+                $spiralSourceCount = count($overviewImages);
+                $spiralTotal = max(10, $spiralSourceCount);
             @endphp
-            <div class="about-highlight-panel" id="aboutOverviewSlider">
-                <div class="about-overview-slider">
-                    @foreach($overviewImages as $idx => $imgPath)
-                        <img src="{{ Str::startsWith($imgPath, ['http://', 'https://']) ? $imgPath : asset('storage/' . $imgPath) }}"
-                             alt="{{ __t('about_page.who_heading', 'TexEurop') }}"
-                             class="about-overview-slide {{ $idx === 0 ? 'active' : '' }}">
-                    @endforeach
-                    @if(count($overviewImages) > 1)
-                        <div class="about-overview-dots">
-                            @foreach($overviewImages as $idx => $imgPath)
-                                <button type="button"
-                                        class="about-overview-dot {{ $idx === 0 ? 'active' : '' }}"
-                                        data-index="{{ $idx }}"
-                                        aria-label="Slide {{ $idx + 1 }}"></button>
-                            @endforeach
-                        </div>
-                    @endif
+            <div class="infinite-spiral-wrap">
+                <div class="infinite-spiral" id="aboutInfiniteSpiral">
+                    <div class="infinite-spiral__stage" role="list" aria-label="Infinite spiral gallery">
+                        @for($i = 0; $i < $spiralTotal; $i++)
+                            @php
+                                $imgPath = $overviewImages[$i % $spiralSourceCount];
+                                $imgUrl = Str::startsWith($imgPath, ['http://', 'https://']) ? $imgPath : asset('storage/' . $imgPath);
+                            @endphp
+                            <div class="infinite-spiral__item" role="listitem" aria-label="{{ __t('about_page.who_heading', 'TexEurop') }} {{ $i + 1 }}">
+                                <img src="{{ $imgUrl }}" alt="{{ __t('about_page.who_heading', 'TexEurop') }} {{ $i + 1 }}" loading="lazy">
+                            </div>
+                        @endfor
+                    </div>
                 </div>
             </div>
         </div>
@@ -792,47 +806,73 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const container = document.getElementById('aboutOverviewSlider');
-    if (!container) return;
+    const spiral = document.getElementById('aboutInfiniteSpiral');
+    if (!spiral) return;
 
-    const slides = container.querySelectorAll('.about-overview-slide');
-    const dots = container.querySelectorAll('.about-overview-dot');
-    if (slides.length <= 1) return;
+    const items = Array.from(spiral.querySelectorAll('.infinite-spiral__item'));
+    const count = items.length;
+    if (count === 0) return;
 
-    let current = 0;
-    let timer = null;
-    const interval = 4000;
+    let progress = 0;
+    let paused = false;
+    let lastTime = performance.now();
+    const speed = 0.045; // full vertical cycles per second
+    const turns = 1.6;   // number of tornado/helix turns from top to bottom
 
-    function goTo(index) {
-        slides[current].classList.remove('active');
-        if (dots[current]) dots[current].classList.remove('active');
-        current = (index + slides.length) % slides.length;
-        slides[current].classList.add('active');
-        if (dots[current]) dots[current].classList.add('active');
+    function render(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        if (!paused) {
+            progress = (progress + speed * dt) % 1;
+        }
+
+        const rect = spiral.getBoundingClientRect();
+        const radiusX = Math.max(70, Math.min(rect.width * 0.28, 130));
+        const travelY = rect.height + 240;
+
+        for (let i = 0; i < count; i++) {
+            // t goes 0 (top) -> 1 (bottom) seamlessly
+            const t = (i / count + progress) % 1;
+            const angle = t * turns * Math.PI * 2;
+
+            // 3D helix coordinates
+            const x = Math.sin(angle) * radiusX;
+            const y = (t - 0.5) * travelY;
+            const depth = (Math.cos(angle) + 1) / 2; // 0 = back, 1 = front
+
+            // Scale larger in front, smaller in back
+            const scale = 0.68 + depth * 0.52;
+
+            // Smooth fade-in at top and fade-out at bottom
+            let edgeFade = 1;
+            if (t < 0.14) edgeFade = t / 0.14;
+            else if (t > 0.86) edgeFade = (1 - t) / 0.14;
+            const opacity = Math.max(0, Math.min(1, edgeFade * (0.45 + depth * 0.55)));
+
+            // Depth-of-field blur (crisp in front, soft blur in back)
+            const blurPx = (1 - depth) * 3.2;
+            const zIndex = Math.round(depth * 100);
+
+            const el = items[i];
+            el.style.transform =
+                'translate(-50%, -50%) translate3d(' +
+                x.toFixed(2) + 'px, ' +
+                y.toFixed(2) + 'px, 0px) scale(' +
+                scale.toFixed(3) + ')';
+            el.style.opacity = opacity.toFixed(3);
+            el.style.visibility = opacity < 0.02 ? 'hidden' : 'visible';
+            el.style.filter = blurPx < 0.25 ? 'none' : 'blur(' + blurPx.toFixed(1) + 'px)';
+            el.style.zIndex = zIndex;
+        }
+
+        requestAnimationFrame(render);
     }
 
-    function start() {
-        stop();
-        timer = setInterval(function() {
-            goTo(current + 1);
-        }, interval);
-    }
+    spiral.addEventListener('mouseenter', function() { paused = true; });
+    spiral.addEventListener('mouseleave', function() { paused = false; });
 
-    function stop() {
-        if (timer) clearInterval(timer);
-    }
-
-    dots.forEach(function(dot, idx) {
-        dot.addEventListener('click', function() {
-            goTo(idx);
-            start();
-        });
-    });
-
-    container.addEventListener('mouseenter', stop);
-    container.addEventListener('mouseleave', start);
-
-    start();
+    requestAnimationFrame(render);
 });
 </script>
 
