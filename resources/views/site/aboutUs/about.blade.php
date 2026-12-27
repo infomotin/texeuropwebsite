@@ -756,22 +756,12 @@
 
 @section('content')
 
-    <!-- Compact Page Header & Breadcrumb -->
-    <div class="page-breadcrumb-bar">
-        <div class="container">
-            <div class="page-breadcrumb-inner">
-                <h1 class="page-breadcrumb-title">{{ __t('about_page.heading', 'About Us') }}</h1>
-                <nav class="page-breadcrumb-nav" aria-label="Breadcrumb">
-                    <a href="{{ url('/') }}">
-                        <i class="fa-solid fa-house"></i>
-                        <span>{{ __t('breadcrumb.home', 'Home') }}</span>
-                    </a>
-                    <i class="fa-solid fa-chevron-right sep"></i>
-                    <span class="current">{{ __t('about_page.heading', 'About Us') }}</span>
-                </nav>
-            </div>
-        </div>
-    </div>
+    <!-- Central Base Breadcrumb -->
+    @include('site.partials.breadcrumb', [
+        'title' => __t('about_page.heading', 'About Us'),
+        'subtitle' => __t('about_page.breadcrumb_subtitle', 'Building excellence through quality knitwear manufacturing, innovation, and ethical compliance.'),
+        'image' => 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1600&auto=format&fit=crop',
+    ])
 
     @php
         $overview = $about->overview ?? [];
