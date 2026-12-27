@@ -1,32 +1,33 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\LoginController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\RoleController;
-use App\Http\Controllers\Admin\CustomFieldController;
-use App\Http\Controllers\Admin\BanController;
-use App\Http\Controllers\Admin\PageController;
-use App\Http\Controllers\Admin\MenuController;
-use App\Http\Controllers\Admin\PostController;
-use App\Http\Controllers\Admin\ResumeController;
-use App\Http\Controllers\Admin\LiveDataPlanController;
-use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\AlbumController;
-use App\Http\Controllers\Admin\CrudController;
-use App\Http\Controllers\Admin\SectionController;
-use App\Http\Controllers\Admin\ThemeController;
-use App\Http\Controllers\Admin\TemplateController;
-use App\Http\Controllers\Admin\TranslationController;
-use App\Http\Controllers\Admin\ContentBlockController;
-use App\Http\Controllers\Admin\OptimizationController;
+use App\Http\Controllers\Admin\BanController;
 use App\Http\Controllers\Admin\BasicSettingsController;
+use App\Http\Controllers\Admin\ContentBlockController;
+use App\Http\Controllers\Admin\CrudController;
+use App\Http\Controllers\Admin\CustomFieldController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DppController;
 use App\Http\Controllers\Admin\DppCrudController;
 use App\Http\Controllers\Admin\HeroSliderController;
-
+use App\Http\Controllers\Admin\LiveDataPlanController;
+use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\OptimizationController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\ResumeController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\SectionController;
+use App\Http\Controllers\Admin\TemplateController;
+use App\Http\Controllers\Admin\ThemeController;
+use App\Http\Controllers\Admin\TranslationController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\Website\AboutUsController;
+use Illuminate\Support\Facades\Route;
 
 // Language Switch (frontend only)
 Route::get('/lang/{locale}', [LanguageController::class, 'switch'])->name('lang.switch');
@@ -36,7 +37,7 @@ Route::get('/', [HomeController::class, 'index'])->name('site.home');
 
 // Admin Panel routes group
 Route::prefix('admin')->group(function () {
-    
+
     // Guest Auth routes with rate limiting + honeypot
     Route::middleware(['guest', 'throttle:5,10', 'honeypot'])->group(function () {
         Route::get('login', [LoginController::class, 'showLoginForm'])->name('admin.login');
@@ -47,7 +48,7 @@ Route::prefix('admin')->group(function () {
 
     // Authenticated admin routes
     Route::middleware('admin.auth')->group(function () {
-        
+
         // Logout
         Route::post('logout', [LoginController::class, 'logout'])->name('admin.logout');
 
@@ -145,7 +146,15 @@ Route::prefix('admin')->group(function () {
             Route::put('/{post}', [PostController::class, 'update'])->name('update')->middleware('permission:edit-posts');
             Route::delete('/{post}', [PostController::class, 'destroy'])->name('destroy')->middleware('permission:delete-posts');
         });
-
+        // about section
+        Route::prefix('about')->name('admin.about.')->group(function () {
+            Route::get('/', [AboutController::class, 'index'])->name('index')->middleware('permission:index-about');
+            Route::get('/create', [AboutController::class, 'create'])->name('create')->middleware('permission:create-about');
+            Route::post('/', [AboutController::class, 'store'])->name('store')->middleware('permission:create-about');
+            Route::get('/{about}/edit', [AboutController::class, 'edit'])->name('edit')->middleware('permission:edit-about');
+            Route::put('/{about}', [AboutController::class, 'update'])->name('update')->middleware('permission:edit-about');
+            Route::delete('/{about}', [AboutController::class, 'destroy'])->name('destroy')->middleware('permission:delete-about');
+        });
         // 7. HR Careers Resumes Manager
         Route::prefix('resumes')->name('admin.resumes.')->group(function () {
             Route::get('/', [ResumeController::class, 'index'])->name('index')->middleware('permission:view-resumes');
@@ -376,6 +385,8 @@ Route::post('/rfq/submit', [HomeController::class, 'submitRfq'])->name('site.rfq
 Route::get('/careers', [HomeController::class, 'careers'])->name('site.careers');
 Route::get('/careers/{id}', [HomeController::class, 'careerDetail'])->name('site.careers.show');
 Route::post('/careers/{id}/apply', [HomeController::class, 'submitResume'])->name('site.careers.apply');
+// about us
+Route::get('/about', [AboutUsController::class, 'aboutUs'])->name('site.about-us');
 
 // Inner Pages
 Route::get('/industry', [HomeController::class, 'industry'])->name('site.industry');
@@ -392,5 +403,3 @@ Route::get('/dpp/{uid}/tag', [HomeController::class, 'showDppQrTag'])->name('sit
 
 // Dynamic Page slug catch-all (Must be last!)
 Route::get('/{slug}', [HomeController::class, 'showPage'])->name('site.page');
-
-

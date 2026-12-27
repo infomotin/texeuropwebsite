@@ -256,6 +256,17 @@
                         <i class="fa-regular fa-file-pdf"></i> Resumes / CVs
                     </a>
                 @endif
+                {{-- about us --}}
+                <div class="menu-section" style="margin-top: 15px;">About Us</div>
+
+                <a href="{{ route('admin.about.index') }}"
+                    class="menu-item {{ request()->is('admin/about*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-briefcase"></i> Company Overview
+                </a>
+                <a href="{{ route('admin.resumes.index') }}"
+                    class="menu-item {{ Route::is('admin.resumes.*') ? 'active' : '' }}">
+                    <i class="fa-regular fa-file-pdf"></i> Resumes / CVs
+                </a>
 
                 <!-- Group 8: Design & Layout -->
                 <div class="menu-section" style="margin-top: 15px;">Design & Layout</div>
