@@ -268,7 +268,9 @@
                     </div>
 
                     <div class="ab-subcard">
-                        <div class="ab-subcard-title"><i class="fa-solid fa-images"></i> Right Side Images (Auto-Sliding)</div>
+                        <div class="ab-subcard-title" style="justify-content: space-between;">
+                            <span><i class="fa-solid fa-images"></i> Right Side Images (3D Spiral)</span>
+                        </div>
                         @php
                             $existingOverviewImages = $record->overview_images ?? null;
                             if (is_string($existingOverviewImages)) {
@@ -277,15 +279,21 @@
                             if (empty($existingOverviewImages) && !empty($record->overview_image)) {
                                 $existingOverviewImages = [$record->overview_image];
                             }
-                            $existingOverviewImages = is_array($existingOverviewImages) ? array_values(array_filter($existingOverviewImages)) : [];
+                            $existingOverviewImages = is_array($existingOverviewImages)
+                                ? array_values(array_filter($existingOverviewImages))
+                                : [];
                         @endphp
 
-                        @if(count($existingOverviewImages) > 0)
-                            <div id="existing-overview-images" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-                                @foreach($existingOverviewImages as $imgPath)
-                                    <div class="ab-img-thumb" style="position: relative; width: 110px; height: 80px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
-                                        <img src="{{ asset('storage/' . $imgPath) }}" alt="Overview" style="width: 100%; height: 100%; object-fit: cover;">
-                                        <input type="hidden" name="existing_overview_images[]" value="{{ $imgPath }}">
+                        @if (count($existingOverviewImages) > 0)
+                            <div id="existing-overview-images"
+                                style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+                                @foreach ($existingOverviewImages as $imgPath)
+                                    <div class="ab-img-thumb"
+                                        style="position: relative; width: 110px; height: 80px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
+                                        <img src="{{ asset('storage/' . $imgPath) }}" alt="Overview"
+                                            style="width: 100%; height: 100%; object-fit: cover;">
+                                        <input type="hidden" name="existing_overview_images[]"
+                                            value="{{ $imgPath }}">
                                         <button type="button" onclick="this.parentElement.remove()" title="Remove image"
                                             style="position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: none; background: rgba(239,68,68,0.9); color: #fff; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
                                             <i class="fa-solid fa-xmark"></i>
@@ -295,54 +303,96 @@
                             </div>
                         @endif
 
-                        <div class="form-group" style="margin-bottom: 0;">
-                            <label class="form-label" for="overview_images">Upload Multiple Images</label>
-                            <input type="file" id="overview_images" name="overview_images[]" class="form-control" accept="image/*" multiple onchange="previewOverviewImages(this)">
-                            <div class="ab-help">You can select multiple images (Ctrl/Cmd + click). They will auto-change one by one on the About page. Recommended: 800×600px.</div>
-                            <div id="overview-images-preview" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;"></div>
-                            @error('overview_images')<div class="ab-error">{{ $message }}</div>@enderror
-                            @error('overview_images.*')<div class="ab-error">{{ $message }}</div>@enderror
+                        <div id="overview-images-repeater">
+                            <div class="ab-repeater-row">
+                                <img class="ab-row-preview" alt=""
+                                    style="display:none; width: 52px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color); flex-shrink: 0;">
+                                <input type="file" name="overview_images[]" class="form-control" accept="image/*"
+                                    onchange="previewOverviewRowImage(this)">
+                                <button type="button" class="ab-icon-btn ab-btn-add" onclick="addOverviewImageRow(this)"
+                                    title="Add image row">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                                <button type="button" class="ab-icon-btn ab-btn-remove"
+                                    onclick="removeOverviewImageRow(this)" title="Remove image row">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                            </div>
                         </div>
+                        @error('overview_images')
+                            <div class="ab-error">{{ $message }}</div>
+                        @enderror
+                        @error('overview_images.*')
+                            <div class="ab-error">{{ $message }}</div>
+                        @enderror
+                        <div class="ab-help">Use <strong>+</strong> to add more images or <strong>-</strong> to remove a
+                            row. Recommended: 600×800px (portrait).</div>
                     </div>
                 </div>
             </div>
 
             {{-- 2. KEY FACTS / STATS STRIP --}}
             <div class="ab-card">
-                <div class="ab-card-header">
-                    <i class="fa-solid fa-chart-simple"></i>
-                    <h4>2. Factory Key Facts / Stats Strip (4 Metrics)</h4>
+                <div class="ab-card-header" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <h4>2. Factory Key Facts / Stats Strip</h4>
+                    </div>
+                    <button type="button" class="ab-icon-btn ab-btn-add" onclick="addStatRow()"
+                        title="Add More"
+                        style="width: auto; height: 28px; padding: 0 10px; font-size: 11px; gap: 5px;">
+                        <i class="fa-solid fa-plus"></i> Add More
+                    </button>
                 </div>
                 <div class="ab-card-body">
                     @php
-                        $defaultStats = [
-                            1 => ['value' => '30+', 'label' => 'Years of Experience'],
-                            2 => ['value' => '2,500+', 'label' => 'Skilled Workforce'],
-                            3 => ['value' => '1M+', 'label' => 'Monthly Capacity (Pcs)'],
-                            4 => ['value' => '20+', 'label' => 'Export Countries'],
-                        ];
+                        $statsList = old('stats', $record->stats ?? null);
+                        if (is_string($statsList)) {
+                            $statsList = json_decode($statsList, true);
+                        }
+                        if (empty($statsList) || !is_array($statsList)) {
+                            $statsList = array_values(array_filter([
+                                !empty($record->stat_1_value) || !empty($record->stat_1_label) ? ['value' => $record->stat_1_value ?? '', 'label' => $record->stat_1_label ?? ''] : null,
+                                !empty($record->stat_2_value) || !empty($record->stat_2_label) ? ['value' => $record->stat_2_value ?? '', 'label' => $record->stat_2_label ?? ''] : null,
+                                !empty($record->stat_3_value) || !empty($record->stat_3_label) ? ['value' => $record->stat_3_value ?? '', 'label' => $record->stat_3_label ?? ''] : null,
+                                !empty($record->stat_4_value) || !empty($record->stat_4_label) ? ['value' => $record->stat_4_value ?? '', 'label' => $record->stat_4_label ?? ''] : null,
+                            ]));
+                        }
+                        if (empty($statsList)) {
+                            $statsList = [['value' => '', 'label' => '']];
+                        }
                     @endphp
-                    <div class="ab-grid-2">
-                        @foreach ($defaultStats as $n => $ds)
-                            <div class="ab-subcard" style="margin-bottom: 0;">
-                                <div class="ab-subcard-title">Stat {{ $n }}</div>
+                    <div class="ab-grid-2" id="stats-repeater">
+                        @foreach ($statsList as $i => $st)
+                            <div class="ab-subcard ab-stat-row" style="margin-bottom: 0;">
+                                <div class="ab-subcard-title" style="justify-content: space-between;">
+                                    <span class="ab-stat-title">Stat {{ $i + 1 }}</span>
+                                    <div style="display: flex; gap: 6px;">
+                                        <button type="button" class="ab-icon-btn ab-btn-add" onclick="addStatRow(this)"
+                                            title="Add stat" style="width: 26px; height: 26px; font-size: 11px;">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                        <button type="button" class="ab-icon-btn ab-btn-remove" onclick="removeStatRow(this)"
+                                            title="Remove stat" style="width: 26px; height: 26px; font-size: 11px;">
+                                            <i class="fa-solid fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
                                 <div class="form-group">
-                                    <label class="form-label" for="stat_{{ $n }}_value">Value</label>
-                                    <input type="text" id="stat_{{ $n }}_value"
-                                        name="stat_{{ $n }}_value" class="form-control"
-                                        value="{{ old("stat_{$n}_value", $record->{"stat_{$n}_value"} ?? '') }}"
-                                        placeholder="{{ $ds['value'] }}">
+                                    <label class="form-label">Value</label>
+                                    <input type="text" name="stats[{{ $i }}][value]" class="form-control"
+                                        value="{{ $st['value'] ?? '' }}" placeholder="e.g. 30+">
                                 </div>
                                 <div class="form-group" style="margin-bottom: 0;">
-                                    <label class="form-label" for="stat_{{ $n }}_label">Label</label>
-                                    <input type="text" id="stat_{{ $n }}_label"
-                                        name="stat_{{ $n }}_label" class="form-control"
-                                        value="{{ old("stat_{$n}_label", $record->{"stat_{$n}_label"} ?? '') }}"
-                                        placeholder="{{ $ds['label'] }}">
+                                    <label class="form-label">Label</label>
+                                    <input type="text" name="stats[{{ $i }}][label]" class="form-control"
+                                        value="{{ $st['label'] ?? '' }}" placeholder="e.g. Years of Experience">
                                 </div>
                             </div>
                         @endforeach
                     </div>
+                    @error('stats')<div class="ab-error">{{ $message }}</div>@enderror
+                    <div class="ab-help" style="margin-top: 10px;">Use <strong>+</strong> to add more stats or <strong>-</strong> to remove a card.</div>
                 </div>
             </div>
 
@@ -635,20 +685,116 @@
             btn.closest('.ab-repeater-row').remove();
         }
 
-        function previewOverviewImages(input) {
-            var preview = document.getElementById('overview-images-preview');
-            preview.innerHTML = '';
-            if (!input.files) return;
-            Array.from(input.files).forEach(function(file) {
+        function createOverviewImageRow() {
+            var row = document.createElement('div');
+            row.className = 'ab-repeater-row';
+            row.innerHTML =
+                '<img class="ab-row-preview" alt="" style="display:none; width: 52px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color); flex-shrink: 0;">' +
+                '<input type="file" name="overview_images[]" class="form-control" accept="image/*" onchange="previewOverviewRowImage(this)">' +
+                '<button type="button" class="ab-icon-btn ab-btn-add" onclick="addOverviewImageRow(this)" title="Add image row">' +
+                '<i class="fa-solid fa-plus"></i>' +
+                '</button>' +
+                '<button type="button" class="ab-icon-btn ab-btn-remove" onclick="removeOverviewImageRow(this)" title="Remove image row">' +
+                '<i class="fa-solid fa-minus"></i>' +
+                '</button>';
+            return row;
+        }
+
+        function addOverviewImageRow(btn) {
+            var container = document.getElementById('overview-images-repeater');
+            var newRow = createOverviewImageRow();
+            if (btn) {
+                var currentRow = btn.closest('.ab-repeater-row');
+                currentRow.insertAdjacentElement('afterend', newRow);
+            } else {
+                container.appendChild(newRow);
+            }
+        }
+
+        function removeOverviewImageRow(btn) {
+            var container = document.getElementById('overview-images-repeater');
+            var rows = container.querySelectorAll('.ab-repeater-row');
+            if (rows.length <= 1) {
+                var row = rows[0];
+                row.querySelector('input[type="file"]').value = '';
+                var img = row.querySelector('.ab-row-preview');
+                img.src = '';
+                img.style.display = 'none';
+                return;
+            }
+            btn.closest('.ab-repeater-row').remove();
+        }
+
+        function previewOverviewRowImage(input) {
+            var img = input.closest('.ab-repeater-row').querySelector('.ab-row-preview');
+            if (input.files && input.files[0]) {
                 var reader = new FileReader();
                 reader.onload = function(e) {
-                    var wrap = document.createElement('div');
-                    wrap.style.cssText = 'width: 110px; height: 80px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);';
-                    wrap.innerHTML = '<img src="' + e.target.result + '" style="width:100%;height:100%;object-fit:cover;">';
-                    preview.appendChild(wrap);
+                    img.src = e.target.result;
+                    img.style.display = 'block';
                 };
-                reader.readAsDataURL(file);
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                img.src = '';
+                img.style.display = 'none';
+            }
+        }
+
+        function reindexStats() {
+            var rows = document.querySelectorAll('#stats-repeater .ab-stat-row');
+            rows.forEach(function(row, idx) {
+                row.querySelector('.ab-stat-title').textContent = 'Stat ' + (idx + 1);
+                var inputs = row.querySelectorAll('input');
+                if (inputs[0]) inputs[0].name = 'stats[' + idx + '][value]';
+                if (inputs[1]) inputs[1].name = 'stats[' + idx + '][label]';
             });
+        }
+
+        function addStatRow(btn) {
+            var container = document.getElementById('stats-repeater');
+            var card = document.createElement('div');
+            card.className = 'ab-subcard ab-stat-row';
+            card.style.marginBottom = '0';
+            card.innerHTML =
+                '<div class="ab-subcard-title" style="justify-content: space-between;">' +
+                    '<span class="ab-stat-title">Stat</span>' +
+                    '<div style="display: flex; gap: 6px;">' +
+                        '<button type="button" class="ab-icon-btn ab-btn-add" onclick="addStatRow(this)" title="Add stat" style="width: 26px; height: 26px; font-size: 11px;">' +
+                            '<i class="fa-solid fa-plus"></i>' +
+                        '</button>' +
+                        '<button type="button" class="ab-icon-btn ab-btn-remove" onclick="removeStatRow(this)" title="Remove stat" style="width: 26px; height: 26px; font-size: 11px;">' +
+                            '<i class="fa-solid fa-minus"></i>' +
+                        '</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="form-group">' +
+                    '<label class="form-label">Value</label>' +
+                    '<input type="text" class="form-control" placeholder="e.g. 30+">' +
+                '</div>' +
+                '<div class="form-group" style="margin-bottom: 0;">' +
+                    '<label class="form-label">Label</label>' +
+                    '<input type="text" class="form-control" placeholder="e.g. Years of Experience">' +
+                '</div>';
+
+            if (btn) {
+                btn.closest('.ab-stat-row').insertAdjacentElement('afterend', card);
+            } else {
+                container.appendChild(card);
+            }
+            reindexStats();
+            var firstInput = card.querySelector('input');
+            if (firstInput) firstInput.focus();
+        }
+
+        function removeStatRow(btn) {
+            var rows = document.querySelectorAll('#stats-repeater .ab-stat-row');
+            if (rows.length <= 1) {
+                rows[0].querySelectorAll('input').forEach(function(inp) { inp.value = ''; });
+                rows[0].querySelector('input').focus();
+                return;
+            }
+            btn.closest('.ab-stat-row').remove();
+            reindexStats();
         }
     </script>
 @endsection
