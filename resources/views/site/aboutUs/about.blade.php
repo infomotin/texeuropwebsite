@@ -298,7 +298,9 @@
         }
 
         @media (max-width: 1024px) {
-            .about-stats-track .about-stat-card {
+            .about-stats-track .about-stat-card,
+            .about-stats-track .about-commit-card,
+            .about-stats-track .about-why-card {
                 flex: 0 0 calc((100% - 20px) / 2);
             }
             .about-stats-nav.prev { left: 6px; }
@@ -306,9 +308,21 @@
         }
 
         @media (max-width: 640px) {
-            .about-stats-track .about-stat-card {
+            .about-stats-track .about-stat-card,
+            .about-stats-track .about-commit-card,
+            .about-stats-track .about-why-card {
                 flex: 0 0 100%;
             }
+        }
+
+        .about-stats-track.cols-3 .about-commit-card {
+            flex: 0 0 calc((100% - 40px) / 3);
+            min-width: 0;
+        }
+
+        .about-stats-track.cols-4 .about-why-card {
+            flex: 0 0 calc((100% - 60px) / 4);
+            min-width: 0;
         }
 
         .about-stat-card {
@@ -945,26 +959,59 @@
                 </p>
             </div>
 
-            <div class="about-commit-grid">
-                @foreach ($commitmentCardsList as $index => $commitmentCard)
-                    <div class="about-commit-card">
-                        <div class="about-commit-media {{ $commitmentBgClasses[$index % count($commitmentBgClasses)] }}">
-                            <div class="about-commit-fallback">
-                                <i class="fa-solid {{ $commitmentFallbackIcons[$index % count($commitmentFallbackIcons)] }}"></i>
-                            </div>
-                            @if (!empty($commitmentCard['image']))
-                                <img src="{{ asset('storage/' . $commitmentCard['image']) }}"
-                                    alt="{{ $commitmentCard['title'] ?? '' }}"
-                                    onerror="this.style.display='none'">
-                            @endif
-                        </div>
-                        <div class="about-commit-body">
-                            <h3>{{ $commitmentCard['title'] ?? '' }}</h3>
-                            <p>{{ $commitmentCard['text'] ?? '' }}</p>
+            @if (count($commitmentCardsList) > 3)
+                <div class="about-stats-slider-wrap" id="aboutCommitSlider">
+                    <button type="button" class="about-stats-nav prev" id="aboutCommitPrev" aria-label="Previous commitments">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="about-stats-viewport">
+                        <div class="about-stats-track cols-3" id="aboutCommitTrack">
+                            @foreach ($commitmentCardsList as $index => $commitmentCard)
+                                <div class="about-commit-card">
+                                    <div class="about-commit-media {{ $commitmentBgClasses[$index % count($commitmentBgClasses)] }}">
+                                        <div class="about-commit-fallback">
+                                            <i class="fa-solid {{ $commitmentFallbackIcons[$index % count($commitmentFallbackIcons)] }}"></i>
+                                        </div>
+                                        @if (!empty($commitmentCard['image']))
+                                            <img src="{{ asset('storage/' . $commitmentCard['image']) }}"
+                                                alt="{{ $commitmentCard['title'] ?? '' }}"
+                                                onerror="this.style.display='none'">
+                                        @endif
+                                    </div>
+                                    <div class="about-commit-body">
+                                        <h3>{{ $commitmentCard['title'] ?? '' }}</h3>
+                                        <p>{{ $commitmentCard['text'] ?? '' }}</p>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
-                @endforeach
-            </div>
+                    <button type="button" class="about-stats-nav next" id="aboutCommitNext" aria-label="Next commitments">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            @else
+                <div class="about-commit-grid">
+                    @foreach ($commitmentCardsList as $index => $commitmentCard)
+                        <div class="about-commit-card">
+                            <div class="about-commit-media {{ $commitmentBgClasses[$index % count($commitmentBgClasses)] }}">
+                                <div class="about-commit-fallback">
+                                    <i class="fa-solid {{ $commitmentFallbackIcons[$index % count($commitmentFallbackIcons)] }}"></i>
+                                </div>
+                                @if (!empty($commitmentCard['image']))
+                                    <img src="{{ asset('storage/' . $commitmentCard['image']) }}"
+                                        alt="{{ $commitmentCard['title'] ?? '' }}"
+                                        onerror="this.style.display='none'">
+                                @endif
+                            </div>
+                            <div class="about-commit-body">
+                                <h3>{{ $commitmentCard['title'] ?? '' }}</h3>
+                                <p>{{ $commitmentCard['text'] ?? '' }}</p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
         </div>
     </section>
 
@@ -1009,22 +1056,51 @@
                 </p>
             </div>
 
-            <div class="about-why-grid">
-                @foreach ($whyCardsList as $whyCard)
-                    <div class="about-why-card">
-                        <div class="about-why-icon">
-                            @if (!empty($whyCard['icon_image']))
-                                <img src="{{ asset('storage/' . $whyCard['icon_image']) }}"
-                                    alt="{{ $whyCard['title'] ?? '' }}">
-                            @else
-                                <i class="fa-solid {{ $whyCard['icon'] ?? 'fa-star' }}"></i>
-                            @endif
+            @if (count($whyCardsList) > 4)
+                <div class="about-stats-slider-wrap" id="aboutWhySlider">
+                    <button type="button" class="about-stats-nav prev" id="aboutWhyPrev" aria-label="Previous strengths">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="about-stats-viewport">
+                        <div class="about-stats-track cols-4" id="aboutWhyTrack">
+                            @foreach ($whyCardsList as $whyCard)
+                                <div class="about-why-card">
+                                    <div class="about-why-icon">
+                                        @if (!empty($whyCard['icon_image']))
+                                            <img src="{{ asset('storage/' . $whyCard['icon_image']) }}"
+                                                alt="{{ $whyCard['title'] ?? '' }}">
+                                        @else
+                                            <i class="fa-solid {{ $whyCard['icon'] ?? 'fa-star' }}"></i>
+                                        @endif
+                                    </div>
+                                    <h4>{{ $whyCard['title'] ?? '' }}</h4>
+                                    <p>{{ $whyCard['text'] ?? '' }}</p>
+                                </div>
+                            @endforeach
                         </div>
-                        <h4>{{ $whyCard['title'] ?? '' }}</h4>
-                        <p>{{ $whyCard['text'] ?? '' }}</p>
                     </div>
-                @endforeach
-            </div>
+                    <button type="button" class="about-stats-nav next" id="aboutWhyNext" aria-label="Next strengths">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            @else
+                <div class="about-why-grid">
+                    @foreach ($whyCardsList as $whyCard)
+                        <div class="about-why-card">
+                            <div class="about-why-icon">
+                                @if (!empty($whyCard['icon_image']))
+                                    <img src="{{ asset('storage/' . $whyCard['icon_image']) }}"
+                                        alt="{{ $whyCard['title'] ?? '' }}">
+                                @else
+                                    <i class="fa-solid {{ $whyCard['icon'] ?? 'fa-star' }}"></i>
+                                @endif
+                            </div>
+                            <h4>{{ $whyCard['title'] ?? '' }}</h4>
+                            <p>{{ $whyCard['text'] ?? '' }}</p>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
         </div>
     </section>
 
@@ -1121,16 +1197,16 @@
             requestAnimationFrame(render);
         });
 
-        // Auto-sliding Stats Strip (only active when > 4 stats)
-        document.addEventListener('DOMContentLoaded', function() {
-            const wrap = document.getElementById('aboutStatsSlider');
-            const track = document.getElementById('aboutStatsTrack');
-            const prevBtn = document.getElementById('aboutStatsPrev');
-            const nextBtn = document.getElementById('aboutStatsNext');
+        // Shared Auto-Sliding Carousel Helper
+        function initAboutCarousel(wrapId, trackId, prevId, nextId, cardSelector, desktopVisible, intervalMs) {
+            const wrap = document.getElementById(wrapId);
+            const track = document.getElementById(trackId);
+            const prevBtn = document.getElementById(prevId);
+            const nextBtn = document.getElementById(nextId);
             if (!wrap || !track) return;
 
-            const cards = track.querySelectorAll('.about-stat-card');
-            if (cards.length <= 4) return;
+            const cards = track.querySelectorAll(cardSelector);
+            if (cards.length <= desktopVisible) return;
 
             let index = 0;
             let timer = null;
@@ -1139,7 +1215,7 @@
             function visibleCount() {
                 if (window.innerWidth <= 640) return 1;
                 if (window.innerWidth <= 1024) return 2;
-                return 4;
+                return desktopVisible;
             }
 
             function maxIndex() {
@@ -1159,7 +1235,7 @@
                 timer = setInterval(function() {
                     index++;
                     updateSlide();
-                }, 3500);
+                }, intervalMs);
             }
 
             function stop() {
@@ -1174,6 +1250,12 @@
 
             updateSlide();
             start();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initAboutCarousel('aboutStatsSlider', 'aboutStatsTrack', 'aboutStatsPrev', 'aboutStatsNext', '.about-stat-card', 4, 3500);
+            initAboutCarousel('aboutCommitSlider', 'aboutCommitTrack', 'aboutCommitPrev', 'aboutCommitNext', '.about-commit-card', 3, 4000);
+            initAboutCarousel('aboutWhySlider', 'aboutWhyTrack', 'aboutWhyPrev', 'aboutWhyNext', '.about-why-card', 4, 3800);
         });
     </script>
 
