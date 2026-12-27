@@ -476,7 +476,7 @@ p:last-child { margin-bottom: 0; }
     box-shadow: var(--shadow-sm);
 }
 .header-container {
-    max-width: 1240px;
+    max-width: 1280px;
     margin: 0 auto;
     /* padding: 0 24px; */
     display: flex;
@@ -767,7 +767,7 @@ nav {
 .breadcrumb span { margin: 0 8px; }
 
 /* ===== SECTIONS ===== */
-.section { padding: 80px 0; }
+.section { padding: 40px 0; }
 .section-bg { background: var(--light-bg); }
 .section-dark {
     background: var(--gradient-primary);
