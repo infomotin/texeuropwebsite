@@ -581,24 +581,32 @@
             margin: 0 auto 18px;
             font-size: 22px;
             color: #fff;
+            overflow: hidden;
         }
 
-        .about-why-card:nth-child(1) .about-why-icon {
+        .about-why-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-why-card:nth-child(4n+1) .about-why-icon {
             background: linear-gradient(135deg, #f97316, #f59e0b);
             box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25);
         }
 
-        .about-why-card:nth-child(2) .about-why-icon {
+        .about-why-card:nth-child(4n+2) .about-why-icon {
             background: linear-gradient(135deg, #06b6d4, #8b5cf6);
             box-shadow: 0 6px 16px rgba(6, 182, 212, 0.25);
         }
 
-        .about-why-card:nth-child(3) .about-why-icon {
+        .about-why-card:nth-child(4n+3) .about-why-icon {
             background: linear-gradient(135deg, #8b5cf6, #f43f5e);
             box-shadow: 0 6px 16px rgba(139, 92, 246, 0.25);
         }
 
-        .about-why-card:nth-child(4) .about-why-icon {
+        .about-why-card:nth-child(4n+4) .about-why-icon {
             background: linear-gradient(135deg, #22c55e, #84cc16);
             box-shadow: 0 6px 16px rgba(34, 197, 94, 0.25);
         }
@@ -993,34 +1001,38 @@
                 </p>
             </div>
 
+            @php
+                $whyCardsList = $about->whyCards ?? ($about->why_cards ?? null);
+                if (is_string($whyCardsList)) {
+                    $whyCardsList = json_decode($whyCardsList, true);
+                }
+                if ($whyCardsList instanceof \Illuminate\Support\Collection) {
+                    $whyCardsList = $whyCardsList->toArray();
+                }
+                if (empty($whyCardsList) || !is_array($whyCardsList)) {
+                    $whyCardsList = [
+                        ['icon' => 'fa-medal', 'title' => __t('about_page.quality_heading', 'Quality Commitment'), 'text' => __t('about_page.quality_text', 'We prioritize quality and consistency in every aspect of our operations.')],
+                        ['icon' => 'fa-lightbulb', 'title' => __t('about_page.innovation_heading', 'Innovation'), 'text' => __t('about_page.innovation_text', 'We embrace modern ideas and technologies to improve our processes.')],
+                        ['icon' => 'fa-users', 'title' => __t('about_page.team_heading', 'Skilled Team'), 'text' => __t('about_page.team_text', 'Our people are the foundation of our commitment to excellence.')],
+                        ['icon' => 'fa-handshake', 'title' => __t('about_page.trust_heading', 'Customer Trust'), 'text' => __t('about_page.trust_text', 'We value lasting relationships built on trust, transparency, and reliability.')],
+                    ];
+                }
+            @endphp
             <div class="about-why-grid">
-                <div class="about-why-card">
-                    <div class="about-why-icon"><i class="fa-solid fa-medal"></i></div>
-                    <h4>{{ __t('about_page.quality_heading', 'Quality Commitment') }}</h4>
-                    <p>{{ __t('about_page.quality_text', 'We prioritize quality and consistency in every aspect of our operations.') }}
-                    </p>
-                </div>
-
-                <div class="about-why-card">
-                    <div class="about-why-icon"><i class="fa-solid fa-lightbulb"></i></div>
-                    <h4>{{ __t('about_page.innovation_heading', 'Innovation') }}</h4>
-                    <p>{{ __t('about_page.innovation_text', 'We embrace modern ideas and technologies to improve our processes.') }}
-                    </p>
-                </div>
-
-                <div class="about-why-card">
-                    <div class="about-why-icon"><i class="fa-solid fa-users"></i></div>
-                    <h4>{{ __t('about_page.team_heading', 'Skilled Team') }}</h4>
-                    <p>{{ __t('about_page.team_text', 'Our people are the foundation of our commitment to excellence.') }}
-                    </p>
-                </div>
-
-                <div class="about-why-card">
-                    <div class="about-why-icon"><i class="fa-solid fa-handshake"></i></div>
-                    <h4>{{ __t('about_page.trust_heading', 'Customer Trust') }}</h4>
-                    <p>{{ __t('about_page.trust_text', 'We value lasting relationships built on trust, transparency, and reliability.') }}
-                    </p>
-                </div>
+                @foreach ($whyCardsList as $wc)
+                    <div class="about-why-card">
+                        <div class="about-why-icon">
+                            @if (!empty($wc['icon_image']))
+                                <img src="{{ Str::startsWith($wc['icon_image'], ['http://', 'https://']) ? $wc['icon_image'] : asset('storage/' . $wc['icon_image']) }}"
+                                    alt="{{ $wc['title'] ?? '' }}">
+                            @else
+                                <i class="fa-solid {{ $wc['icon'] ?? 'fa-star' }}"></i>
+                            @endif
+                        </div>
+                        <h4>{{ $wc['title'] ?? '' }}</h4>
+                        <p>{{ $wc['text'] ?? '' }}</p>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>

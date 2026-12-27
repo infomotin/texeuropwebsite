@@ -15,10 +15,10 @@ class AboutController extends Controller
     {
         return view('admin.about.companyOverview.form');
     }
-    // public function store(Request $request)
-    // {
-    //     return view('admin.about.store');
-    // }
+    public function store(Request $request)
+    {
+        dd($request->toArray());
+    }
     // public function edit($id)
     // {
     //     return view('admin.about.edit');

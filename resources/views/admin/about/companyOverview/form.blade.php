@@ -525,9 +525,16 @@
 
             {{-- 5. WHY CHOOSE US --}}
             <div class="ab-card">
-                <div class="ab-card-header">
-                    <i class="fa-solid fa-star"></i>
-                    <h4>5. Why Choose TexEurop (4 Cards)</h4>
+                <div class="ab-card-header" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-star"></i>
+                        <h4>5. Why Choose TexEurop</h4>
+                    </div>
+                    <button type="button" class="ab-icon-btn ab-btn-add" onclick="addWhyCard()"
+                        title="Add More"
+                        style="width: auto; height: 28px; padding: 0 10px; font-size: 11px; gap: 5px;">
+                        <i class="fa-solid fa-plus"></i> Add More Card
+                    </button>
                 </div>
                 <div class="ab-card-body">
                     <div class="ab-grid-2">
@@ -551,42 +558,55 @@
 
                     @php
                         $wCards = old('cards.why', $whyCards->toArray());
-                        $wDefaults = [
-                            ['icon' => 'fa-medal', 'title' => 'Quality Commitment', 'text' => ''],
-                            ['icon' => 'fa-lightbulb', 'title' => 'Innovation', 'text' => ''],
-                            ['icon' => 'fa-users', 'title' => 'Skilled Team', 'text' => ''],
-                            ['icon' => 'fa-handshake', 'title' => 'Customer Trust', 'text' => ''],
-                        ];
                         if (empty($wCards)) {
-                            $wCards = $wDefaults;
+                            $wCards = [['icon_image' => '', 'title' => '', 'text' => '']];
                         }
                     @endphp
 
-                    <div class="ab-grid-2">
+                    <div class="ab-grid-2" id="why-cards-repeater">
                         @foreach ($wCards as $i => $c)
-                            <div class="ab-subcard" style="margin-bottom: 0;">
-                                <div class="ab-subcard-title"><i
-                                        class="fa-solid {{ $c['icon'] ?? ($wDefaults[$i]['icon'] ?? 'fa-star') }}"></i>
-                                    Card {{ $i + 1 }}</div>
+                            <div class="ab-subcard ab-why-row" style="margin-bottom: 0;">
+                                <div class="ab-subcard-title" style="justify-content: space-between;">
+                                    <span class="ab-why-title">Card {{ $i + 1 }}</span>
+                                    <div style="display: flex; gap: 6px;">
+                                        <button type="button" class="ab-icon-btn ab-btn-add" onclick="addWhyCard(this)"
+                                            title="Add card" style="width: 26px; height: 26px; font-size: 11px;">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                        <button type="button" class="ab-icon-btn ab-btn-remove" onclick="removeWhyCard(this)"
+                                            title="Remove card" style="width: 26px; height: 26px; font-size: 11px;">
+                                            <i class="fa-solid fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
                                 <div class="form-group">
-                                    <label class="form-label">Icon (FontAwesome class)</label>
-                                    <input type="text" name="cards[why][{{ $i }}][icon]"
-                                        class="form-control" value="{{ $c['icon'] ?? ($wDefaults[$i]['icon'] ?? '') }}"
-                                        placeholder="fa-medal">
+                                    <label class="form-label">Icon Image (58×58px)</label>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <img class="ab-why-preview"
+                                            src="{{ !empty($c['icon_image']) ? asset('storage/' . $c['icon_image']) : '' }}"
+                                            alt=""
+                                            style="width: 58px; height: 58px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-color); flex-shrink: 0; {{ !empty($c['icon_image']) ? 'display:block;' : 'display:none;' }}">
+                                        <input type="file" name="cards[why][{{ $i }}][icon_image]"
+                                            class="form-control" accept="image/*" onchange="previewWhyIconImage(this)">
+                                    </div>
+                                    <input type="hidden" name="cards[why][{{ $i }}][existing_icon_image]"
+                                        value="{{ $c['icon_image'] ?? '' }}">
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Title</label>
                                     <input type="text" name="cards[why][{{ $i }}][title]"
                                         class="form-control" value="{{ $c['title'] ?? '' }}"
-                                        placeholder="{{ $wDefaults[$i]['title'] ?? '' }}">
+                                        placeholder="Enter card title...">
                                 </div>
                                 <div class="form-group" style="margin-bottom: 0;">
                                     <label class="form-label">Description</label>
-                                    <textarea name="cards[why][{{ $i }}][text]" class="form-control" rows="2">{{ $c['text'] ?? '' }}</textarea>
+                                    <textarea name="cards[why][{{ $i }}][text]" class="form-control" rows="2"
+                                        placeholder="Enter description...">{{ $c['text'] ?? '' }}</textarea>
                                 </div>
                             </div>
                         @endforeach
                     </div>
+                    <div class="ab-help" style="margin-top: 10px;">Use <strong>+</strong> to add more cards or <strong>-</strong> to remove a card. Icon images are shown in a 58×58px box.</div>
                 </div>
             </div>
 
@@ -864,6 +884,94 @@
             }
             btn.closest('.ab-commitment-row').remove();
             reindexCommitmentCards();
+        }
+
+        function reindexWhyCards() {
+            var rows = document.querySelectorAll('#why-cards-repeater .ab-why-row');
+            rows.forEach(function(row, idx) {
+                row.querySelector('.ab-why-title').textContent = 'Card ' + (idx + 1);
+                var fileInput = row.querySelector('input[type="file"]');
+                var hiddenInput = row.querySelector('input[type="hidden"]');
+                var titleInput = row.querySelector('input[type="text"]');
+                var textArea = row.querySelector('textarea');
+                if (fileInput) fileInput.name = 'cards[why][' + idx + '][icon_image]';
+                if (hiddenInput) hiddenInput.name = 'cards[why][' + idx + '][existing_icon_image]';
+                if (titleInput) titleInput.name = 'cards[why][' + idx + '][title]';
+                if (textArea) textArea.name = 'cards[why][' + idx + '][text]';
+            });
+        }
+
+        function addWhyCard(btn) {
+            var container = document.getElementById('why-cards-repeater');
+            var card = document.createElement('div');
+            card.className = 'ab-subcard ab-why-row';
+            card.style.marginBottom = '0';
+            card.innerHTML =
+                '<div class="ab-subcard-title" style="justify-content: space-between;">' +
+                    '<span class="ab-why-title">Card</span>' +
+                    '<div style="display: flex; gap: 6px;">' +
+                        '<button type="button" class="ab-icon-btn ab-btn-add" onclick="addWhyCard(this)" title="Add card" style="width: 26px; height: 26px; font-size: 11px;">' +
+                            '<i class="fa-solid fa-plus"></i>' +
+                        '</button>' +
+                        '<button type="button" class="ab-icon-btn ab-btn-remove" onclick="removeWhyCard(this)" title="Remove card" style="width: 26px; height: 26px; font-size: 11px;">' +
+                            '<i class="fa-solid fa-minus"></i>' +
+                        '</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="form-group">' +
+                    '<label class="form-label">Icon Image (58×58px)</label>' +
+                    '<div style="display: flex; align-items: center; gap: 10px;">' +
+                        '<img class="ab-why-preview" alt="" style="display:none; width: 58px; height: 58px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-color); flex-shrink: 0;">' +
+                        '<input type="file" class="form-control" accept="image/*" onchange="previewWhyIconImage(this)">' +
+                    '</div>' +
+                    '<input type="hidden" value="">' +
+                '</div>' +
+                '<div class="form-group">' +
+                    '<label class="form-label">Title</label>' +
+                    '<input type="text" class="form-control" placeholder="Enter card title...">' +
+                '</div>' +
+                '<div class="form-group" style="margin-bottom: 0;">' +
+                    '<label class="form-label">Description</label>' +
+                    '<textarea class="form-control" rows="2" placeholder="Enter description..."></textarea>' +
+                '</div>';
+
+            if (btn) {
+                btn.closest('.ab-why-row').insertAdjacentElement('afterend', card);
+            } else {
+                container.appendChild(card);
+            }
+            reindexWhyCards();
+            var titleInput = card.querySelector('input[type="text"]');
+            if (titleInput) titleInput.focus();
+        }
+
+        function removeWhyCard(btn) {
+            var rows = document.querySelectorAll('#why-cards-repeater .ab-why-row');
+            if (rows.length <= 1) {
+                var row = rows[0];
+                row.querySelectorAll('input[type="text"], textarea, input[type="file"], input[type="hidden"]').forEach(function(el) { el.value = ''; });
+                var img = row.querySelector('.ab-why-preview');
+                if (img) { img.src = ''; img.style.display = 'none'; }
+                row.querySelector('input[type="text"]').focus();
+                return;
+            }
+            btn.closest('.ab-why-row').remove();
+            reindexWhyCards();
+        }
+
+        function previewWhyIconImage(input) {
+            var img = input.closest('.ab-why-row').querySelector('.ab-why-preview');
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                img.src = '';
+                img.style.display = 'none';
+            }
         }
     </script>
 @endsection
