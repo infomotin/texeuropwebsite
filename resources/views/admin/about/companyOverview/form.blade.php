@@ -2,8 +2,13 @@
 
 @php
     $record = $record ?? null;
-    $commitmentCards = $record ? $record->commitmentCards ?? collect() : collect();
-    $whyCards = $record ? $record->whyCards ?? collect() : collect();
+    $overview = $record->overview ?? [];
+    $commitments = $record->commitments ?? [];
+    $missionVision = $record->mission_vision ?? [];
+    $whyChooseUs = $record->why_choose_us ?? [];
+    $closingCta = $record->closing_cta ?? [];
+    $commitmentCards = collect($commitments['cards'] ?? []);
+    $whyCards = collect($whyChooseUs['cards'] ?? []);
 @endphp
 
 @section('title', ($record ? 'Edit' : 'Create') . ' About Page')
@@ -196,7 +201,7 @@
                         <div class="form-group">
                             <label class="form-label" for="section_heading">Eyebrow Label</label>
                             <input type="text" id="section_heading" name="section_heading" class="form-control"
-                                value="{{ old('section_heading', $record->section_heading ?? '') }}"
+                                value="{{ old('section_heading', $overview['section_heading'] ?? '') }}"
                                 placeholder="Who We Are">
                             @error('section_heading')
                                 <div class="ab-error">{{ $message }}</div>
@@ -205,7 +210,7 @@
                         <div class="form-group">
                             <label class="form-label" for="who_heading">Main Heading</label>
                             <input type="text" id="who_heading" name="who_heading" class="form-control"
-                                value="{{ old('who_heading', $record->who_heading ?? '') }}"
+                                value="{{ old('who_heading', $overview['who_heading'] ?? '') }}"
                                 placeholder="Welcome to TexEurop">
                             @error('who_heading')
                                 <div class="ab-error">{{ $message }}</div>
@@ -216,7 +221,7 @@
                     <div class="form-group">
                         <label class="form-label" for="who_text_1">Intro Paragraph</label>
                         <textarea id="who_text_1" name="who_text_1" class="form-control" rows="3"
-                            placeholder="TexEurop specialises in manufacturing organic cotton and fast fashion knitwear...">{{ old('who_text_1', $record->who_text_1 ?? '') }}</textarea>
+                            placeholder="TexEurop specialises in manufacturing organic cotton and fast fashion knitwear...">{{ old('who_text_1', $overview['who_text_1'] ?? '') }}</textarea>
                         @error('who_text_1')
                             <div class="ab-error">{{ $message }}</div>
                         @enderror
@@ -226,21 +231,8 @@
                             <span><i class="fa-solid fa-circle-check"></i> Checklist Highlights</span>
                         </div>
                         @php
-                            $highlights = old('highlights', $record->highlights ?? null);
-                            if (is_string($highlights)) {
-                                $highlights = json_decode($highlights, true);
-                            }
+                            $highlights = old('highlights', $overview['highlights'] ?? []);
                             if (empty($highlights) || !is_array($highlights)) {
-                                $highlights = array_values(
-                                    array_filter([
-                                        $record->check_1 ?? '',
-                                        $record->check_2 ?? '',
-                                        $record->check_3 ?? '',
-                                        $record->check_4 ?? '',
-                                    ]),
-                                );
-                            }
-                            if (empty($highlights)) {
                                 $highlights = [''];
                             }
                         @endphp
@@ -272,12 +264,9 @@
                             <span><i class="fa-solid fa-images"></i> Right Side Images (3D Spiral)</span>
                         </div>
                         @php
-                            $existingOverviewImages = $record->overview_images ?? null;
+                            $existingOverviewImages = $overview['overview_images'] ?? [];
                             if (is_string($existingOverviewImages)) {
                                 $existingOverviewImages = json_decode($existingOverviewImages, true);
-                            }
-                            if (empty($existingOverviewImages) && !empty($record->overview_image)) {
-                                $existingOverviewImages = [$record->overview_image];
                             }
                             $existingOverviewImages = is_array($existingOverviewImages)
                                 ? array_values(array_filter($existingOverviewImages))
@@ -407,20 +396,20 @@
                         <div class="form-group">
                             <label class="form-label" for="commitment_label">Section Label</label>
                             <input type="text" id="commitment_label" name="commitment_label" class="form-control"
-                                value="{{ old('commitment_label', $record->commitment_label ?? '') }}"
+                                value="{{ old('commitment_label', $commitments['label'] ?? '') }}"
                                 placeholder="Our Standards">
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="commitment_heading">Section Heading</label>
                             <input type="text" id="commitment_heading" name="commitment_heading" class="form-control"
-                                value="{{ old('commitment_heading', $record->commitment_heading ?? '') }}"
+                                value="{{ old('commitment_heading', $commitments['heading'] ?? '') }}"
                                 placeholder="Our Core Commitments">
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="commitment_subtitle">Section Subtitle</label>
                         <textarea id="commitment_subtitle" name="commitment_subtitle" class="form-control" rows="2"
-                            placeholder="The company has specialised in manufacturing organic cotton...">{{ old('commitment_subtitle', $record->commitment_subtitle ?? '') }}</textarea>
+                            placeholder="The company has specialised in manufacturing organic cotton...">{{ old('commitment_subtitle', $commitments['subtitle'] ?? '') }}</textarea>
                     </div>
 
                     @php
@@ -497,12 +486,12 @@
                             <div class="form-group">
                                 <label class="form-label" for="mission_heading">Heading</label>
                                 <input type="text" id="mission_heading" name="mission_heading" class="form-control"
-                                    value="{{ old('mission_heading', $record->mission_heading ?? '') }}"
+                                    value="{{ old('mission_heading', $missionVision['mission_heading'] ?? '') }}"
                                     placeholder="Our Mission">
                             </div>
                             <div class="form-group" style="margin-bottom: 0;">
                                 <label class="form-label" for="mission_text">Description</label>
-                                <textarea id="mission_text" name="mission_text" class="form-control" rows="4">{{ old('mission_text', $record->mission_text ?? '') }}</textarea>
+                                <textarea id="mission_text" name="mission_text" class="form-control" rows="4">{{ old('mission_text', $missionVision['mission_text'] ?? '') }}</textarea>
                             </div>
                         </div>
 
@@ -511,12 +500,12 @@
                             <div class="form-group">
                                 <label class="form-label" for="vision_heading">Heading</label>
                                 <input type="text" id="vision_heading" name="vision_heading" class="form-control"
-                                    value="{{ old('vision_heading', $record->vision_heading ?? '') }}"
+                                    value="{{ old('vision_heading', $missionVision['vision_heading'] ?? '') }}"
                                     placeholder="Our Vision">
                             </div>
                             <div class="form-group" style="margin-bottom: 0;">
                                 <label class="form-label" for="vision_text">Description</label>
-                                <textarea id="vision_text" name="vision_text" class="form-control" rows="4">{{ old('vision_text', $record->vision_text ?? '') }}</textarea>
+                                <textarea id="vision_text" name="vision_text" class="form-control" rows="4">{{ old('vision_text', $missionVision['vision_text'] ?? '') }}</textarea>
                             </div>
                         </div>
                     </div>
@@ -541,19 +530,19 @@
                         <div class="form-group">
                             <label class="form-label" for="why_label">Section Label</label>
                             <input type="text" id="why_label" name="why_label" class="form-control"
-                                value="{{ old('why_label', $record->why_label ?? '') }}" placeholder="Our Strengths">
+                                value="{{ old('why_label', $whyChooseUs['label'] ?? '') }}" placeholder="Our Strengths">
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="why_heading">Section Heading</label>
                             <input type="text" id="why_heading" name="why_heading" class="form-control"
-                                value="{{ old('why_heading', $record->why_heading ?? '') }}"
+                                value="{{ old('why_heading', $whyChooseUs['heading'] ?? '') }}"
                                 placeholder="Why Choose TexEurop">
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="why_subtitle">Section Subtitle</label>
                         <textarea id="why_subtitle" name="why_subtitle" class="form-control" rows="2"
-                            placeholder="We are dedicated to delivering value through quality, commitment, and continuous improvement.">{{ old('why_subtitle', $record->why_subtitle ?? '') }}</textarea>
+                            placeholder="We are dedicated to delivering value through quality, commitment, and continuous improvement.">{{ old('why_subtitle', $whyChooseUs['subtitle'] ?? '') }}</textarea>
                     </div>
 
                     @php
@@ -620,37 +609,37 @@
                     <div class="form-group">
                         <label class="form-label" for="closing_heading">Heading</label>
                         <input type="text" id="closing_heading" name="closing_heading" class="form-control"
-                            value="{{ old('closing_heading', $record->closing_heading ?? '') }}"
+                            value="{{ old('closing_heading', $closingCta['heading'] ?? '') }}"
                             placeholder="Growing Together with Excellence">
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="closing_text">Description</label>
                         <textarea id="closing_text" name="closing_text" class="form-control" rows="2"
-                            placeholder="At TexEurop, we look forward to building meaningful partnerships...">{{ old('closing_text', $record->closing_text ?? '') }}</textarea>
+                            placeholder="At TexEurop, we look forward to building meaningful partnerships...">{{ old('closing_text', $closingCta['text'] ?? '') }}</textarea>
                     </div>
                     <div class="ab-grid-2">
                         <div class="form-group">
                             <label class="form-label" for="cta_button_text">Primary Button Text</label>
                             <input type="text" id="cta_button_text" name="cta_button_text" class="form-control"
-                                value="{{ old('cta_button_text', $record->cta_button_text ?? '') }}"
+                                value="{{ old('cta_button_text', $closingCta['cta_button_text'] ?? '') }}"
                                 placeholder="Get a Quote">
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="cta_button_link">Primary Button Link</label>
                             <input type="text" id="cta_button_link" name="cta_button_link" class="form-control"
-                                value="{{ old('cta_button_link', $record->cta_button_link ?? '') }}"
+                                value="{{ old('cta_button_link', $closingCta['cta_button_link'] ?? '') }}"
                                 placeholder="/contact">
                         </div>
                         <div class="form-group" style="margin-bottom: 0;">
                             <label class="form-label" for="view_catalog_text">Secondary Button Text</label>
                             <input type="text" id="view_catalog_text" name="view_catalog_text" class="form-control"
-                                value="{{ old('view_catalog_text', $record->view_catalog_text ?? '') }}"
+                                value="{{ old('view_catalog_text', $closingCta['view_catalog_text'] ?? '') }}"
                                 placeholder="View Product Catalog">
                         </div>
                         <div class="form-group" style="margin-bottom: 0;">
                             <label class="form-label" for="view_catalog_link">Secondary Button Link</label>
                             <input type="text" id="view_catalog_link" name="view_catalog_link" class="form-control"
-                                value="{{ old('view_catalog_link', $record->view_catalog_link ?? '') }}"
+                                value="{{ old('view_catalog_link', $closingCta['view_catalog_link'] ?? '') }}"
                                 placeholder="/catalog">
                         </div>
                     </div>

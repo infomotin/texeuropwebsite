@@ -3,12 +3,13 @@
 namespace App\Http\Controllers\Website;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\About;
 
 class AboutUsController extends Controller
 {
     public function aboutUs()
     {
-        return view('site.aboutUs.about');
+        $about = About::where('status', 'active')->latest()->first();
+        return view('site.aboutUs.about', compact('about'));
     }
 }
