@@ -773,53 +773,65 @@
         </div>
     </div>
 
+    @php
+        $overview = $about->overview ?? [];
+        $statsList = $about->stats ?? [];
+        $commitments = $about->commitments ?? [];
+        $missionVision = $about->mission_vision ?? [];
+        $whyChooseUs = $about->why_choose_us ?? [];
+        $closingCta = $about->closing_cta ?? [];
+    @endphp
+
     <!-- 1. Company Overview (Who We Are) -->
+    @php
+        $highlightsList = $overview['highlights'] ?? [];
+        if (empty($highlightsList) || !is_array($highlightsList)) {
+            $highlightsList = [
+                __t('about_page.check_1', 'Organic & Sustainable Knitwear'),
+                __t('about_page.check_2', 'Strict International Compliance'),
+                __t('about_page.check_3', 'Modern In-House Production'),
+                __t('about_page.check_4', 'On-Time Global Export Delivery'),
+            ];
+        }
+    @endphp
     <section class="section">
         <div class="about-container">
             <div class="about-overview-grid">
                 <div>
                     <div class="about-eyebrow">
                         <i class="fa-solid fa-industry"></i>
-                        {{ __t('about_page.section_heading', 'Who We Are') }}
+                        {{ $overview['section_heading'] ?? __t('about_page.section_heading', 'Who We Are') }}
                     </div>
                     <h2 class="about-heading">
-                        {{ __t('about_page.who_heading', 'Welcome to TexEurop') }}
+                        {{ $overview['who_heading'] ?? __t('about_page.who_heading', 'Welcome to TexEurop') }}
                     </h2>
-                    <p class="about-lead">
-                        {{ __t('about_page.who_text_1', 'TexEurop specialises in manufacturing organic cotton and fast fashion knitwear for global brands, independent boutiques and specialist retailers.') }}
-                    </p>
-                    <p class="about-lead">
-                        {{ __t('about_page.who_text_2', 'We believe in combining modern technology, skilled professionals, and efficient production processes to deliver quality products and reliable manufacturing solutions to our customers.') }}
-                    </p>
+                    @if (!empty($overview['who_text_1']))
+                        <p class="about-lead">{!! nl2br(e($overview['who_text_1'])) !!}</p>
+                    @else
+                        <p class="about-lead">
+                            {{ __t('about_page.who_text_1', 'TexEurop specialises in manufacturing organic cotton and fast fashion knitwear for global brands, independent boutiques and specialist retailers.') }}
+                        </p>
+                        <p class="about-lead">
+                            {{ __t('about_page.who_text_2', 'We believe in combining modern technology, skilled professionals, and efficient production processes to deliver quality products and reliable manufacturing solutions to our customers.') }}
+                        </p>
+                    @endif
+
+                    @if (!empty($overview['who_text_2']))
+                        <p class="about-lead">{{ $overview['who_text_2'] }}</p>
+                    @endif
 
                     <div class="about-checklist">
-                        <div class="about-check-item">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>{{ __t('about_page.check_1', 'Organic & Sustainable Knitwear') }}</span>
-                        </div>
-                        <div class="about-check-item">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>{{ __t('about_page.check_2', 'Strict International Compliance') }}</span>
-                        </div>
-                        <div class="about-check-item">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>{{ __t('about_page.check_3', 'Modern In-House Production') }}</span>
-                        </div>
-                        <div class="about-check-item">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>{{ __t('about_page.check_4', 'On-Time Global Export Delivery') }}</span>
-                        </div>
+                        @foreach ($highlightsList as $highlight)
+                            <div class="about-check-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>{{ $highlight }}</span>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
 
                 @php
-                    $overviewImages = $about->overview_images ?? null;
-                    if (is_string($overviewImages)) {
-                        $overviewImages = json_decode($overviewImages, true);
-                    }
-                    if (empty($overviewImages) && !empty($about->overview_image)) {
-                        $overviewImages = [$about->overview_image];
-                    }
+                    $overviewImages = $overview['overview_images'] ?? [];
                     $overviewImages = is_array($overviewImages) ? array_values(array_filter($overviewImages)) : [];
                     if (empty($overviewImages)) {
                         $overviewImages = [
@@ -843,15 +855,15 @@
                         <div class="infinite-spiral__stage" role="list" aria-label="Infinite spiral gallery">
                             @for ($i = 0; $i < $spiralTotal; $i++)
                                 @php
-                                    $imgPath = $overviewImages[$i % $spiralSourceCount];
-                                    $imgUrl = Str::startsWith($imgPath, ['http://', 'https://'])
-                                        ? $imgPath
-                                        : asset('storage/' . $imgPath);
+                                    $imagePath = $overviewImages[$i % $spiralSourceCount];
+                                    $imageUrl = Str::startsWith($imagePath, ['http://', 'https://'])
+                                        ? $imagePath
+                                        : asset('storage/' . $imagePath);
                                 @endphp
                                 <div class="infinite-spiral__item" role="listitem"
-                                    aria-label="{{ __t('about_page.who_heading', 'TexEurop') }} {{ $i + 1 }}">
-                                    <img src="{{ $imgUrl }}"
-                                        alt="{{ __t('about_page.who_heading', 'TexEurop') }} {{ $i + 1 }}"
+                                    aria-label="{{ $overview['who_heading'] ?? 'TexEurop' }} {{ $i + 1 }}">
+                                    <img src="{{ $imageUrl }}"
+                                        alt="{{ $overview['who_heading'] ?? 'TexEurop' }} {{ $i + 1 }}"
                                         loading="lazy">
                                 </div>
                             @endfor
@@ -864,19 +876,15 @@
 
     <!-- 2. Factory Key Facts Strip -->
     @php
-        $aboutStats = $about->stats ?? null;
-        if (is_string($aboutStats)) {
-            $aboutStats = json_decode($aboutStats, true);
-        }
-        if (empty($aboutStats) || !is_array($aboutStats)) {
-            $aboutStats = [
+        if (empty($statsList) || !is_array($statsList)) {
+            $statsList = [
                 ['value' => __t('about_page.stat_1_value', '30+'), 'label' => __t('about_page.stat_1_label', 'Years of Experience')],
                 ['value' => __t('about_page.stat_2_value', '2,500+'), 'label' => __t('about_page.stat_2_label', 'Skilled Workforce')],
                 ['value' => __t('about_page.stat_3_value', '1M+'), 'label' => __t('about_page.stat_3_label', 'Monthly Capacity (Pcs)')],
                 ['value' => __t('about_page.stat_4_value', '20+'), 'label' => __t('about_page.stat_4_label', 'Export Countries')],
             ];
         }
-        $isStatsSlider = count($aboutStats) > 4;
+        $isStatsSlider = count($statsList) > 4;
     @endphp
     <section class="section section-bg" style="padding: 56px 0;">
         <div class="about-container">
@@ -887,10 +895,10 @@
                     </button>
                     <div class="about-stats-viewport">
                         <div class="about-stats-track" id="aboutStatsTrack">
-                            @foreach ($aboutStats as $st)
+                            @foreach ($statsList as $statItem)
                                 <div class="about-stat-card">
-                                    <div class="about-stat-num">{{ $st['value'] ?? '' }}</div>
-                                    <div class="about-stat-label">{{ $st['label'] ?? '' }}</div>
+                                    <div class="about-stat-num">{{ $statItem['value'] ?? '' }}</div>
+                                    <div class="about-stat-label">{{ $statItem['label'] ?? '' }}</div>
                                 </div>
                             @endforeach
                         </div>
@@ -901,10 +909,10 @@
                 </div>
             @else
                 <div class="about-stats-grid">
-                    @foreach ($aboutStats as $st)
+                    @foreach ($statsList as $statItem)
                         <div class="about-stat-card">
-                            <div class="about-stat-num">{{ $st['value'] ?? '' }}</div>
-                            <div class="about-stat-label">{{ $st['label'] ?? '' }}</div>
+                            <div class="about-stat-num">{{ $statItem['value'] ?? '' }}</div>
+                            <div class="about-stat-label">{{ $statItem['label'] ?? '' }}</div>
                         </div>
                     @endforeach
                 </div>
@@ -913,58 +921,59 @@
     </section>
 
     <!-- 3. Our Core Commitments -->
+    @php
+        $commitmentCardsList = $commitments['cards'] ?? [];
+        if (empty($commitmentCardsList) || !is_array($commitmentCardsList)) {
+            $commitmentCardsList = [
+                [
+                    'title' => __t('about_page.compliance_heading', 'Compliance'),
+                    'text' => __t('about_page.compliance_text', 'Our factory maintains full compliance with international laws, Human Rights, Social Compliance, Technical Compliance, C-TPAT, Labor Law and other rules and instructions from concerned authorities.'),
+                    'image' => null,
+                ],
+                [
+                    'title' => __t('about_page.employee_heading', 'Employee & Social Commitment'),
+                    'text' => __t('about_page.employee_text', 'As an organisation, our strength is focused on our employees and the development of their skills, enabling us to offer the best products and services to our customers. Through sponsorship, we also support local, regional and national sports and charity activities.'),
+                    'image' => null,
+                ],
+                [
+                    'title' => __t('about_page.sustainable_heading', 'Sustainable Development'),
+                    'text' => __t('about_page.sustainable_text', 'Since the beginning, we have always strived to provide the best quality products to our customers that are sourced and manufactured ethically. We continuously work towards reducing plastic consumption and improving sustainability. Our facilities maintain OEKO-TEX and other compliance standards, with a focus on energy conservation, waste management and a safe working environment.'),
+                    'image' => null,
+                ],
+            ];
+        }
+        $commitmentBgClasses = ['', 'teal-bg', 'green-bg'];
+        $commitmentFallbackIcons = ['fa-shield-halved', 'fa-people-group', 'fa-leaf'];
+    @endphp
     <section class="section">
         <div class="about-container">
             <div class="section-header">
-                <div class="section-label">{{ __t('about_page.commitment_label', 'Our Standards') }}</div>
-                <h2 class="section-title">{{ __t('about_page.commitment_heading', 'Our Core Commitments') }}</h2>
+                <div class="section-label">{{ $commitments['label'] ?? __t('about_page.commitment_label', 'Our Standards') }}</div>
+                <h2 class="section-title">{{ $commitments['heading'] ?? __t('about_page.commitment_heading', 'Our Core Commitments') }}</h2>
                 <p class="section-subtitle">
-                    {{ __t('about_page.commitment_subtitle', 'The company has specialised in manufacturing organic cotton and fast fashion knitwear for global brands, independent boutiques and specialist retailers.') }}
+                    {{ $commitments['subtitle'] ?? __t('about_page.commitment_subtitle', 'The company has specialised in manufacturing organic cotton and fast fashion knitwear for global brands, independent boutiques and specialist retailers.') }}
                 </p>
             </div>
 
             <div class="about-commit-grid">
-                <!-- Compliance -->
-                <div class="about-commit-card">
-                    <div class="about-commit-media">
-                        <div class="about-commit-fallback"><i class="fa-solid fa-shield-halved"></i></div>
-                        <img src="{{ asset('site/images/compliance.jpg') }}" alt="Compliance"
-                            onerror="this.style.display='none'">
+                @foreach ($commitmentCardsList as $index => $commitmentCard)
+                    <div class="about-commit-card">
+                        <div class="about-commit-media {{ $commitmentBgClasses[$index % count($commitmentBgClasses)] }}">
+                            <div class="about-commit-fallback">
+                                <i class="fa-solid {{ $commitmentFallbackIcons[$index % count($commitmentFallbackIcons)] }}"></i>
+                            </div>
+                            @if (!empty($commitmentCard['image']))
+                                <img src="{{ asset('storage/' . $commitmentCard['image']) }}"
+                                    alt="{{ $commitmentCard['title'] ?? '' }}"
+                                    onerror="this.style.display='none'">
+                            @endif
+                        </div>
+                        <div class="about-commit-body">
+                            <h3>{{ $commitmentCard['title'] ?? '' }}</h3>
+                            <p>{{ $commitmentCard['text'] ?? '' }}</p>
+                        </div>
                     </div>
-                    <div class="about-commit-body">
-                        <h3>{{ __t('about_page.compliance_heading', 'Compliance') }}</h3>
-                        <p>{{ __t('about_page.compliance_text', 'Our factory maintains full compliance with international laws, Human Rights, Social Compliance, Technical Compliance, C-TPAT, Labor Law and other rules and instructions from concerned authorities.') }}
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Employee & Social Commitment -->
-                <div class="about-commit-card">
-                    <div class="about-commit-media teal-bg">
-                        <div class="about-commit-fallback"><i class="fa-solid fa-people-group"></i></div>
-                        <img src="{{ asset('site/images/employee-commitment.jpg') }}" alt="Employee and Social Commitment"
-                            onerror="this.style.display='none'">
-                    </div>
-                    <div class="about-commit-body">
-                        <h3>{{ __t('about_page.employee_heading', 'Employee & Social Commitment') }}</h3>
-                        <p>{{ __t('about_page.employee_text', 'As an organisation, our strength is focused on our employees and the development of their skills, enabling us to offer the best products and services to our customers. Through sponsorship, we also support local, regional and national sports and charity activities.') }}
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Sustainable Development -->
-                <div class="about-commit-card">
-                    <div class="about-commit-media green-bg">
-                        <div class="about-commit-fallback"><i class="fa-solid fa-leaf"></i></div>
-                        <img src="{{ asset('site/images/sustainable-development.jpg') }}" alt="Sustainable Development"
-                            onerror="this.style.display='none'">
-                    </div>
-                    <div class="about-commit-body">
-                        <h3>{{ __t('about_page.sustainable_heading', 'Sustainable Development') }}</h3>
-                        <p>{{ __t('about_page.sustainable_text', 'Since the beginning, we have always strived to provide the best quality products to our customers that are sourced and manufactured ethically. We continuously work towards reducing plastic consumption and improving sustainability. Our facilities maintain OEKO-TEX and other compliance standards, with a focus on energy conservation, waste management and a safe working environment.') }}
-                        </p>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -975,62 +984,54 @@
             <div class="about-mv-grid">
                 <div class="about-mv-card mission">
                     <div class="about-mv-icon"><i class="fa-solid fa-bullseye"></i></div>
-                    <h3>{{ __t('about_page.mission_heading', 'Our Mission') }}</h3>
-                    <p>{{ __t('about_page.mission_text', 'Our mission is to provide high-quality knitwear and reliable manufacturing solutions while maintaining professional standards, operational efficiency, and customer satisfaction.') }}
-                    </p>
+                    <h3>{{ $missionVision['mission_heading'] ?? __t('about_page.mission_heading', 'Our Mission') }}</h3>
+                    <p>{{ $missionVision['mission_text'] ?? __t('about_page.mission_text', 'Our mission is to provide high-quality knitwear and reliable manufacturing solutions while maintaining professional standards, operational efficiency, and customer satisfaction.') }}</p>
                 </div>
 
                 <div class="about-mv-card vision">
                     <div class="about-mv-icon"><i class="fa-solid fa-eye"></i></div>
-                    <h3>{{ __t('about_page.vision_heading', 'Our Vision') }}</h3>
-                    <p>{{ __t('about_page.vision_text', 'Our vision is to become a trusted name in the global knitwear manufacturing industry through innovation, sustainable practices, product excellence, and lasting customer relationships.') }}
-                    </p>
+                    <h3>{{ $missionVision['vision_heading'] ?? __t('about_page.vision_heading', 'Our Vision') }}</h3>
+                    <p>{{ $missionVision['vision_text'] ?? __t('about_page.vision_text', 'Our vision is to become a trusted name in the global knitwear manufacturing industry through innovation, sustainable practices, product excellence, and lasting customer relationships.') }}</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 5. Why Choose Us -->
+    @php
+        $whyCardsList = $whyChooseUs['cards'] ?? [];
+        if (empty($whyCardsList) || !is_array($whyCardsList)) {
+            $whyCardsList = [
+                ['icon' => 'fa-medal', 'title' => __t('about_page.quality_heading', 'Quality Commitment'), 'text' => __t('about_page.quality_text', 'We prioritize quality and consistency in every aspect of our operations.')],
+                ['icon' => 'fa-lightbulb', 'title' => __t('about_page.innovation_heading', 'Innovation'), 'text' => __t('about_page.innovation_text', 'We embrace modern ideas and technologies to improve our processes.')],
+                ['icon' => 'fa-users', 'title' => __t('about_page.team_heading', 'Skilled Team'), 'text' => __t('about_page.team_text', 'Our people are the foundation of our commitment to excellence.')],
+                ['icon' => 'fa-handshake', 'title' => __t('about_page.trust_heading', 'Customer Trust'), 'text' => __t('about_page.trust_text', 'We value lasting relationships built on trust, transparency, and reliability.')],
+            ];
+        }
+    @endphp
     <section class="section">
         <div class="about-container">
             <div class="section-header">
-                <div class="section-label">{{ __t('about_page.why_label', 'Our Strengths') }}</div>
-                <h2 class="section-title">{{ __t('about_page.why_heading', 'Why Choose TexEurop') }}</h2>
+                <div class="section-label">{{ $whyChooseUs['label'] ?? __t('about_page.why_label', 'Our Strengths') }}</div>
+                <h2 class="section-title">{{ $whyChooseUs['heading'] ?? __t('about_page.why_heading', 'Why Choose TexEurop') }}</h2>
                 <p class="section-subtitle">
-                    {{ __t('about_page.why_subtitle', 'We are dedicated to delivering value through quality, commitment, and continuous improvement.') }}
+                    {{ $whyChooseUs['subtitle'] ?? __t('about_page.why_subtitle', 'We are dedicated to delivering value through quality, commitment, and continuous improvement.') }}
                 </p>
             </div>
 
-            @php
-                $whyCardsList = $about->whyCards ?? ($about->why_cards ?? null);
-                if (is_string($whyCardsList)) {
-                    $whyCardsList = json_decode($whyCardsList, true);
-                }
-                if ($whyCardsList instanceof \Illuminate\Support\Collection) {
-                    $whyCardsList = $whyCardsList->toArray();
-                }
-                if (empty($whyCardsList) || !is_array($whyCardsList)) {
-                    $whyCardsList = [
-                        ['icon' => 'fa-medal', 'title' => __t('about_page.quality_heading', 'Quality Commitment'), 'text' => __t('about_page.quality_text', 'We prioritize quality and consistency in every aspect of our operations.')],
-                        ['icon' => 'fa-lightbulb', 'title' => __t('about_page.innovation_heading', 'Innovation'), 'text' => __t('about_page.innovation_text', 'We embrace modern ideas and technologies to improve our processes.')],
-                        ['icon' => 'fa-users', 'title' => __t('about_page.team_heading', 'Skilled Team'), 'text' => __t('about_page.team_text', 'Our people are the foundation of our commitment to excellence.')],
-                        ['icon' => 'fa-handshake', 'title' => __t('about_page.trust_heading', 'Customer Trust'), 'text' => __t('about_page.trust_text', 'We value lasting relationships built on trust, transparency, and reliability.')],
-                    ];
-                }
-            @endphp
             <div class="about-why-grid">
-                @foreach ($whyCardsList as $wc)
+                @foreach ($whyCardsList as $whyCard)
                     <div class="about-why-card">
                         <div class="about-why-icon">
-                            @if (!empty($wc['icon_image']))
-                                <img src="{{ Str::startsWith($wc['icon_image'], ['http://', 'https://']) ? $wc['icon_image'] : asset('storage/' . $wc['icon_image']) }}"
-                                    alt="{{ $wc['title'] ?? '' }}">
+                            @if (!empty($whyCard['icon_image']))
+                                <img src="{{ asset('storage/' . $whyCard['icon_image']) }}"
+                                    alt="{{ $whyCard['title'] ?? '' }}">
                             @else
-                                <i class="fa-solid {{ $wc['icon'] ?? 'fa-star' }}"></i>
+                                <i class="fa-solid {{ $whyCard['icon'] ?? 'fa-star' }}"></i>
                             @endif
                         </div>
-                        <h4>{{ $wc['title'] ?? '' }}</h4>
-                        <p>{{ $wc['text'] ?? '' }}</p>
+                        <h4>{{ $whyCard['title'] ?? '' }}</h4>
+                        <p>{{ $whyCard['text'] ?? '' }}</p>
                     </div>
                 @endforeach
             </div>
@@ -1041,15 +1042,14 @@
     <section class="section" style="padding-top: 0;">
         <div class="about-container">
             <div class="about-cta-box">
-                <h2>{{ __t('about_page.closing_heading', 'Growing Together with Excellence') }}</h2>
-                <p>{{ __t('about_page.closing_text', 'At TexEurop, we look forward to building meaningful partnerships and creating a better future through quality, innovation, sustainability, and dedication.') }}
-                </p>
+                <h2>{{ $closingCta['heading'] ?? __t('about_page.closing_heading', 'Growing Together with Excellence') }}</h2>
+                <p>{{ $closingCta['text'] ?? __t('about_page.closing_text', 'At TexEurop, we look forward to building meaningful partnerships and creating a better future through quality, innovation, sustainability, and dedication.') }}</p>
                 <div class="about-cta-actions">
-                    <a href="{{ url('/contact') }}" class="btn btn-primary btn-lg">
-                        <i class="fa-solid fa-paper-plane"></i> {{ __t('nav.get_quote', 'Get a Quote') }}
+                    <a href="{{ url(!empty($closingCta['cta_button_link']) ? $closingCta['cta_button_link'] : '/contact') }}" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-paper-plane"></i> {{ !empty($closingCta['cta_button_text']) ? $closingCta['cta_button_text'] : __t('nav.get_quote', 'Get a Quote') }}
                     </a>
-                    <a href="{{ url('/catalog') }}" class="btn btn-outline-light btn-lg">
-                        <i class="fa-solid fa-shirt"></i> {{ __t('about_page.view_catalog', 'View Product Catalog') }}
+                    <a href="{{ url(!empty($closingCta['view_catalog_link']) ? $closingCta['view_catalog_link'] : '/catalog') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fa-solid fa-shirt"></i> {{ !empty($closingCta['view_catalog_text']) ? $closingCta['view_catalog_text'] : __t('about_page.view_catalog', 'View Product Catalog') }}
                     </a>
                 </div>
             </div>
