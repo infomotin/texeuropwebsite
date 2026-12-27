@@ -446,30 +446,6 @@
             flex: 1;
         }
 
-        .about-commit-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radius-lg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: #fff;
-            margin-bottom: 16px;
-        }
-
-        .about-commit-card:nth-child(1) .about-commit-icon {
-            background: linear-gradient(135deg, #f97316, #f59e0b);
-        }
-
-        .about-commit-card:nth-child(2) .about-commit-icon {
-            background: linear-gradient(135deg, #06b6d4, #0891b2);
-        }
-
-        .about-commit-card:nth-child(3) .about-commit-icon {
-            background: linear-gradient(135deg, #22c55e, #16a34a);
-        }
-
         .about-commit-body h3 {
             font-size: 18px;
             font-weight: 700;
@@ -948,7 +924,6 @@
                             onerror="this.style.display='none'">
                     </div>
                     <div class="about-commit-body">
-                        <div class="about-commit-icon"><i class="fa-solid fa-shield-halved"></i></div>
                         <h3>{{ __t('about_page.compliance_heading', 'Compliance') }}</h3>
                         <p>{{ __t('about_page.compliance_text', 'Our factory maintains full compliance with international laws, Human Rights, Social Compliance, Technical Compliance, C-TPAT, Labor Law and other rules and instructions from concerned authorities.') }}
                         </p>
@@ -963,7 +938,6 @@
                             onerror="this.style.display='none'">
                     </div>
                     <div class="about-commit-body">
-                        <div class="about-commit-icon"><i class="fa-solid fa-people-group"></i></div>
                         <h3>{{ __t('about_page.employee_heading', 'Employee & Social Commitment') }}</h3>
                         <p>{{ __t('about_page.employee_text', 'As an organisation, our strength is focused on our employees and the development of their skills, enabling us to offer the best products and services to our customers. Through sponsorship, we also support local, regional and national sports and charity activities.') }}
                         </p>
@@ -978,7 +952,6 @@
                             onerror="this.style.display='none'">
                     </div>
                     <div class="about-commit-body">
-                        <div class="about-commit-icon"><i class="fa-solid fa-leaf"></i></div>
                         <h3>{{ __t('about_page.sustainable_heading', 'Sustainable Development') }}</h3>
                         <p>{{ __t('about_page.sustainable_text', 'Since the beginning, we have always strived to provide the best quality products to our customers that are sourced and manufactured ethically. We continuously work towards reducing plastic consumption and improving sustainability. Our facilities maintain OEKO-TEX and other compliance standards, with a focus on energy conservation, waste management and a safe working environment.') }}
                         </p>

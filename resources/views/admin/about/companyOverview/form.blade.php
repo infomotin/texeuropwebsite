@@ -425,59 +425,62 @@
 
                     @php
                         $cCards = old('cards.commitment', $commitmentCards->toArray());
-                        $cDefaults = [
-                            ['title' => 'Compliance', 'icon' => 'fa-shield-halved', 'text' => '', 'image' => ''],
-                            [
-                                'title' => 'Employee & Social Commitment',
-                                'icon' => 'fa-people-group',
-                                'text' => '',
-                                'image' => '',
-                            ],
-                            ['title' => 'Sustainable Development', 'icon' => 'fa-leaf', 'text' => '', 'image' => ''],
-                        ];
                         if (empty($cCards)) {
-                            $cCards = $cDefaults;
+                            $cCards = [['title' => '', 'text' => '', 'image' => '']];
                         }
                     @endphp
 
-                    @foreach ($cCards as $i => $c)
-                        <div class="ab-subcard">
-                            <div class="ab-subcard-title"><i
-                                    class="fa-solid {{ $c['icon'] ?? ($cDefaults[$i]['icon'] ?? 'fa-star') }}"></i>
-                                Commitment Card {{ $i + 1 }}</div>
-                            <div class="ab-grid-2">
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
+                        <button type="button" class="ab-icon-btn ab-btn-add" onclick="addCommitmentCard()"
+                            title="Add More"
+                            style="width: auto; height: 28px; padding: 0 10px; font-size: 11px; gap: 5px;">
+                            <i class="fa-solid fa-plus"></i> Add More Card
+                        </button>
+                    </div>
+
+                    <div id="commitment-cards-repeater">
+                        @foreach ($cCards as $i => $c)
+                            <div class="ab-subcard ab-commitment-row">
+                                <div class="ab-subcard-title" style="justify-content: space-between;">
+                                    <span class="ab-commitment-title">Commitment Card {{ $i + 1 }}</span>
+                                    <div style="display: flex; gap: 6px;">
+                                        <button type="button" class="ab-icon-btn ab-btn-add" onclick="addCommitmentCard(this)"
+                                            title="Add card" style="width: 26px; height: 26px; font-size: 11px;">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                        <button type="button" class="ab-icon-btn ab-btn-remove" onclick="removeCommitmentCard(this)"
+                                            title="Remove card" style="width: 26px; height: 26px; font-size: 11px;">
+                                            <i class="fa-solid fa-minus"></i>
+                                        </button>
+                                    </div>
+                                </div>
                                 <div class="form-group">
                                     <label class="form-label">Card Title</label>
                                     <input type="text" name="cards[commitment][{{ $i }}][title]"
                                         class="form-control" value="{{ $c['title'] ?? '' }}"
-                                        placeholder="{{ $cDefaults[$i]['title'] ?? '' }}">
+                                        placeholder="Enter card title...">
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">Icon (FontAwesome class)</label>
-                                    <input type="text" name="cards[commitment][{{ $i }}][icon]"
-                                        class="form-control" value="{{ $c['icon'] ?? ($cDefaults[$i]['icon'] ?? '') }}"
-                                        placeholder="fa-shield-halved">
+                                    <label class="form-label">Description</label>
+                                    <textarea name="cards[commitment][{{ $i }}][text]" class="form-control" rows="3"
+                                        placeholder="Enter description...">{{ $c['text'] ?? '' }}</textarea>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label">Card Image</label>
+                                    @if (!empty($c['image']))
+                                        <div style="margin-bottom: 8px;">
+                                            <img src="{{ asset('storage/' . $c['image']) }}" alt="Preview"
+                                                style="max-height: 70px; border-radius: 6px;">
+                                        </div>
+                                    @endif
+                                    <input type="file" name="cards[commitment][{{ $i }}][image]"
+                                        class="form-control" accept="image/*">
+                                    <input type="hidden" name="cards[commitment][{{ $i }}][existing_image]"
+                                        value="{{ $c['image'] ?? '' }}">
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <label class="form-label">Description</label>
-                                <textarea name="cards[commitment][{{ $i }}][text]" class="form-control" rows="3">{{ $c['text'] ?? '' }}</textarea>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 0;">
-                                <label class="form-label">Card Image</label>
-                                @if (!empty($c['image']))
-                                    <div style="margin-bottom: 8px;">
-                                        <img src="{{ asset('storage/' . $c['image']) }}" alt="Preview"
-                                            style="max-height: 70px; border-radius: 6px;">
-                                    </div>
-                                @endif
-                                <input type="file" name="cards[commitment][{{ $i }}][image]"
-                                    class="form-control" accept="image/*">
-                                <input type="hidden" name="cards[commitment][{{ $i }}][existing_image]"
-                                    value="{{ $c['image'] ?? '' }}">
-                            </div>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
                 </div>
             </div>
 
@@ -795,6 +798,72 @@
             }
             btn.closest('.ab-stat-row').remove();
             reindexStats();
+        }
+
+        function reindexCommitmentCards() {
+            var rows = document.querySelectorAll('#commitment-cards-repeater .ab-commitment-row');
+            rows.forEach(function(row, idx) {
+                row.querySelector('.ab-commitment-title').textContent = 'Commitment Card ' + (idx + 1);
+                var titleInput = row.querySelector('input[type="text"]');
+                var textArea = row.querySelector('textarea');
+                var fileInput = row.querySelector('input[type="file"]');
+                var hiddenInput = row.querySelector('input[type="hidden"]');
+                if (titleInput) titleInput.name = 'cards[commitment][' + idx + '][title]';
+                if (textArea) textArea.name = 'cards[commitment][' + idx + '][text]';
+                if (fileInput) fileInput.name = 'cards[commitment][' + idx + '][image]';
+                if (hiddenInput) hiddenInput.name = 'cards[commitment][' + idx + '][existing_image]';
+            });
+        }
+
+        function addCommitmentCard(btn) {
+            var container = document.getElementById('commitment-cards-repeater');
+            var card = document.createElement('div');
+            card.className = 'ab-subcard ab-commitment-row';
+            card.innerHTML =
+                '<div class="ab-subcard-title" style="justify-content: space-between;">' +
+                    '<span class="ab-commitment-title">Commitment Card</span>' +
+                    '<div style="display: flex; gap: 6px;">' +
+                        '<button type="button" class="ab-icon-btn ab-btn-add" onclick="addCommitmentCard(this)" title="Add card" style="width: 26px; height: 26px; font-size: 11px;">' +
+                            '<i class="fa-solid fa-plus"></i>' +
+                        '</button>' +
+                        '<button type="button" class="ab-icon-btn ab-btn-remove" onclick="removeCommitmentCard(this)" title="Remove card" style="width: 26px; height: 26px; font-size: 11px;">' +
+                            '<i class="fa-solid fa-minus"></i>' +
+                        '</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="form-group">' +
+                    '<label class="form-label">Card Title</label>' +
+                    '<input type="text" class="form-control" placeholder="Enter card title...">' +
+                '</div>' +
+                '<div class="form-group">' +
+                    '<label class="form-label">Description</label>' +
+                    '<textarea class="form-control" rows="3" placeholder="Enter description..."></textarea>' +
+                '</div>' +
+                '<div class="form-group" style="margin-bottom: 0;">' +
+                    '<label class="form-label">Card Image</label>' +
+                    '<input type="file" class="form-control" accept="image/*">' +
+                    '<input type="hidden" value="">' +
+                '</div>';
+
+            if (btn) {
+                btn.closest('.ab-commitment-row').insertAdjacentElement('afterend', card);
+            } else {
+                container.appendChild(card);
+            }
+            reindexCommitmentCards();
+            var firstInput = card.querySelector('input[type="text"]');
+            if (firstInput) firstInput.focus();
+        }
+
+        function removeCommitmentCard(btn) {
+            var rows = document.querySelectorAll('#commitment-cards-repeater .ab-commitment-row');
+            if (rows.length <= 1) {
+                rows[0].querySelectorAll('input[type="text"], textarea, input[type="file"], input[type="hidden"]').forEach(function(el) { el.value = ''; });
+                rows[0].querySelector('input[type="text"]').focus();
+                return;
+            }
+            btn.closest('.ab-commitment-row').remove();
+            reindexCommitmentCards();
         }
     </script>
 @endsection
