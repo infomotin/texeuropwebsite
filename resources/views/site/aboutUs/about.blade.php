@@ -159,8 +159,8 @@
             width: 100%;
             height: 400px;
             overflow: hidden;
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 2%, black 98%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 2%, black 98%, transparent 100%);
         }
 
         .infinite-spiral {
@@ -188,8 +188,8 @@
             height: 205px;
             border-radius: 16px;
             overflow: hidden;
-            border: 2px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
             background: var(--light-bg);
             will-change: transform, opacity, filter;
             transform-origin: center center;
@@ -1015,14 +1015,14 @@
                     // Scale larger in front, smaller in back
                     const scale = 0.68 + depth * 0.52;
 
-                    // Smooth fade-in at top and fade-out at bottom
+                    // Subtle edge fade only right at top and bottom edges
                     let edgeFade = 1;
-                    if (t < 0.14) edgeFade = t / 0.14;
-                    else if (t > 0.86) edgeFade = (1 - t) / 0.14;
-                    const opacity = Math.max(0, Math.min(1, edgeFade * (0.45 + depth * 0.55)));
+                    if (t < 0.04) edgeFade = t / 0.04;
+                    else if (t > 0.96) edgeFade = (1 - t) / 0.04;
+                    const opacity = Math.max(0, Math.min(1, edgeFade * (0.78 + depth * 0.22)));
 
-                    // Depth-of-field blur (crisp in front, soft blur in back)
-                    const blurPx = (1 - depth) * 3.2;
+                    // Light depth-of-field blur (crisp in front, gentle blur in back)
+                    const blurPx = (1 - depth) * 1.6;
                     const zIndex = Math.round(depth * 100);
 
                     const el = items[i];
