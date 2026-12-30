@@ -199,19 +199,19 @@
                 <div class="ab-card-body">
                     <div class="ab-grid-2">
                         <div class="form-group">
-                            <label class="form-label" for="section_heading">Eyebrow Label</label>
+                            <label class="form-label" for="section_heading">Eyebrow Label <span style="color: var(--danger);">*</span></label>
                             <input type="text" id="section_heading" name="section_heading" class="form-control"
                                 value="{{ old('section_heading', $overview['section_heading'] ?? '') }}"
-                                placeholder="Who We Are">
+                                placeholder="Who We Are" required>
                             @error('section_heading')
                                 <div class="ab-error">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="who_heading">Main Heading</label>
+                            <label class="form-label" for="who_heading">Main Heading <span style="color: var(--danger);">*</span></label>
                             <input type="text" id="who_heading" name="who_heading" class="form-control"
                                 value="{{ old('who_heading', $overview['who_heading'] ?? '') }}"
-                                placeholder="Welcome to TexEurop">
+                                placeholder="Welcome to TexEurop" required>
                             @error('who_heading')
                                 <div class="ab-error">{{ $message }}</div>
                             @enderror
@@ -394,16 +394,22 @@
                 <div class="ab-card-body">
                     <div class="ab-grid-2">
                         <div class="form-group">
-                            <label class="form-label" for="commitment_label">Section Label</label>
+                            <label class="form-label" for="commitment_label">Section Label <span class="ab-commitment-req" style="color: var(--danger); display: none;">*</span></label>
                             <input type="text" id="commitment_label" name="commitment_label" class="form-control"
                                 value="{{ old('commitment_label', $commitments['label'] ?? '') }}"
                                 placeholder="Our Standards">
+                            @error('commitment_label')
+                                <div class="ab-error">{{ $message }}</div>
+                            @enderror
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="commitment_heading">Section Heading</label>
+                            <label class="form-label" for="commitment_heading">Section Heading <span class="ab-commitment-req" style="color: var(--danger); display: none;">*</span></label>
                             <input type="text" id="commitment_heading" name="commitment_heading" class="form-control"
                                 value="{{ old('commitment_heading', $commitments['heading'] ?? '') }}"
                                 placeholder="Our Core Commitments">
+                            @error('commitment_heading')
+                                <div class="ab-error">{{ $message }}</div>
+                            @enderror
                         </div>
                     </div>
                     <div class="form-group">
@@ -528,15 +534,21 @@
                 <div class="ab-card-body">
                     <div class="ab-grid-2">
                         <div class="form-group">
-                            <label class="form-label" for="why_label">Section Label</label>
+                            <label class="form-label" for="why_label">Section Label <span class="ab-why-req" style="color: var(--danger); display: none;">*</span></label>
                             <input type="text" id="why_label" name="why_label" class="form-control"
                                 value="{{ old('why_label', $whyChooseUs['label'] ?? '') }}" placeholder="Our Strengths">
+                            @error('why_label')
+                                <div class="ab-error">{{ $message }}</div>
+                            @enderror
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="why_heading">Section Heading</label>
+                            <label class="form-label" for="why_heading">Section Heading <span class="ab-why-req" style="color: var(--danger); display: none;">*</span></label>
                             <input type="text" id="why_heading" name="why_heading" class="form-control"
                                 value="{{ old('why_heading', $whyChooseUs['heading'] ?? '') }}"
                                 placeholder="Why Choose TexEurop">
+                            @error('why_heading')
+                                <div class="ab-error">{{ $message }}</div>
+                            @enderror
                         </div>
                     </div>
                     <div class="form-group">
@@ -607,10 +619,13 @@
                 </div>
                 <div class="ab-card-body">
                     <div class="form-group">
-                        <label class="form-label" for="closing_heading">Heading</label>
+                        <label class="form-label" for="closing_heading">Heading <span class="ab-cta-req" style="color: var(--danger); display: none;">*</span></label>
                         <input type="text" id="closing_heading" name="closing_heading" class="form-control"
                             value="{{ old('closing_heading', $closingCta['heading'] ?? '') }}"
                             placeholder="Growing Together with Excellence">
+                        @error('closing_heading')
+                            <div class="ab-error">{{ $message }}</div>
+                        @enderror
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="closing_text">Description</label>
@@ -962,5 +977,95 @@
                 img.style.display = 'none';
             }
         }
+
+        function syncCommitmentHeaderRequired() {
+            var rows = document.querySelectorAll('#commitment-cards-repeater .ab-commitment-row');
+            var hasData = false;
+            rows.forEach(function(row) {
+                var title = row.querySelector('input[type="text"]');
+                var text = row.querySelector('textarea');
+                var file = row.querySelector('input[type="file"]');
+                var existing = row.querySelector('input[type="hidden"]');
+                if (
+                    (title && title.value.trim() !== '') ||
+                    (text && text.value.trim() !== '') ||
+                    (file && file.files && file.files.length > 0) ||
+                    (existing && existing.value.trim() !== '')
+                ) {
+                    hasData = true;
+                }
+            });
+
+            var labelInput = document.getElementById('commitment_label');
+            var headingInput = document.getElementById('commitment_heading');
+            if (labelInput) labelInput.required = hasData;
+            if (headingInput) headingInput.required = hasData;
+            document.querySelectorAll('.ab-commitment-req').forEach(function(star) {
+                star.style.display = hasData ? 'inline' : 'none';
+            });
+        }
+
+        function syncWhyHeaderRequired() {
+            var rows = document.querySelectorAll('#why-cards-repeater .ab-why-row');
+            var hasData = false;
+            rows.forEach(function(row) {
+                var title = row.querySelector('input[type="text"]');
+                var text = row.querySelector('textarea');
+                var file = row.querySelector('input[type="file"]');
+                var existing = row.querySelector('input[type="hidden"]');
+                if (
+                    (title && title.value.trim() !== '') ||
+                    (text && text.value.trim() !== '') ||
+                    (file && file.files && file.files.length > 0) ||
+                    (existing && existing.value.trim() !== '')
+                ) {
+                    hasData = true;
+                }
+            });
+
+            var labelInput = document.getElementById('why_label');
+            var headingInput = document.getElementById('why_heading');
+            if (labelInput) labelInput.required = hasData;
+            if (headingInput) headingInput.required = hasData;
+            document.querySelectorAll('.ab-why-req').forEach(function(star) {
+                star.style.display = hasData ? 'inline' : 'none';
+            });
+        }
+
+        function syncCtaHeadingRequired() {
+            var ids = ['cta_button_text', 'cta_button_link', 'view_catalog_text', 'view_catalog_link'];
+            var hasData = ids.some(function(id) {
+                var el = document.getElementById(id);
+                return el && el.value.trim() !== '';
+            });
+
+            var headingInput = document.getElementById('closing_heading');
+            if (headingInput) headingInput.required = hasData;
+            document.querySelectorAll('.ab-cta-req').forEach(function(star) {
+                star.style.display = hasData ? 'inline' : 'none';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var commitmentContainer = document.getElementById('commitment-cards-repeater');
+            if (commitmentContainer) {
+                commitmentContainer.addEventListener('input', syncCommitmentHeaderRequired);
+                commitmentContainer.addEventListener('change', syncCommitmentHeaderRequired);
+                syncCommitmentHeaderRequired();
+            }
+
+            var whyContainer = document.getElementById('why-cards-repeater');
+            if (whyContainer) {
+                whyContainer.addEventListener('input', syncWhyHeaderRequired);
+                whyContainer.addEventListener('change', syncWhyHeaderRequired);
+                syncWhyHeaderRequired();
+            }
+
+            ['cta_button_text', 'cta_button_link', 'view_catalog_text', 'view_catalog_link'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) el.addEventListener('input', syncCtaHeadingRequired);
+            });
+            syncCtaHeadingRequired();
+        });
     </script>
 @endsection

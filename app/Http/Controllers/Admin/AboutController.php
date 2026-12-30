@@ -25,9 +25,36 @@ class AboutController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'section_heading' => 'nullable|string|max:255',
-            'who_heading' => 'nullable|string|max:255',
+        $this->validateAboutRequest($request);
+
+        About::create($this->buildSectionData($request));
+
+        return redirect()->route('admin.about.index')
+            ->with('success', 'About page content saved successfully.');
+    }
+
+    public function edit($id)
+    {
+        $record = About::findOrFail($id);
+        return view('admin.about.companyOverview.form', compact('record'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $this->validateAboutRequest($request);
+
+        $record = About::findOrFail($id);
+        $record->update($this->buildSectionData($request));
+
+        return redirect()->route('admin.about.index')
+            ->with('success', 'About page content updated successfully.');
+    }
+
+    private function validateAboutRequest(Request $request): void
+    {
+        $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
+            'section_heading' => 'required|string|max:255',
+            'who_heading' => 'required|string|max:255',
             'who_text_1' => 'nullable|string',
             'who_text_2' => 'nullable|string',
             'highlights' => 'nullable|array',
@@ -61,27 +88,76 @@ class AboutController extends Controller
             'cta_button_link' => 'nullable|string|max:255',
             'view_catalog_text' => 'nullable|string|max:100',
             'view_catalog_link' => 'nullable|string|max:255',
+        ], [], [
+            'section_heading' => 'Eyebrow Label',
+            'who_heading' => 'Main Heading',
+            'commitment_label' => 'Commitment Section Label',
+            'commitment_heading' => 'Commitment Section Heading',
+            'why_label' => 'Why Choose Us Section Label',
+            'why_heading' => 'Why Choose Us Section Heading',
+            'closing_heading' => 'Closing CTA Heading',
         ]);
 
-        About::create($this->buildSectionData($request));
+        $validator->after(function ($validator) use ($request) {
+            // 3. Core Commitments conditional validation
+            $hasCommitmentCardData = false;
+            foreach ($request->input('cards.commitment', []) as $i => $card) {
+                if (
+                    trim($card['title'] ?? '') !== '' ||
+                    trim($card['text'] ?? '') !== '' ||
+                    !empty($card['existing_image']) ||
+                    $request->hasFile("cards.commitment.{$i}.image")
+                ) {
+                    $hasCommitmentCardData = true;
+                    break;
+                }
+            }
 
-        return redirect()->route('admin.about.index')
-            ->with('success', 'About page content saved successfully.');
-    }
+            if ($hasCommitmentCardData) {
+                if (trim($request->input('commitment_label', '')) === '') {
+                    $validator->errors()->add('commitment_label', 'Section Label is required when Commitment Card data is provided.');
+                }
+                if (trim($request->input('commitment_heading', '')) === '') {
+                    $validator->errors()->add('commitment_heading', 'Section Heading is required when Commitment Card data is provided.');
+                }
+            }
 
-    public function edit($id)
-    {
-        $record = About::findOrFail($id);
-        return view('admin.about.companyOverview.form', compact('record'));
-    }
+            // 5. Why Choose Us conditional validation
+            $hasWhyCardData = false;
+            foreach ($request->input('cards.why', []) as $i => $card) {
+                if (
+                    trim($card['title'] ?? '') !== '' ||
+                    trim($card['text'] ?? '') !== '' ||
+                    !empty($card['existing_icon_image']) ||
+                    $request->hasFile("cards.why.{$i}.icon_image")
+                ) {
+                    $hasWhyCardData = true;
+                    break;
+                }
+            }
 
-    public function update(Request $request, $id)
-    {
-        $record = About::findOrFail($id);
-        $record->update($this->buildSectionData($request));
+            if ($hasWhyCardData) {
+                if (trim($request->input('why_label', '')) === '') {
+                    $validator->errors()->add('why_label', 'Section Label is required when Why Choose Us Card data is provided.');
+                }
+                if (trim($request->input('why_heading', '')) === '') {
+                    $validator->errors()->add('why_heading', 'Section Heading is required when Why Choose Us Card data is provided.');
+                }
+            }
 
-        return redirect()->route('admin.about.index')
-            ->with('success', 'About page content updated successfully.');
+            // 6. Closing CTA Banner conditional validation
+            $hasCtaButtonData =
+                trim($request->input('cta_button_text', '')) !== '' ||
+                trim($request->input('cta_button_link', '')) !== '' ||
+                trim($request->input('view_catalog_text', '')) !== '' ||
+                trim($request->input('view_catalog_link', '')) !== '';
+
+            if ($hasCtaButtonData && trim($request->input('closing_heading', '')) === '') {
+                $validator->errors()->add('closing_heading', 'Heading is required when CTA button data is provided.');
+            }
+        });
+
+        $validator->validate();
     }
 
     public function toggleStatus($id)
