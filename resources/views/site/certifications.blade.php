@@ -4,222 +4,616 @@
 
 @section('styles')
 <style>
-    .page-hero-custom {
-        position: relative; min-height: 400px;
-        background: linear-gradient(135deg, #0C2340 0%, #1B6B6D 100%);
-        display: flex; align-items: center; overflow: hidden;
+    .cert-container {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 24px;
     }
-    .page-hero-custom::before {
-        content: ''; position: absolute; top: -30%; right: -10%;
-        width: 500px; height: 500px;
-        background: radial-gradient(circle, rgba(200,151,62,0.08) 0%, transparent 70%);
-        border-radius: 50%;
-    }
-    .page-hero-custom .hero-inner {
-        position: relative; z-index: 2; max-width: 1200px;
-        margin: 0 auto; padding: 80px 24px; width: 100%;
-    }
-    .page-hero-custom h1 { font-size: 44px; font-weight: 800; color: #fff; margin-bottom: 12px; }
-    .page-hero-custom h1 .highlight { color: var(--accent); }
-    .page-hero-custom p { font-size: 17px; color: rgba(255,255,255,0.7); max-width: 600px; line-height: 1.7; }
-    .page-hero-custom .breadcrumb { margin-top: 20px; font-size: 13px; color: rgba(255,255,255,0.45); }
-    .page-hero-custom .breadcrumb a { color: rgba(255,255,255,0.65); }
-    .page-hero-custom .breadcrumb a:hover { color: var(--accent); }
 
-    .cert-showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    /* ===== Trust Stats Strip ===== */
+    .cert-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+    .cert-stat-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 26px 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        transition: var(--transition);
+    }
+    .cert-stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        opacity: 0;
+        transition: var(--transition);
+    }
+    .cert-stat-card:nth-child(1)::before { background: linear-gradient(90deg, #f97316, #f59e0b); }
+    .cert-stat-card:nth-child(2)::before { background: linear-gradient(90deg, #06b6d4, #0891b2); }
+    .cert-stat-card:nth-child(3)::before { background: linear-gradient(90deg, #8b5cf6, #7c3aed); }
+    .cert-stat-card:nth-child(4)::before { background: linear-gradient(90deg, #22c55e, #84cc16); }
+    .cert-stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+        border-color: transparent;
+    }
+    .cert-stat-card:hover::before { opacity: 1; }
+    .cert-stat-num {
+        font-family: 'Playfair Display', serif;
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--primary);
+        line-height: 1.1;
+        margin-bottom: 6px;
+    }
+    .cert-stat-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+    }
+
+    /* ===== Certifications Showcase Cards (5 per row, Auto-Slider > 5) ===== */
+    .cert-showcase {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 18px;
+    }
+    .cert-slider-wrap {
+        position: relative;
+    }
+    .cert-slider-viewport {
+        overflow: hidden;
+        width: 100%;
+        padding: 6px 0;
+    }
+    .cert-slider-track {
+        display: flex;
+        align-items: stretch;
+        gap: 18px;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+    }
+    .cert-slider-track .cert-card {
+        flex: 0 0 calc((100% - 72px) / 5);
+        min-width: 0;
+        height: 410px;
+    }
+    .cert-slider-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: var(--white);
+        color: var(--primary);
+        box-shadow: var(--shadow-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 5;
+        font-size: 13px;
+        transition: var(--transition-fast);
+    }
+    .cert-slider-nav:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+    }
+    .cert-slider-nav.prev { left: -16px; }
+    .cert-slider-nav.next { right: -16px; }
+    body.dark-mode .cert-slider-nav {
+        background: var(--dark-alt);
+        color: #fff;
+    }
     .cert-card {
-        background: var(--white); border: 1px solid var(--border);
-        border-radius: var(--radius-lg); padding: 36px 28px;
-        text-align: center; transition: var(--transition);
-        position: relative; overflow: hidden;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 30px 22px 24px;
+        text-align: center;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
     }
     .cert-card::before {
-        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-        background: linear-gradient(90deg, var(--accent), var(--teal));
-        opacity: 0; transition: var(--transition);
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
     }
-    .cert-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .cert-card:nth-child(4n+1)::before { background: linear-gradient(90deg, #f97316, #f59e0b); }
+    .cert-card:nth-child(4n+2)::before { background: linear-gradient(90deg, #06b6d4, #0891b2); }
+    .cert-card:nth-child(4n+3)::before { background: linear-gradient(90deg, #8b5cf6, #7c3aed); }
+    .cert-card:nth-child(4n+4)::before { background: linear-gradient(90deg, #22c55e, #16a34a); }
+    .cert-card:hover {
+        border-color: transparent;
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-6px);
+    }
     .cert-card:hover::before { opacity: 1; }
-    .cert-card-logo { height: 60px; object-fit: contain; margin: 0 auto 16px; }
+
+    .cert-card-media {
+        width: 100%;
+        height: 145px;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+    .cert-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
     .cert-card-icon {
-        width: 72px; height: 72px; border-radius: 18px;
-        display: flex; align-items: center; justify-content: center;
-        margin: 0 auto 16px; font-size: 28px; color: #fff;
-        background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+        width: 70px;
+        height: 70px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 18px;
+        font-size: 26px;
+        color: #fff;
     }
-    .cert-card h3 { font-family: 'DM Sans', sans-serif; font-size: 18px; margin-bottom: 8px; }
-    .cert-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
-    .cert-card a { font-size: 13px; color: var(--accent); font-weight: 600; }
+    .cert-card:nth-child(4n+1) .cert-card-icon { background: linear-gradient(135deg, #f97316, #f59e0b); box-shadow: 0 8px 20px rgba(249,115,22,0.28); }
+    .cert-card:nth-child(4n+2) .cert-card-icon { background: linear-gradient(135deg, #06b6d4, #0891b2); box-shadow: 0 8px 20px rgba(6,182,212,0.28); }
+    .cert-card:nth-child(4n+3) .cert-card-icon { background: linear-gradient(135deg, #8b5cf6, #f43f5e); box-shadow: 0 8px 20px rgba(139,92,246,0.28); }
+    .cert-card:nth-child(4n+4) .cert-card-icon { background: linear-gradient(135deg, #22c55e, #84cc16); box-shadow: 0 8px 20px rgba(34,197,94,0.28); }
 
-    .compliance-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .cert-card h3 {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 0 0 10px;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 44px;
+    }
+    .cert-card p {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.65;
+        margin: 0 0 16px;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .cert-card-actions {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+    }
+    .cert-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent);
+        text-decoration: none;
+        transition: var(--transition-fast);
+    }
+    .cert-link:hover {
+        color: var(--accent-hover);
+        transform: translateX(2px);
+    }
+    .cert-link-verify {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-decoration: none;
+        padding: 4px 10px;
+        border-radius: var(--radius-full);
+        background: var(--light-bg);
+        border: 1px solid var(--border);
+        transition: var(--transition-fast);
+    }
+    .cert-link-verify:hover {
+        color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    /* ===== Compliance Framework Cards ===== */
+    .compliance-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+    }
     .compliance-card {
-        display: flex; gap: 20px; padding: 28px;
-        background: var(--white); border: 1px solid var(--border);
-        border-radius: var(--radius-lg); transition: var(--transition);
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 28px 24px;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
     }
-    .compliance-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); }
+    .compliance-card:hover {
+        border-color: var(--accent);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-4px);
+    }
     .compliance-icon {
-        width: 52px; height: 52px; min-width: 52px; border-radius: 14px;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 20px; color: #fff;
-        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: #fff;
     }
-    .compliance-card h3 { font-size: 16px; margin-bottom: 6px; }
-    .compliance-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .compliance-card:nth-child(1) .compliance-icon { background: linear-gradient(135deg, #f97316, #f59e0b); box-shadow: 0 6px 16px rgba(249,115,22,0.25); }
+    .compliance-card:nth-child(2) .compliance-icon { background: linear-gradient(135deg, #f43f5e, #e11d48); box-shadow: 0 6px 16px rgba(244,63,94,0.25); }
+    .compliance-card:nth-child(3) .compliance-icon { background: linear-gradient(135deg, #06b6d4, #0891b2); box-shadow: 0 6px 16px rgba(6,182,212,0.25); }
+    .compliance-card:nth-child(4) .compliance-icon { background: linear-gradient(135deg, #8b5cf6, #7c3aed); box-shadow: 0 6px 16px rgba(139,92,246,0.25); }
+    .compliance-card:nth-child(5) .compliance-icon { background: linear-gradient(135deg, #0ea5e9, #2563eb); box-shadow: 0 6px 16px rgba(14,165,233,0.25); }
+    .compliance-card:nth-child(6) .compliance-icon { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 6px 16px rgba(34,197,94,0.25); }
+    .compliance-card h3 {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 0 0 6px;
+    }
+    .compliance-card p {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin: 0;
+    }
 
-    .audit-timeline { position: relative; padding-left: 30px; }
-    .audit-timeline::before {
-        content: ''; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px;
-        background: linear-gradient(to bottom, var(--accent), var(--teal));
+    /* ===== Closing CTA Box (matches about.blade.php) ===== */
+    .cert-cta-box {
+        position: relative;
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0f172a 100%);
+        border-radius: var(--radius-2xl);
+        padding: 56px 32px;
+        text-align: center;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
     }
-    .audit-item { position: relative; margin-bottom: 30px; padding-left: 24px; }
-    .audit-item::before {
-        content: ''; position: absolute; left: -24px; top: 4px; width: 10px; height: 10px;
-        background: var(--accent); border-radius: 50%; border: 2px solid var(--white);
-        box-shadow: 0 0 0 3px rgba(200,151,62,0.2);
+    .cert-cta-box::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(circle, rgba(249,115,22,0.14) 0%, transparent 70%);
+        border-radius: 50%;
     }
-    .audit-item h4 { font-family: 'DM Sans', sans-serif; font-size: 15px; margin-bottom: 4px; }
-    .audit-item p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .cert-cta-box::after {
+        content: '';
+        position: absolute;
+        bottom: -40%;
+        left: -10%;
+        width: 340px;
+        height: 340px;
+        background: radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+    .cert-cta-box h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 34px;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 14px;
+        position: relative;
+        z-index: 2;
+    }
+    .cert-cta-box p {
+        font-size: 15px;
+        color: rgba(255,255,255,0.78);
+        line-height: 1.8;
+        max-width: 620px;
+        margin: 0 auto 28px;
+        position: relative;
+        z-index: 2;
+    }
+    .cert-cta-actions {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 2;
+    }
 
-    @media (max-width: 768px) {
-        .page-hero-custom h1 { font-size: 30px; }
+    body.dark-mode .cert-card,
+    body.dark-mode .compliance-card,
+    body.dark-mode .cert-stat-card {
+        background: var(--dark-alt);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+        .cert-stats-grid { grid-template-columns: repeat(2, 1fr); }
+        .cert-showcase { grid-template-columns: repeat(3, 1fr); }
+        .cert-slider-track .cert-card { flex: 0 0 calc((100% - 36px) / 3); }
+        .cert-slider-nav.prev { left: 6px; }
+        .cert-slider-nav.next { right: 6px; }
+        .compliance-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+        .cert-stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+        .cert-showcase { grid-template-columns: 1fr; }
+        .cert-slider-track .cert-card { flex: 0 0 100%; }
         .compliance-grid { grid-template-columns: 1fr; }
+        .cert-cta-box { padding: 40px 20px; }
+        .cert-cta-box h2 { font-size: 26px; }
     }
 </style>
 @endsection
 
 @section('content')
-<div class="page-hero-custom">
-    <div class="hero-inner">
-        <div class="breadcrumb"><a href="/">{{ __t('breadcrumb.home', 'Home') }}</a> <span>/</span> <span>{{ __t('certifications_page.breadcrumb_certifications', 'Certifications') }}</span></div>
-        <h1>{!! __t('certifications_page.title_html', 'Certifications <span class="highlight">& Compliance</span>') !!}</h1>
-        <p>{{ __t('certifications_page.subtitle', 'Internationally recognized standards validating our commitment to quality, safety, and ethical manufacturing.') }}</p>
-    </div>
-</div>
 
-@if($certifications->count())
-<section class="section">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-label">{{ __t('certifications_page.our_certifications', 'Our Certifications') }}</div>
-            <h2 class="section-title">{{ __t('certifications_page.verified_accredited', 'Verified & Accredited') }}</h2>
-            <p class="section-subtitle">{{ __t('certifications_page.every_cert_desc', 'Every certification represents a commitment to international standards.') }}</p>
-        </div>
-        <div class="cert-showcase">
-            @foreach($certifications as $cert)
-            <a href="{{ route('site.certifications.detail', [$cert->id, \Illuminate\Support\Str::slug($cert->name)]) }}" style="text-decoration: none; display: block;">
-                <div class="cert-card">
-                    @if($cert->logo)
-                        <img src="{{ Str::startsWith($cert->logo, 'http') ? $cert->logo : asset('storage/' . $cert->logo) }}" alt="{{ $cert->name }}" class="cert-card-logo">
-                    @else
-                        <div class="cert-card-icon"><i class="fa-solid fa-award"></i></div>
-                    @endif
-                    <h3>{{ $cert->name }}</h3>
-                    <p>{{ $cert->description ?? 'Internationally recognized certification validating compliance with global standards.' }}</p>
-                    <div style="margin-top: 12px; font-size: 13px; color: var(--accent); font-weight: 600;">
-                        {{ __t('certifications_page.learn_more', 'Learn More') }} <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i>
+    <!-- Central Base Breadcrumb -->
+    @include('site.partials.breadcrumb', [
+        'title' => __t('certifications_page.title', 'Certifications & Compliance'),
+        'subtitle' => __t('certifications_page.subtitle', 'Internationally recognized standards validating our commitment to quality, safety, and ethical manufacturing.'),
+        'image' => 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1600&auto=format&fit=crop',
+    ])
+    <!-- Verified & Accredited Certifications -->
+    <section class="section">
+        <div class="cert-container">
+            <div class="section-header">
+                <div class="section-label">{{ __t('certifications_page.our_certifications', 'Our Certifications') }}</div>
+                <h2 class="section-title">{{ __t('certifications_page.verified_accredited', 'Verified & Accredited') }}</h2>
+                <p class="section-subtitle">{{ __t('certifications_page.every_cert_desc', 'Every certification represents a commitment to international standards.') }}</p>
+            </div>
+
+            @if ($certifications->count())
+                @if ($certifications->count() > 5)
+                    <div class="cert-slider-wrap" id="certSlider">
+                        <button type="button" class="cert-slider-nav prev" id="certSliderPrev" aria-label="Previous certifications">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <div class="cert-slider-viewport">
+                            <div class="cert-slider-track" id="certSliderTrack">
+                                @foreach ($certifications as $cert)
+                                    <div class="cert-card">
+                                        @if ($cert->logo)
+                                            <div class="cert-card-media">
+                                                <img src="{{ Str::startsWith($cert->logo, ['http://', 'https://']) ? $cert->logo : asset('storage/' . $cert->logo) }}"
+                                                    alt="{{ $cert->name }}">
+                                            </div>
+                                        @else
+                                            <div class="cert-card-icon"><i class="fa-solid fa-award"></i></div>
+                                        @endif
+                                        <h3>{{ $cert->name }}</h3>
+                                        <p>{{ $cert->description ?? 'Internationally recognized certification validating compliance with global standards.' }}</p>
+                                        <div class="cert-card-actions">
+                                            <a href="{{ route('site.certifications.detail', [$cert->id, \Illuminate\Support\Str::slug($cert->name)]) }}"
+                                                class="cert-link">
+                                                {{ __t('certifications_page.learn_more', 'Learn More') }}
+                                                <i class="fa-solid fa-arrow-right" style="font-size: 10px;"></i>
+                                            </a>
+                                            @if ($cert->extranet_link)
+                                                <a href="{{ $cert->extranet_link }}" target="_blank" rel="noopener"
+                                                    class="cert-link-verify">
+                                                    {{ __t('certifications_page.verify_cert', 'Verify') }}
+                                                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+                                                </a>
+                                            @endif
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                        <button type="button" class="cert-slider-nav next" id="certSliderNext" aria-label="Next certifications">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
                     </div>
-                    @if($cert->extranet_link)
-                        <a href="{{ $cert->extranet_link }}" target="_blank" onclick="event.stopPropagation();" style="font-size: 13px; color: var(--accent); font-weight: 600; display: inline-block; margin-top: 8px;">{{ __t('certifications_page.verify_cert', 'Verify Certification') }} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></a>
-                    @endif
+                @else
+                    <div class="cert-showcase">
+                        @foreach ($certifications as $cert)
+                            <div class="cert-card">
+                                @if ($cert->logo)
+                                    <div class="cert-card-media">
+                                        <img src="{{ Str::startsWith($cert->logo, ['http://', 'https://']) ? $cert->logo : asset('storage/' . $cert->logo) }}"
+                                            alt="{{ $cert->name }}">
+                                    </div>
+                                @else
+                                    <div class="cert-card-icon"><i class="fa-solid fa-award"></i></div>
+                                @endif
+                                <h3>{{ $cert->name }}</h3>
+                                <p>{{ $cert->description ?? 'Internationally recognized certification validating compliance with global standards.' }}</p>
+                                <div class="cert-card-actions">
+                                    <a href="{{ route('site.certifications.detail', [$cert->id, \Illuminate\Support\Str::slug($cert->name)]) }}"
+                                        class="cert-link">
+                                        {{ __t('certifications_page.learn_more', 'Learn More') }}
+                                        <i class="fa-solid fa-arrow-right" style="font-size: 10px;"></i>
+                                    </a>
+                                    @if ($cert->extranet_link)
+                                        <a href="{{ $cert->extranet_link }}" target="_blank" rel="noopener"
+                                            class="cert-link-verify">
+                                            {{ __t('certifications_page.verify_cert', 'Verify') }}
+                                            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            @else
+                <div style="text-align: center; padding: 60px 24px; color: var(--text-muted);">
+                    <i class="fa-solid fa-certificate" style="font-size: 42px; opacity: 0.25; margin-bottom: 12px; display: block;"></i>
+                    <p style="margin: 0;">{{ __t('certifications_page.no_data', 'No certifications found.') }}</p>
                 </div>
-            </a>
-            @endforeach
+            @endif
         </div>
-    </div>
-</section>
-@else
-<section class="section">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-label">{{ __t('certifications_page.our_certifications', 'Our Certifications') }}</div>
-            <h2 class="section-title">{{ __t('certifications_page.verified_accredited', 'Verified & Accredited') }}</h2>
-            <p class="section-subtitle">{{ __t('certifications_page.every_cert_desc', 'Every certification represents a commitment to international standards.') }}</p>
-        </div>
-        <div class="cert-showcase">
-            @php
-                $defaultCerts = [
-                    ['name' => 'BSCI', 'icon' => 'fa-handshake', 'desc' => 'Business Social Compliance Initiative — Ensuring fair labor conditions and environmental protection.'],
-                    ['name' => 'OEKO-TEX Standard 100', 'icon' => 'fa-leaf', 'desc' => 'Testing for harmful substances. Ensures every component is safe for human health.'],
-                    ['name' => 'SEDEX/SMETA', 'icon' => 'fa-shield-halved', 'desc' => 'Ethical trade audit covering labor rights, health & safety, and environment.'],
-                    ['name' => 'WRAP', 'icon' => 'fa-certificate', 'desc' => 'Worldwide Responsible Accredited Production — 12 principles for ethical manufacturing.'],
-                    ['name' => 'ISO 9001:2015', 'icon' => 'fa-check-double', 'desc' => 'Quality Management System ensuring consistent product quality.'],
-                    ['name' => 'ISO 14001:2015', 'icon' => 'fa-tree', 'desc' => 'Environmental Management System for minimizing environmental impact.'],
-                    ['name' => 'LEED Certification', 'icon' => 'fa-building', 'desc' => 'Green building certification for factory infrastructure sustainability.'],
-                    ['name' => 'GOTS', 'icon' => 'fa-seedling', 'desc' => 'Global Organic Textile Standard for organic textiles processing.'],
-                ];
-            @endphp
-            @foreach($defaultCerts as $cert)
-            <div class="cert-card">
-                <div class="cert-card-icon"><i class="fa-solid {{ $cert['icon'] }}"></i></div>
-                <h3>{{ $cert['name'] }}</h3>
-                <p>{{ $cert['desc'] }}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-@endif
+    </section>
 
-<section class="section section-bg">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-label">{{ __t('certifications_page.compliance_framework', 'Compliance Framework') }}</div>
-            <h2 class="section-title">{{ __t('certifications_page.safety_compliance_programs', 'Safety & Compliance Programs') }}</h2>
-            <p class="section-subtitle">{{ __t('certifications_page.compliance_subtitle', 'Industry-leading compliance programs ensuring worker safety.') }}</p>
-        </div>
-        <div class="compliance-grid">
-            <div class="compliance-card">
-                <div class="compliance-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <div>
-                    <h3>{{ __t('certifications_page.national_code', 'National Building Code') }}</h3>
-                    <p>{{ __t('certifications_page.national_code_desc', 'Structural, fire, and electrical safety inspections across all factory buildings.') }}</p>
-                </div>
+    <!-- Safety & Compliance Programs -->
+    <section class="section section-bg">
+        <div class="cert-container">
+            <div class="section-header">
+                <div class="section-label">{{ __t('certifications_page.compliance_framework', 'Compliance Framework') }}</div>
+                <h2 class="section-title">{{ __t('certifications_page.safety_compliance_programs', 'Safety & Compliance Programs') }}</h2>
+                <p class="section-subtitle">{{ __t('certifications_page.compliance_subtitle', 'Industry-leading compliance programs ensuring worker safety.') }}</p>
             </div>
-            <div class="compliance-card">
-                <div class="compliance-icon"><i class="fa-solid fa-fire-extinguisher"></i></div>
-                <div>
-                    <h3>{{ __t('certifications_page.fire_program', 'Fire Safety Program') }}</h3>
-                    <p>{{ __t('certifications_page.fire_program_desc', 'Prevention, detection, and evacuation systems with regular drills.') }}</p>
-                </div>
-            </div>
-            <div class="compliance-card">
-                <div class="compliance-icon"><i class="fa-solid fa-person-falling-burst"></i></div>
-                <div>
-                    <h3>{{ __t('certifications_page.structural', 'Structural Integrity') }}</h3>
-                    <p>{{ __t('certifications_page.structural_desc', 'Regular assessments by independent engineers with remediation programs.') }}</p>
-                </div>
-            </div>
-            <div class="compliance-card">
-                <div class="compliance-icon"><i class="fa-solid fa-heart-pulse"></i></div>
-                <div>
-                    <h3>{{ __t('certifications_page.worker_safety', 'Worker Health & Safety') }}</h3>
-                    <p>{{ __t('certifications_page.worker_safety_desc', 'On-site medical facilities, occupational health programs, and PPE provision.') }}</p>
-                </div>
-            </div>
-            <div class="compliance-card">
-                <div class="compliance-icon"><i class="fa-solid fa-droplet"></i></div>
-                <div>
-                    <h3>{{ __t('certifications_page.chemical', 'Chemical Management') }}</h3>
-                    <p>{{ __t('certifications_page.chemical_desc', 'ZDHC MRSL compliance and restricted substance lists.') }}</p>
-                </div>
-            </div>
-            <div class="compliance-card">
-                <div class="compliance-icon"><i class="fa-solid fa-leaf"></i></div>
-                <div>
-                    <h3>{{ __t('certifications_page.environmental', 'Environmental Compliance') }}</h3>
-                    <p>{{ __t('certifications_page.environmental_desc', 'Effluent treatment, emissions monitoring, and waste management.') }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 
-<section class="cta-section" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); text-align: center; padding: 80px 0;">
-    <div class="container">
-        <h2 style="font-size: 36px; color: #fff; margin-bottom: 14px;">{{ __t('certifications_page.trust_heading', 'Compliance You Can Trust') }}</h2>
-        <p style="font-size: 16px; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 32px; line-height: 1.7; position: relative;">{{ __t('certifications_page.trust_desc', 'Request our compliance documentation or schedule a factory visit to see our standards firsthand.') }}</p>
-        <a href="/contact" class="btn btn-primary btn-lg" style="position: relative;">{{ __t('certifications_page.request_doc', 'Request Documentation') }}</a>
-    </div>
-</section>
+            <div class="compliance-grid">
+                <div class="compliance-card">
+                    <div class="compliance-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div>
+                        <h3>{{ __t('certifications_page.national_code', 'National Building Code') }}</h3>
+                        <p>{{ __t('certifications_page.national_code_desc', 'Structural, fire, and electrical safety inspections across all factory buildings.') }}</p>
+                    </div>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon"><i class="fa-solid fa-fire-extinguisher"></i></div>
+                    <div>
+                        <h3>{{ __t('certifications_page.fire_program', 'Fire Safety Program') }}</h3>
+                        <p>{{ __t('certifications_page.fire_program_desc', 'Prevention, detection, and evacuation systems with regular drills.') }}</p>
+                    </div>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon"><i class="fa-solid fa-person-falling-burst"></i></div>
+                    <div>
+                        <h3>{{ __t('certifications_page.structural', 'Structural Integrity') }}</h3>
+                        <p>{{ __t('certifications_page.structural_desc', 'Regular assessments by independent engineers with remediation programs.') }}</p>
+                    </div>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <div>
+                        <h3>{{ __t('certifications_page.worker_safety', 'Worker Health & Safety') }}</h3>
+                        <p>{{ __t('certifications_page.worker_safety_desc', 'On-site medical facilities, occupational health programs, and PPE provision.') }}</p>
+                    </div>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <div>
+                        <h3>{{ __t('certifications_page.chemical', 'Chemical Management') }}</h3>
+                        <p>{{ __t('certifications_page.chemical_desc', 'ZDHC MRSL compliance and restricted substance lists.') }}</p>
+                    </div>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon"><i class="fa-solid fa-leaf"></i></div>
+                    <div>
+                        <h3>{{ __t('certifications_page.environmental', 'Environmental Compliance') }}</h3>
+                        <p>{{ __t('certifications_page.environmental_desc', 'Effluent treatment, emissions monitoring, and waste management.') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing CTA Section -->
+    <section class="section">
+        <div class="cert-container">
+            <div class="cert-cta-box">
+                <h2>{{ __t('certifications_page.trust_heading', 'Compliance You Can Trust') }}</h2>
+                <p>{{ __t('certifications_page.trust_desc', 'Request our compliance documentation or schedule a factory visit to see our standards firsthand.') }}</p>
+                <div class="cert-cta-actions">
+                    <a href="{{ url('/contact') }}" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-file-shield"></i> {{ __t('certifications_page.request_doc', 'Request Documentation') }}
+                    </a>
+                    <a href="{{ url('/catalog') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fa-solid fa-shirt"></i> {{ __t('about_page.view_catalog', 'View Product Catalog') }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const wrap = document.getElementById('certSlider');
+            const track = document.getElementById('certSliderTrack');
+            const prevBtn = document.getElementById('certSliderPrev');
+            const nextBtn = document.getElementById('certSliderNext');
+            if (!wrap || !track) return;
+
+            const cards = track.querySelectorAll('.cert-card');
+            if (cards.length <= 5) return;
+
+            let index = 0;
+            let timer = null;
+            const gap = 18;
+
+            function visibleCount() {
+                if (window.innerWidth <= 640) return 1;
+                if (window.innerWidth <= 1024) return 3;
+                return 5;
+            }
+
+            function maxIndex() {
+                return Math.max(0, cards.length - visibleCount());
+            }
+
+            function updateSlide() {
+                const max = maxIndex();
+                if (index > max) index = 0;
+                if (index < 0) index = max;
+                const step = cards[0].getBoundingClientRect().width + gap;
+                track.style.transform = 'translateX(-' + (index * step) + 'px)';
+            }
+
+            function start() {
+                stop();
+                timer = setInterval(function() {
+                    index++;
+                    updateSlide();
+                }, 3800);
+            }
+
+            function stop() {
+                if (timer) clearInterval(timer);
+            }
+
+            if (prevBtn) prevBtn.addEventListener('click', function() { index--; updateSlide(); start(); });
+            if (nextBtn) nextBtn.addEventListener('click', function() { index++; updateSlide(); start(); });
+            wrap.addEventListener('mouseenter', stop);
+            wrap.addEventListener('mouseleave', start);
+            window.addEventListener('resize', updateSlide);
+
+            updateSlide();
+            start();
+        });
+    </script>
+
 @endsection
