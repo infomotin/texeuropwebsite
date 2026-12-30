@@ -76,9 +76,19 @@
                                     <td>{{ count($item->commitments['cards'] ?? []) }} cards</td>
                                     <td>{{ count($item->why_choose_us['cards'] ?? []) }} cards</td>
                                     <td>
-                                        <span class="badge {{ $item->status === 'active' ? 'badge-success' : 'badge-danger' }}">
-                                            {{ ucfirst($item->status) }}
-                                        </span>
+                                        <form action="{{ route('admin.about.toggle', $item->id) }}" method="POST" style="display: inline-block;">
+                                            @csrf
+                                            <button type="submit"
+                                                title="Click to toggle status"
+                                                style="display: inline-flex; align-items: center; gap: 8px; background: transparent; border: none; cursor: pointer; padding: 0;">
+                                                <span style="position: relative; display: inline-block; width: 42px; height: 22px; border-radius: 999px; background: {{ $item->status === 'active' ? '#22c55e' : '#475569' }}; transition: background 0.2s;">
+                                                    <span style="position: absolute; top: 3px; {{ $item->status === 'active' ? 'left: 23px;' : 'left: 3px;' }} width: 16px; height: 16px; border-radius: 50%; background: #ffffff; transition: left 0.2s;"></span>
+                                                </span>
+                                                <span class="badge {{ $item->status === 'active' ? 'badge-success' : 'badge-danger' }}">
+                                                    {{ ucfirst($item->status) }}
+                                                </span>
+                                            </button>
+                                        </form>
                                     </td>
                                     <td style="font-size: 12px; color: var(--text-muted);">
                                         {{ $item->updated_at ? $item->updated_at->format('d M Y') : '-' }}

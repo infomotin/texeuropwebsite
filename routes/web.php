@@ -153,6 +153,7 @@ Route::prefix('admin')->group(function () {
             Route::post('/', [AboutController::class, 'store'])->name('store')->middleware('permission:create-about');
             Route::get('/{about}/edit', [AboutController::class, 'edit'])->name('edit')->middleware('permission:edit-about');
             Route::put('/{about}', [AboutController::class, 'update'])->name('update')->middleware('permission:edit-about');
+            Route::post('/{about}/toggle', [AboutController::class, 'toggleStatus'])->name('toggle')->middleware('permission:edit-about');
             Route::delete('/{about}', [AboutController::class, 'destroy'])->name('destroy')->middleware('permission:delete-about');
         });
         // 7. HR Careers Resumes Manager

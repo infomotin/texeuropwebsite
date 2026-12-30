@@ -4,10 +4,14 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\About;
+use App\Services\ImageService;
 use Illuminate\Http\Request;
 
 class AboutController extends Controller
 {
+    public function __construct(protected ImageService $imageService)
+    {
+    }
     public function index()
     {
         $abouts = About::latest()->get();
@@ -80,6 +84,16 @@ class AboutController extends Controller
             ->with('success', 'About page content updated successfully.');
     }
 
+    public function toggleStatus($id)
+    {
+        $record = About::findOrFail($id);
+        $record->status = $record->status === 'active' ? 'inactive' : 'active';
+        $record->save();
+
+        return redirect()->route('admin.about.index')
+            ->with('success', 'Status updated to ' . ucfirst($record->status) . '.');
+    }
+
     public function destroy($id)
     {
         $record = About::findOrFail($id);
@@ -99,7 +113,7 @@ class AboutController extends Controller
         if ($request->hasFile('overview_images')) {
             foreach ($request->file('overview_images') as $file) {
                 if ($file && $file->isValid()) {
-                    $overviewImages[] = $file->store('uploads/about/overview', 'public');
+                    $overviewImages[] = $this->imageService->storeImage($file, 'uploads/about/overview', 800, 75);
                 }
             }
         }
@@ -139,7 +153,7 @@ class AboutController extends Controller
             if ($request->hasFile("cards.commitment.{$i}.image")) {
                 $file = $request->file("cards.commitment.{$i}.image");
                 if ($file && $file->isValid()) {
-                    $imagePath = $file->store('uploads/about/commitments', 'public');
+                    $imagePath = $this->imageService->updateImage($file, 'uploads/about/commitments', $imagePath, 800, 75);
                 }
             }
 
@@ -177,7 +191,7 @@ class AboutController extends Controller
             if ($request->hasFile("cards.why.{$i}.icon_image")) {
                 $file = $request->file("cards.why.{$i}.icon_image");
                 if ($file && $file->isValid()) {
-                    $iconImagePath = $file->store('uploads/about/why', 'public');
+                    $iconImagePath = $this->imageService->updateImage($file, 'uploads/about/why', $iconImagePath, 200, 80);
                 }
             }
 
