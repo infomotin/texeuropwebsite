@@ -386,8 +386,7 @@ Route::post('/rfq/submit', [HomeController::class, 'submitRfq'])->name('site.rfq
 Route::get('/careers', [HomeController::class, 'careers'])->name('site.careers');
 Route::get('/careers/{id}', [HomeController::class, 'careerDetail'])->name('site.careers.show');
 Route::post('/careers/{id}/apply', [HomeController::class, 'submitResume'])->name('site.careers.apply');
-// about us
-Route::get('/company-overview', [AboutUsController::class, 'aboutUs'])->name('site.about-us');
+
 
 // Inner Pages
 Route::get('/industry', [HomeController::class, 'industry'])->name('site.industry');
@@ -397,7 +396,9 @@ Route::get('/certifications', [HomeController::class, 'certifications'])->name('
 Route::get('/certifications/{id}/{slug?}', [HomeController::class, 'certificationDetail'])->name('site.certifications.detail');
 Route::get('/partners/{slug}', [HomeController::class, 'clientDetail'])->name('site.client.detail');
 Route::get('/resources', [HomeController::class, 'resources'])->name('site.resources');
-
+// about us
+Route::get('/company-overview', [AboutUsController::class, 'aboutUs'])->name('site.about-us');
+Route::get('/factory-tour', [AboutUsController::class, 'factoryTour'])->name('site.factory-tour');
 // Public Digital Product Passport (DPP) page — for QR code scanning
 Route::get('/dpp/{uid}', [HomeController::class, 'showDpp'])->name('site.dpp.show');
 Route::get('/dpp/{uid}/tag', [HomeController::class, 'showDppQrTag'])->name('site.dpp.tag');

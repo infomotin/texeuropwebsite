@@ -12,4 +12,9 @@ class AboutUsController extends Controller
         $about = About::where('status', 'active')->latest()->first();
         return view('site.aboutUs.about', compact('about'));
     }
+
+    public function factoryTour()
+    {
+        return view('site.aboutUs.factoryTour');
+    }
 }
