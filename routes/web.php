@@ -387,7 +387,7 @@ Route::get('/careers', [HomeController::class, 'careers'])->name('site.careers')
 Route::get('/careers/{id}', [HomeController::class, 'careerDetail'])->name('site.careers.show');
 Route::post('/careers/{id}/apply', [HomeController::class, 'submitResume'])->name('site.careers.apply');
 // about us
-Route::get('/about', [AboutUsController::class, 'aboutUs'])->name('site.about-us');
+Route::get('/company-overview', [AboutUsController::class, 'aboutUs'])->name('site.about-us');
 
 // Inner Pages
 Route::get('/industry', [HomeController::class, 'industry'])->name('site.industry');

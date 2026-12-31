@@ -897,7 +897,16 @@
     @else
         @php
             $overview = $about->overview ?? [];
-            $statsList = is_array($about->stats ?? null) ? array_values($about->stats) : [];
+            $statsData = $about->stats ?? [];
+            if (is_array($statsData) && array_key_exists('items', $statsData)) {
+                $statsLabel = $statsData['label'] ?? null;
+                $statsHeading = $statsData['heading'] ?? null;
+                $statsList = is_array($statsData['items']) ? array_values($statsData['items']) : [];
+            } else {
+                $statsLabel = null;
+                $statsHeading = null;
+                $statsList = is_array($statsData) ? array_values($statsData) : [];
+            }
             $commitments = $about->commitments ?? [];
             $commitmentCardsList = is_array($commitments['cards'] ?? null) ? array_values($commitments['cards']) : [];
             $missionVision = $about->mission_vision ?? [];
@@ -980,8 +989,8 @@
             <section class="section section-bg" style="padding: 56px 0;">
                 <div class="about-container">
                     <div class="section-header" style="margin-bottom: 36px;">
-                        <div class="section-label">{{ __t('about_page.stats_label', 'Key Facts') }}</div>
-                        <h2 class="section-title">{{ __t('about_page.stats_heading', 'TexEurop at a Glance') }}</h2>
+                        <div class="section-label">{{ !empty($statsLabel) ? $statsLabel : __t('about_page.stats_label', 'Key Facts') }}</div>
+                        <h2 class="section-title">{{ !empty($statsHeading) ? $statsHeading : __t('about_page.stats_heading', 'TEXEUROP (BD) at a Glance') }}</h2>
                     </div>
                     @if (count($statsList) > 4)
                         <div class="about-stats-slider-wrap" id="aboutStatsSlider">

@@ -61,6 +61,8 @@ class AboutController extends Controller
             'highlights.*' => 'nullable|string|max:255',
             'overview_images' => 'nullable|array',
             'overview_images.*' => 'nullable|image|max:5120',
+            'stats_label' => 'nullable|string|max:255',
+            'stats_heading' => 'nullable|string|max:255',
             'stats' => 'nullable|array',
             'stats.*.value' => 'nullable|string|max:100',
             'stats.*.label' => 'nullable|string|max:255',
@@ -91,6 +93,8 @@ class AboutController extends Controller
         ], [], [
             'section_heading' => 'Eyebrow Label',
             'who_heading' => 'Main Heading',
+            'stats_label' => 'Stats Section Label',
+            'stats_heading' => 'Stats Section Heading',
             'commitment_label' => 'Commitment Section Label',
             'commitment_heading' => 'Commitment Section Heading',
             'why_label' => 'Why Choose Us Section Label',
@@ -209,17 +213,23 @@ class AboutController extends Controller
         ];
 
         // 2. Factory Key Facts / Stats Strip
-        $stats = [];
+        $statsItems = [];
         foreach ($request->input('stats', []) as $stat) {
             $value = trim($stat['value'] ?? '');
             $label = trim($stat['label'] ?? '');
             if ($value !== '' || $label !== '') {
-                $stats[] = [
+                $statsItems[] = [
                     'value' => $value,
                     'label' => $label,
                 ];
             }
         }
+
+        $stats = [
+            'label' => $request->input('stats_label'),
+            'heading' => $request->input('stats_heading'),
+            'items' => $statsItems,
+        ];
 
         // 3. Core Commitments
         $commitmentCards = [];

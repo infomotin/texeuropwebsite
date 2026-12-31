@@ -335,10 +335,21 @@
                 </div>
                 <div class="ab-card-body">
                     @php
-                        $statsList = old('stats', $record->stats ?? null);
-                        if (is_string($statsList)) {
-                            $statsList = json_decode($statsList, true);
+                        $statsRaw = $record->stats ?? null;
+                        if (is_string($statsRaw)) {
+                            $statsRaw = json_decode($statsRaw, true);
                         }
+                        if (is_array($statsRaw) && array_key_exists('items', $statsRaw)) {
+                            $statsLabel = $statsRaw['label'] ?? '';
+                            $statsHeading = $statsRaw['heading'] ?? '';
+                            $statsExistingItems = is_array($statsRaw['items']) ? $statsRaw['items'] : [];
+                        } else {
+                            $statsLabel = '';
+                            $statsHeading = '';
+                            $statsExistingItems = is_array($statsRaw) ? $statsRaw : [];
+                        }
+
+                        $statsList = old('stats', $statsExistingItems);
                         if (empty($statsList) || !is_array($statsList)) {
                             $statsList = array_values(array_filter([
                                 !empty($record->stat_1_value) || !empty($record->stat_1_label) ? ['value' => $record->stat_1_value ?? '', 'label' => $record->stat_1_label ?? ''] : null,
@@ -351,6 +362,24 @@
                             $statsList = [['value' => '', 'label' => '']];
                         }
                     @endphp
+                    <div class="ab-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="stats_label">Section Label</label>
+                            <input type="text" id="stats_label" name="stats_label" class="form-control"
+                                value="{{ old('stats_label', $statsLabel) }}" placeholder="Key Facts">
+                            @error('stats_label')
+                                <div class="ab-error">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="stats_heading">Section Heading</label>
+                            <input type="text" id="stats_heading" name="stats_heading" class="form-control"
+                                value="{{ old('stats_heading', $statsHeading) }}" placeholder="TexEurop at a Glance">
+                            @error('stats_heading')
+                                <div class="ab-error">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
                     <div class="ab-grid-2" id="stats-repeater">
                         @foreach ($statsList as $i => $st)
                             <div class="ab-subcard ab-stat-row" style="margin-bottom: 0;">
