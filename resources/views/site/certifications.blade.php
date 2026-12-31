@@ -413,14 +413,10 @@
                             <div class="cert-slider-track" id="certSliderTrack">
                                 @foreach ($certifications as $cert)
                                     <div class="cert-card">
-                                        @if ($cert->logo)
-                                            <div class="cert-card-media">
-                                                <img src="{{ Str::startsWith($cert->logo, ['http://', 'https://']) ? $cert->logo : asset('storage/' . $cert->logo) }}"
-                                                    alt="{{ $cert->name }}">
-                                            </div>
-                                        @else
-                                            <div class="cert-card-icon"><i class="fa-solid fa-award"></i></div>
-                                        @endif
+                                        <div class="cert-card-media">
+                                            <img src="{{ site_image($cert->logo) }}"
+                                                alt="{{ $cert->name }}">
+                                        </div>
                                         <h3>{{ $cert->name }}</h3>
                                         <p>{{ $cert->description ?? 'Internationally recognized certification validating compliance with global standards.' }}</p>
                                         <div class="cert-card-actions">
@@ -449,14 +445,10 @@
                     <div class="cert-showcase">
                         @foreach ($certifications as $cert)
                             <div class="cert-card">
-                                @if ($cert->logo)
-                                    <div class="cert-card-media">
-                                        <img src="{{ Str::startsWith($cert->logo, ['http://', 'https://']) ? $cert->logo : asset('storage/' . $cert->logo) }}"
-                                            alt="{{ $cert->name }}">
-                                    </div>
-                                @else
-                                    <div class="cert-card-icon"><i class="fa-solid fa-award"></i></div>
-                                @endif
+                                <div class="cert-card-media">
+                                    <img src="{{ site_image($cert->logo) }}"
+                                        alt="{{ $cert->name }}">
+                                </div>
                                 <h3>{{ $cert->name }}</h3>
                                 <p>{{ $cert->description ?? 'Internationally recognized certification validating compliance with global standards.' }}</p>
                                 <div class="cert-card-actions">

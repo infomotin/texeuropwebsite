@@ -1,7 +1,5 @@
 @extends('layouts/site')
-
 @section('title', __t('factory_tour.title', 'Factory Tour - TexEurop'))
-
 @section('styles')
     <style>
         /* ===== Shared Container & Section Helpers ===== */
@@ -10,7 +8,6 @@
             margin: 0 auto;
             padding: 0 24px;
         }
-
         .ft-eyebrow {
             display: inline-flex;
             align-items: center;
@@ -25,7 +22,6 @@
             border-radius: var(--radius-full);
             margin-bottom: 14px;
         }
-
         .ft-heading {
             font-family: var(--font-main);
             font-size: 36px;
@@ -34,14 +30,12 @@
             line-height: 1.25;
             margin: 0 0 14px;
         }
-
         .ft-lead {
             font-size: 15px;
             color: var(--text-muted);
             line-height: 1.8;
             margin: 0 0 18px;
         }
-
         /* ===== 1. Intro & Virtual Tour Video Split ===== */
         .ft-intro-grid {
             display: grid;
@@ -49,14 +43,12 @@
             gap: 48px;
             align-items: center;
         }
-
         .ft-highlights {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
             margin-top: 24px;
         }
-
         .ft-highlight-item {
             display: flex;
             align-items: center;
@@ -70,18 +62,15 @@
             padding: 12px 14px;
             transition: var(--transition-fast);
         }
-
         .ft-highlight-item:hover {
             border-color: var(--accent);
             transform: translateY(-2px);
         }
-
         .ft-highlight-item i {
             color: var(--accent);
             font-size: 15px;
             flex-shrink: 0;
         }
-
         .ft-video-card {
             position: relative;
             border-radius: var(--radius-2xl);
@@ -93,7 +82,6 @@
             cursor: pointer;
             group: true;
         }
-
         .ft-video-card img {
             width: 100%;
             height: 100%;
@@ -101,11 +89,9 @@
             display: block;
             transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
         .ft-video-card:hover img {
             transform: scale(1.05);
         }
-
         .ft-video-overlay {
             position: absolute;
             inset: 0;
@@ -117,7 +103,6 @@
             padding: 24px;
             text-align: center;
         }
-
         .ft-play-btn {
             width: 78px;
             height: 78px;
@@ -135,11 +120,9 @@
             animation: ftPulse 2.2s infinite;
             transition: transform 0.25s ease;
         }
-
         .ft-video-card:hover .ft-play-btn {
             transform: scale(1.1);
         }
-
         @keyframes ftPulse {
             0% {
                 box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55);
@@ -151,7 +134,6 @@
                 box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
             }
         }
-
         .ft-video-caption {
             position: absolute;
             left: 22px;
@@ -164,18 +146,15 @@
             color: #fff;
             text-align: left;
         }
-
         .ft-video-caption strong {
             display: block;
             font-size: 16px;
             font-weight: 700;
         }
-
         .ft-video-caption span {
             font-size: 12px;
             color: rgba(255, 255, 255, 0.8);
         }
-
         .ft-duration-badge {
             background: rgba(15, 23, 42, 0.72);
             backdrop-filter: blur(6px);
@@ -187,14 +166,12 @@
             border-radius: var(--radius-full);
             white-space: nowrap;
         }
-
         /* ===== 2. Key Facility Metrics Strip ===== */
         .ft-stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 20px;
         }
-
         .ft-stat-card {
             background: var(--white);
             border: 1px solid var(--border);
@@ -205,7 +182,6 @@
             overflow: hidden;
             transition: var(--transition);
         }
-
         .ft-stat-card::before {
             content: '';
             position: absolute;
@@ -216,33 +192,26 @@
             opacity: 0;
             transition: var(--transition);
         }
-
         .ft-stat-card:nth-child(4n+1)::before {
             background: linear-gradient(90deg, #f97316, #f59e0b);
         }
-
         .ft-stat-card:nth-child(4n+2)::before {
             background: linear-gradient(90deg, #06b6d4, #0891b2);
         }
-
         .ft-stat-card:nth-child(4n+3)::before {
             background: linear-gradient(90deg, #8b5cf6, #7c3aed);
         }
-
         .ft-stat-card:nth-child(4n+4)::before {
             background: linear-gradient(90deg, #22c55e, #84cc16);
         }
-
         .ft-stat-card:hover {
             transform: translateY(-5px);
             box-shadow: var(--shadow-md);
             border-color: transparent;
         }
-
         .ft-stat-card:hover::before {
             opacity: 1;
         }
-
         .ft-stat-icon {
             width: 44px;
             height: 44px;
@@ -255,7 +224,6 @@
             font-size: 18px;
             margin: 0 auto 14px;
         }
-
         .ft-stat-num {
             font-family: var(--font-main);
             font-size: 32px;
@@ -264,7 +232,6 @@
             line-height: 1.1;
             margin-bottom: 6px;
         }
-
         .ft-stat-label {
             font-size: 12px;
             font-weight: 600;
@@ -272,7 +239,6 @@
             text-transform: uppercase;
             letter-spacing: 0.6px;
         }
-
         /* ===== 3. Interactive Production Floor Journey ===== */
         .ft-journey-wrap {
             display: grid;
@@ -280,13 +246,11 @@
             gap: 28px;
             align-items: stretch;
         }
-
         .ft-stage-list {
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
-
         .ft-stage-btn {
             display: flex;
             align-items: center;
@@ -301,19 +265,16 @@
             cursor: pointer;
             transition: var(--transition-fast);
         }
-
         .ft-stage-btn:hover {
             border-color: var(--accent);
             transform: translateX(4px);
         }
-
         .ft-stage-btn.active {
             background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
             border-color: transparent;
             color: #fff;
             box-shadow: var(--shadow-md);
         }
-
         .ft-stage-num {
             width: 34px;
             height: 34px;
@@ -328,30 +289,25 @@
             flex-shrink: 0;
             transition: var(--transition-fast);
         }
-
         .ft-stage-btn.active .ft-stage-num {
             background: var(--accent);
             color: #fff;
         }
-
         .ft-stage-meta strong {
             display: block;
             font-size: 15px;
             font-weight: 700;
             line-height: 1.25;
         }
-
         .ft-stage-meta span {
             display: block;
             font-size: 12px;
             color: var(--text-muted);
             margin-top: 2px;
         }
-
         .ft-stage-btn.active .ft-stage-meta span {
             color: rgba(255, 255, 255, 0.72);
         }
-
         .ft-stage-panel {
             background: var(--white);
             border: 1px solid var(--border);
@@ -361,14 +317,12 @@
             grid-template-columns: 1fr 1fr;
             box-shadow: var(--shadow-sm);
         }
-
         .ft-stage-media {
             position: relative;
             min-height: 360px;
             background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
             overflow: hidden;
         }
-
         .ft-stage-media img {
             width: 100%;
             height: 100%;
@@ -376,11 +330,9 @@
             display: block;
             transition: opacity 0.3s ease, transform 0.5s ease;
         }
-
         .ft-stage-panel:hover .ft-stage-media img {
             transform: scale(1.04);
         }
-
         .ft-stage-tag {
             position: absolute;
             top: 18px;
@@ -396,14 +348,12 @@
             border-radius: var(--radius-full);
             border: 1px solid rgba(255, 255, 255, 0.16);
         }
-
         .ft-stage-body {
             padding: 36px 32px;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
-
         .ft-stage-body h3 {
             font-family: var(--font-main);
             font-size: 26px;
@@ -411,14 +361,12 @@
             color: var(--primary);
             margin: 0 0 12px;
         }
-
         .ft-stage-body p {
             font-size: 14.5px;
             color: var(--text-muted);
             line-height: 1.8;
             margin: 0 0 22px;
         }
-
         .ft-spec-list {
             display: grid;
             grid-template-columns: 1fr;
@@ -427,7 +375,6 @@
             padding: 0;
             list-style: none;
         }
-
         .ft-spec-list li {
             display: flex;
             align-items: center;
@@ -440,14 +387,12 @@
             border: 1px solid var(--border);
             border-radius: var(--radius);
         }
-
         .ft-spec-list li i {
             color: var(--accent);
             font-size: 13px;
             width: 16px;
             text-align: center;
         }
-
         /* ===== 4. Filterable Factory Gallery ===== */
         .ft-filter-bar {
             display: flex;
@@ -456,7 +401,6 @@
             gap: 10px;
             margin-bottom: 30px;
         }
-
         .ft-filter-btn {
             padding: 9px 20px;
             border-radius: var(--radius-full);
@@ -468,25 +412,21 @@
             cursor: pointer;
             transition: var(--transition-fast);
         }
-
         .ft-filter-btn:hover {
             border-color: var(--accent);
             color: var(--accent);
         }
-
         .ft-filter-btn.active {
             background: var(--accent);
             border-color: var(--accent);
             color: #fff;
             box-shadow: 0 6px 18px rgba(249, 115, 22, 0.25);
         }
-
         .ft-gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
         }
-
         .ft-gallery-item {
             position: relative;
             border-radius: var(--radius-xl);
@@ -497,11 +437,9 @@
             cursor: pointer;
             transition: var(--transition);
         }
-
         .ft-gallery-item.is-hidden {
             display: none;
         }
-
         .ft-gallery-item img {
             width: 100%;
             height: 100%;
@@ -509,16 +447,13 @@
             display: block;
             transition: transform 0.55s ease;
         }
-
         .ft-gallery-item:hover {
             transform: translateY(-5px);
             box-shadow: var(--shadow-lg);
         }
-
         .ft-gallery-item:hover img {
             transform: scale(1.07);
         }
-
         .ft-gallery-caption {
             position: absolute;
             inset: 0;
@@ -530,7 +465,6 @@
             opacity: 0.96;
             transition: var(--transition-fast);
         }
-
         .ft-gallery-caption span {
             font-size: 11px;
             font-weight: 700;
@@ -539,13 +473,11 @@
             color: #fb923c;
             margin-bottom: 4px;
         }
-
         .ft-gallery-caption strong {
             font-size: 16px;
             font-weight: 700;
             color: #fff;
         }
-
         .ft-gallery-zoom {
             position: absolute;
             top: 14px;
@@ -564,19 +496,16 @@
             transform: scale(0.85);
             transition: var(--transition-fast);
         }
-
         .ft-gallery-item:hover .ft-gallery-zoom {
             opacity: 1;
             transform: scale(1);
         }
-
         /* ===== 5. Safety & Sustainability Pillars ===== */
         .ft-safety-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 20px;
         }
-
         .ft-safety-card {
             background: var(--white);
             border: 1px solid var(--border);
@@ -585,13 +514,11 @@
             text-align: center;
             transition: var(--transition);
         }
-
         .ft-safety-card:hover {
             transform: translateY(-6px);
             box-shadow: var(--shadow-md);
             border-color: var(--accent);
         }
-
         .ft-safety-icon {
             width: 56px;
             height: 56px;
@@ -603,41 +530,34 @@
             font-size: 22px;
             color: #fff;
         }
-
         .ft-safety-card:nth-child(4n+1) .ft-safety-icon {
             background: linear-gradient(135deg, #f97316, #f59e0b);
             box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25);
         }
-
         .ft-safety-card:nth-child(4n+2) .ft-safety-icon {
             background: linear-gradient(135deg, #06b6d4, #0891b2);
             box-shadow: 0 6px 16px rgba(6, 182, 212, 0.25);
         }
-
         .ft-safety-card:nth-child(4n+3) .ft-safety-icon {
             background: linear-gradient(135deg, #22c55e, #16a34a);
             box-shadow: 0 6px 16px rgba(34, 197, 94, 0.25);
         }
-
         .ft-safety-card:nth-child(4n+4) .ft-safety-icon {
             background: linear-gradient(135deg, #8b5cf6, #7c3aed);
             box-shadow: 0 6px 16px rgba(139, 92, 246, 0.25);
         }
-
         .ft-safety-card h4 {
             font-size: 16px;
             font-weight: 700;
             color: var(--primary);
             margin: 0 0 8px;
         }
-
         .ft-safety-card p {
             font-size: 13.5px;
             color: var(--text-muted);
             line-height: 1.7;
             margin: 0;
         }
-
         /* ===== 6. Closing CTA Box (Matches About Page) ===== */
         .ft-cta-box {
             position: relative;
@@ -648,7 +568,6 @@
             overflow: hidden;
             box-shadow: var(--shadow-lg);
         }
-
         .ft-cta-box::before {
             content: '';
             position: absolute;
@@ -659,7 +578,6 @@
             background: radial-gradient(circle, rgba(249, 115, 22, 0.14) 0%, transparent 70%);
             border-radius: 50%;
         }
-
         .ft-cta-box::after {
             content: '';
             position: absolute;
@@ -670,7 +588,6 @@
             background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
             border-radius: 50%;
         }
-
         .ft-cta-box h2 {
             font-family: var(--font-main);
             font-size: 34px;
@@ -680,7 +597,6 @@
             position: relative;
             z-index: 2;
         }
-
         .ft-cta-box p {
             font-size: 15px;
             color: rgba(255, 255, 255, 0.78);
@@ -690,7 +606,6 @@
             position: relative;
             z-index: 2;
         }
-
         .ft-cta-actions {
             display: flex;
             justify-content: center;
@@ -699,7 +614,6 @@
             position: relative;
             z-index: 2;
         }
-
         /* ===== Lightbox & Video Modal ===== */
         .ft-modal {
             position: fixed;
@@ -712,11 +626,9 @@
             justify-content: center;
             padding: 24px;
         }
-
         .ft-modal.open {
             display: flex;
         }
-
         .ft-modal-content {
             position: relative;
             max-width: 960px;
@@ -727,7 +639,6 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
         }
-
         .ft-modal-close {
             position: absolute;
             top: 14px;
@@ -746,12 +657,10 @@
             justify-content: center;
             transition: var(--transition-fast);
         }
-
         .ft-modal-close:hover {
             background: var(--accent);
             border-color: var(--accent);
         }
-
         .ft-modal-img-wrap {
             position: relative;
             background: #020617;
@@ -760,14 +669,12 @@
             justify-content: center;
             max-height: 74vh;
         }
-
         .ft-modal-img-wrap img {
             max-width: 100%;
             max-height: 74vh;
             object-fit: contain;
             display: block;
         }
-
         .ft-modal-nav {
             position: absolute;
             top: 50%;
@@ -785,20 +692,16 @@
             justify-content: center;
             transition: var(--transition-fast);
         }
-
         .ft-modal-nav:hover {
             background: var(--accent);
             border-color: var(--accent);
         }
-
         .ft-modal-nav.prev {
             left: 16px;
         }
-
         .ft-modal-nav.next {
             right: 16px;
         }
-
         .ft-modal-footer {
             padding: 16px 22px;
             display: flex;
@@ -807,7 +710,6 @@
             gap: 12px;
             color: #fff;
         }
-
         .ft-modal-footer span {
             font-size: 11px;
             text-transform: uppercase;
@@ -816,17 +718,14 @@
             font-weight: 700;
             display: block;
         }
-
         .ft-modal-footer strong {
             font-size: 15px;
         }
-
         .ft-modal-counter {
             font-size: 12px;
             color: rgba(255, 255, 255, 0.65);
             white-space: nowrap;
         }
-
         .ft-video-placeholder {
             aspect-ratio: 16 / 9;
             display: flex;
@@ -838,13 +737,11 @@
             color: #fff;
             background: radial-gradient(circle at center, #1e3a5f 0%, #0f172a 75%);
         }
-
         .ft-video-placeholder i {
             font-size: 48px;
             color: var(--accent);
             margin-bottom: 16px;
         }
-
         /* ===== Dark Mode ===== */
         body.dark-mode .ft-stat-card,
         body.dark-mode .ft-stage-btn:not(.active),
@@ -853,85 +750,69 @@
         body.dark-mode .ft-safety-card {
             background: var(--dark-alt);
         }
-
         /* ===== Responsive ===== */
         @media (max-width: 1100px) {
             .ft-journey-wrap {
                 grid-template-columns: 1fr;
             }
-
             .ft-stage-list {
                 display: grid;
                 grid-template-columns: repeat(3, 1fr);
             }
         }
-
         @media (max-width: 1024px) {
             .ft-intro-grid {
                 grid-template-columns: 1fr;
                 gap: 32px;
             }
-
             .ft-stats-grid,
             .ft-safety-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-
             .ft-gallery-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
-
         @media (max-width: 768px) {
             .ft-stage-list {
                 grid-template-columns: repeat(2, 1fr);
             }
-
             .ft-stage-panel {
                 grid-template-columns: 1fr;
             }
-
             .ft-stage-media {
                 min-height: 240px;
             }
         }
-
         @media (max-width: 640px) {
             .ft-container {
                 padding: 0 16px;
             }
-
             .ft-heading {
                 font-size: 28px;
             }
-
             .ft-highlights,
             .ft-stage-list,
             .ft-gallery-grid,
             .ft-safety-grid {
                 grid-template-columns: 1fr;
             }
-
             .ft-stats-grid {
                 grid-template-columns: 1fr 1fr;
                 gap: 14px;
             }
-
             .ft-stage-body {
                 padding: 24px 20px;
             }
-
             .ft-cta-box {
                 padding: 40px 20px;
             }
-
             .ft-cta-box h2 {
                 font-size: 26px;
             }
         }
     </style>
 @endsection
-
 @section('content')
     <!-- Central Base Breadcrumb -->
     @include('site.partials.breadcrumb', [
@@ -945,7 +826,6 @@
             ['label' => __t('about_page.heading', 'About Us'), 'url' => route('site.about-us')],
         ],
     ])
-
     <!-- 1. Factory Overview & Virtual Tour Video -->
     <section class="section">
         <div class="ft-container">
@@ -987,7 +867,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="ft-video-card" id="ftVideoTrigger" role="button" tabindex="0" aria-label="Watch virtual factory tour">
                     <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1200&auto=format&fit=crop"
                         alt="TexEurop Factory Virtual Tour">
@@ -1009,7 +888,6 @@
             </div>
         </div>
     </section>
-
     <!-- 2. Key Facility Metrics -->
     <section class="section section-bg" style="padding: 56px 0;">
         <div class="ft-container">
@@ -1041,7 +919,6 @@
             </div>
         </div>
     </section>
-
     <!-- 3. Interactive Step-by-Step Production Journey -->
     <section class="section">
         <div class="ft-container">
@@ -1052,7 +929,6 @@
                     {{ __t('factory_tour.journey_subtitle', 'Click any stage below to inspect the equipment, workflow, and quality controls inside each floor.') }}
                 </p>
             </div>
-
             <div class="ft-journey-wrap">
                 <div class="ft-stage-list" id="ftStageList" role="tablist" aria-label="Production stages">
                     <button type="button" class="ft-stage-btn active" data-stage="0" role="tab" aria-selected="true">
@@ -1098,7 +974,6 @@
                         </span>
                     </button>
                 </div>
-
                 <div class="ft-stage-panel" id="ftStagePanel">
                     <div class="ft-stage-media">
                         <span class="ft-stage-tag" id="ftStageTag">Stage 01 • Knitting</span>
@@ -1121,7 +996,6 @@
             </div>
         </div>
     </section>
-
     <!-- 4. Filterable Factory Photo Gallery -->
     <section class="section section-bg">
         <div class="ft-container">
@@ -1132,7 +1006,6 @@
                     {{ __t('factory_tour.gallery_subtitle', 'Browse real moments across our production departments, machinery bays, quality lab, and workspace.') }}
                 </p>
             </div>
-
             <div class="ft-filter-bar" id="ftFilterBar">
                 <button type="button" class="ft-filter-btn active" data-filter="all">All Areas</button>
                 <button type="button" class="ft-filter-btn" data-filter="production">Production</button>
@@ -1140,7 +1013,6 @@
                 <button type="button" class="ft-filter-btn" data-filter="quality">Quality Lab</button>
                 <button type="button" class="ft-filter-btn" data-filter="safety">Safety & Welfare</button>
             </div>
-
             <div class="ft-gallery-grid" id="ftGalleryGrid">
                 <div class="ft-gallery-item" data-category="production"
                     data-src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop"
@@ -1152,7 +1024,6 @@
                         <strong>Precision Sewing Floor</strong>
                     </div>
                 </div>
-
                 <div class="ft-gallery-item" data-category="machinery"
                     data-src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1200&auto=format&fit=crop"
                     data-title="Fabric Knitting & Rolling" data-cat="Machinery">
@@ -1163,7 +1034,6 @@
                         <strong>Fabric Knitting & Rolling</strong>
                     </div>
                 </div>
-
                 <div class="ft-gallery-item" data-category="quality"
                     data-src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop"
                     data-title="In-House Textile Testing Lab" data-cat="Quality Lab">
@@ -1174,7 +1044,6 @@
                         <strong>In-House Textile Testing Lab</strong>
                     </div>
                 </div>
-
                 <div class="ft-gallery-item" data-category="production"
                     data-src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1200&auto=format&fit=crop"
                     data-title="Finished Garment Inspection" data-cat="Production">
@@ -1185,7 +1054,6 @@
                         <strong>Finished Garment Inspection</strong>
                     </div>
                 </div>
-
                 <div class="ft-gallery-item" data-category="machinery"
                     data-src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop"
                     data-title="Automated Workflow Engineering" data-cat="Machinery">
@@ -1196,7 +1064,6 @@
                         <strong>Automated Workflow Engineering</strong>
                     </div>
                 </div>
-
                 <div class="ft-gallery-item" data-category="safety"
                     data-src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop"
                     data-title="Skilled Workforce & Team Safety" data-cat="Safety & Welfare">
@@ -1210,7 +1077,6 @@
             </div>
         </div>
     </section>
-
     <!-- 5. Safety, Compliance & Sustainability -->
     <section class="section">
         <div class="ft-container">
@@ -1242,7 +1108,6 @@
             </div>
         </div>
     </section>
-
     <!-- 6. Closing CTA Section -->
     <section class="section" style="padding-top: 0;">
         <div class="ft-container">
@@ -1265,7 +1130,6 @@
             </div>
         </div>
     </section>
-
     <!-- Lightbox Modal -->
     <div class="ft-modal" id="ftLightbox" role="dialog" aria-modal="true" aria-label="Gallery preview">
         <div class="ft-modal-content">
@@ -1290,7 +1154,6 @@
             </div>
         </div>
     </div>
-
     <!-- Video Modal -->
     <div class="ft-modal" id="ftVideoModal" role="dialog" aria-modal="true" aria-label="Factory tour video">
         <div class="ft-modal-content">
@@ -1306,7 +1169,6 @@
             </div>
         </div>
     </div>
-
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // ===== Interactive Production Stages =====
@@ -1378,27 +1240,23 @@
                     ]
                 }
             ];
-
             const stageButtons = document.querySelectorAll('.ft-stage-btn');
             const stageTag = document.getElementById('ftStageTag');
             const stageTitle = document.getElementById('ftStageTitle');
             const stageDesc = document.getElementById('ftStageDesc');
             const stageImg = document.getElementById('ftStageImg');
             const stageSpecs = document.getElementById('ftStageSpecs');
-
             stageButtons.forEach(function(btn) {
                 btn.addEventListener('click', function() {
                     const idx = parseInt(btn.getAttribute('data-stage'), 10);
                     const data = stages[idx];
                     if (!data) return;
-
                     stageButtons.forEach(function(b) {
                         b.classList.remove('active');
                         b.setAttribute('aria-selected', 'false');
                     });
                     btn.classList.add('active');
                     btn.setAttribute('aria-selected', 'true');
-
                     stageImg.style.opacity = '0.3';
                     setTimeout(function() {
                         stageTag.textContent = data.tag;
@@ -1413,17 +1271,14 @@
                     }, 120);
                 });
             });
-
             // ===== Gallery Filtering =====
             const filterBtns = document.querySelectorAll('.ft-filter-btn');
             const galleryItems = Array.from(document.querySelectorAll('.ft-gallery-item'));
-
             filterBtns.forEach(function(btn) {
                 btn.addEventListener('click', function() {
                     const filter = btn.getAttribute('data-filter');
                     filterBtns.forEach(function(b) { b.classList.remove('active'); });
                     btn.classList.add('active');
-
                     galleryItems.forEach(function(item) {
                         const cat = item.getAttribute('data-category');
                         if (filter === 'all' || cat === filter) {
@@ -1434,7 +1289,6 @@
                     });
                 });
             });
-
             // ===== Lightbox Modal =====
             const lightbox = document.getElementById('ftLightbox');
             const lbImg = document.getElementById('ftLightboxImg');
@@ -1444,10 +1298,8 @@
             const lbClose = document.getElementById('ftLightboxClose');
             const lbPrev = document.getElementById('ftLightboxPrev');
             const lbNext = document.getElementById('ftLightboxNext');
-
             let visibleItems = [];
             let currentIndex = 0;
-
             function showLightboxAt(idx) {
                 if (!visibleItems.length) return;
                 currentIndex = (idx + visibleItems.length) % visibleItems.length;
@@ -1458,7 +1310,6 @@
                 lbCat.textContent = el.getAttribute('data-cat');
                 lbCounter.textContent = (currentIndex + 1) + ' / ' + visibleItems.length;
             }
-
             galleryItems.forEach(function(item) {
                 item.addEventListener('click', function() {
                     visibleItems = galleryItems.filter(function(el) {
@@ -1469,30 +1320,25 @@
                     lightbox.classList.add('open');
                 });
             });
-
             function closeLightbox() {
                 lightbox.classList.remove('open');
             }
-
             lbClose.addEventListener('click', closeLightbox);
             lbPrev.addEventListener('click', function() { showLightboxAt(currentIndex - 1); });
             lbNext.addEventListener('click', function() { showLightboxAt(currentIndex + 1); });
             lightbox.addEventListener('click', function(e) {
                 if (e.target === lightbox) closeLightbox();
             });
-
             // ===== Video Modal =====
             const videoModal = document.getElementById('ftVideoModal');
             const videoTrigger = document.getElementById('ftVideoTrigger');
             const videoClose = document.getElementById('ftVideoClose');
-
             function openVideo() {
                 videoModal.classList.add('open');
             }
             function closeVideo() {
                 videoModal.classList.remove('open');
             }
-
             videoTrigger.addEventListener('click', openVideo);
             videoTrigger.addEventListener('keydown', function(e) {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -1504,7 +1350,6 @@
             videoModal.addEventListener('click', function(e) {
                 if (e.target === videoModal) closeVideo();
             });
-
             // ===== Keyboard Controls =====
             document.addEventListener('keydown', function(e) {
                 if (lightbox.classList.contains('open')) {

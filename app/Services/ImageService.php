@@ -91,7 +91,7 @@ class ImageService
     }
 
     /**
-     * Update an image (delete old and store new).
+     * Update an image (store new first, then delete old only on success).
      */
     public function updateImage(
         $newFile,
@@ -100,10 +100,13 @@ class ImageService
         int $width = 800,
         int $quality = 75
     ): string {
-        if ($oldImagePath) {
+        $newPath = $this->storeImage($newFile, $directory, $width, $quality);
+
+        if ($oldImagePath && $oldImagePath !== $newPath) {
             $this->deleteImage($oldImagePath);
         }
-        return $this->storeImage($newFile, $directory, $width, $quality);
+
+        return $newPath;
     }
 
     /**

@@ -71,3 +71,41 @@ if (!function_exists('cbFirst')) {
         return $cache[$group];
     }
 }
+
+if (!function_exists('site_image')) {
+    /**
+     * Resolve an image path to a valid URL, falling back to no_image.jpg
+     * when the path is empty or the file is missing on the server.
+     */
+    function site_image(?string $path, string $fallback = 'images/frontend/no_image.jpg'): string
+    {
+        $fallbackUrl = asset($fallback);
+
+        if ($path === null || trim($path) === '') {
+            return $fallbackUrl;
+        }
+
+        $path = trim($path);
+
+        if (\Illuminate\Support\Str::startsWith($path, ['http://', 'https://'])) {
+            $appUrl = rtrim(url('/'), '/');
+            if (!\Illuminate\Support\Str::startsWith($path, $appUrl)) {
+                return $path;
+            }
+            $path = ltrim(substr($path, strlen($appUrl)), '/');
+        }
+
+        $relativePath = ltrim($path, '/');
+
+        if (is_file(public_path($relativePath))) {
+            return asset($relativePath);
+        }
+
+        $storageRelative = ltrim(preg_replace('#^storage/#', '', $relativePath), '/');
+        if ($storageRelative !== '' && is_file(public_path('storage/' . $storageRelative))) {
+            return asset('storage/' . $storageRelative);
+        }
+
+        return $fallbackUrl;
+    }
+}

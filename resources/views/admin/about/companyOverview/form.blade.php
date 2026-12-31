@@ -264,7 +264,9 @@
                             <span><i class="fa-solid fa-images"></i> Right Side Images (3D Spiral)</span>
                         </div>
                         @php
-                            $existingOverviewImages = $overview['overview_images'] ?? [];
+                            $existingOverviewImages = session()->hasOldInput()
+                                ? old('existing_overview_images', [])
+                                : ($overview['overview_images'] ?? []);
                             if (is_string($existingOverviewImages)) {
                                 $existingOverviewImages = json_decode($existingOverviewImages, true);
                             }
@@ -491,16 +493,22 @@
                                 </div>
                                 <div class="form-group" style="margin-bottom: 0;">
                                     <label class="form-label">Card Image</label>
-                                    @if (!empty($c['image']))
+                                    @php
+                                        $existingCommitmentImg = $c['image'] ?? ($c['existing_image'] ?? '');
+                                    @endphp
+                                    @if (!empty($existingCommitmentImg))
                                         <div style="margin-bottom: 8px;">
-                                            <img src="{{ asset('storage/' . $c['image']) }}" alt="Preview"
+                                            <img src="{{ site_image($existingCommitmentImg) }}" alt="Preview"
                                                 style="max-height: 70px; border-radius: 6px;">
                                         </div>
                                     @endif
                                     <input type="file" name="cards[commitment][{{ $i }}][image]"
                                         class="form-control" accept="image/*">
                                     <input type="hidden" name="cards[commitment][{{ $i }}][existing_image]"
-                                        value="{{ $c['image'] ?? '' }}">
+                                        value="{{ $existingCommitmentImg }}">
+                                    @error("cards.commitment.{$i}.image")
+                                        <div class="ab-error">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
                         @endforeach
@@ -611,16 +619,22 @@
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Icon Image (58×58px)</label>
+                                    @php
+                                        $existingWhyImg = $c['icon_image'] ?? ($c['existing_icon_image'] ?? '');
+                                    @endphp
                                     <div style="display: flex; align-items: center; gap: 10px;">
                                         <img class="ab-why-preview"
-                                            src="{{ !empty($c['icon_image']) ? asset('storage/' . $c['icon_image']) : '' }}"
+                                            src="{{ !empty($existingWhyImg) ? site_image($existingWhyImg) : '' }}"
                                             alt=""
-                                            style="width: 58px; height: 58px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-color); flex-shrink: 0; {{ !empty($c['icon_image']) ? 'display:block;' : 'display:none;' }}">
+                                            style="width: 58px; height: 58px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-color); flex-shrink: 0; {{ !empty($existingWhyImg) ? 'display:block;' : 'display:none;' }}">
                                         <input type="file" name="cards[why][{{ $i }}][icon_image]"
                                             class="form-control" accept="image/*" onchange="previewWhyIconImage(this)">
                                     </div>
                                     <input type="hidden" name="cards[why][{{ $i }}][existing_icon_image]"
-                                        value="{{ $c['icon_image'] ?? '' }}">
+                                        value="{{ $existingWhyImg }}">
+                                    @error("cards.why.{$i}.icon_image")
+                                        <div class="ab-error">{{ $message }}</div>
+                                    @enderror
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Title</label>

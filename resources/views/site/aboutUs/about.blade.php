@@ -964,9 +964,7 @@
                                         @for ($i = 0; $i < $spiralTotal; $i++)
                                             @php
                                                 $imagePath = $overviewImages[$i % $spiralSourceCount];
-                                                $imageUrl = Str::startsWith($imagePath, ['http://', 'https://'])
-                                                    ? $imagePath
-                                                    : asset('storage/' . $imagePath);
+                                                $imageUrl = site_image($imagePath);
                                             @endphp
                                             <div class="infinite-spiral__item" role="listitem"
                                                 aria-label="{{ $overview['who_heading'] ?? '' }} {{ $i + 1 }}">
@@ -1057,11 +1055,8 @@
                                                 <div class="about-commit-fallback">
                                                     <i class="fa-solid {{ $commitmentFallbackIcons[$index % count($commitmentFallbackIcons)] }}"></i>
                                                 </div>
-                                                @if (!empty($commitmentCard['image']))
-                                                    <img src="{{ asset('storage/' . $commitmentCard['image']) }}"
-                                                        alt="{{ $commitmentCard['title'] ?? '' }}"
-                                                        onerror="this.style.display='none'">
-                                                @endif
+                                                <img src="{{ site_image($commitmentCard['image'] ?? null) }}"
+                                                    alt="{{ $commitmentCard['title'] ?? '' }}">
                                             </div>
                                             <div class="about-commit-body">
                                                 <h3>{{ $commitmentCard['title'] ?? '' }}</h3>
@@ -1083,11 +1078,8 @@
                                         <div class="about-commit-fallback">
                                             <i class="fa-solid {{ $commitmentFallbackIcons[$index % count($commitmentFallbackIcons)] }}"></i>
                                         </div>
-                                        @if (!empty($commitmentCard['image']))
-                                            <img src="{{ asset('storage/' . $commitmentCard['image']) }}"
-                                                alt="{{ $commitmentCard['title'] ?? '' }}"
-                                                onerror="this.style.display='none'">
-                                        @endif
+                                        <img src="{{ site_image($commitmentCard['image'] ?? null) }}"
+                                            alt="{{ $commitmentCard['title'] ?? '' }}">
                                     </div>
                                     <div class="about-commit-body">
                                         <h3>{{ $commitmentCard['title'] ?? '' }}</h3>
@@ -1165,10 +1157,8 @@
                                     @foreach ($whyCardsList as $whyCard)
                                         <div class="about-why-card">
                                             <div class="about-why-icon">
-                                                @if (!empty($whyCard['icon_image']))
-                                                    <img src="{{ asset('storage/' . $whyCard['icon_image']) }}"
-                                                        alt="{{ $whyCard['title'] ?? '' }}">
-                                                @endif
+                                                <img src="{{ site_image($whyCard['icon_image'] ?? null) }}"
+                                                    alt="{{ $whyCard['title'] ?? '' }}">
                                             </div>
                                             <h4>{{ $whyCard['title'] ?? '' }}</h4>
                                             <p>{{ $whyCard['text'] ?? '' }}</p>
@@ -1185,10 +1175,8 @@
                             @foreach ($whyCardsList as $whyCard)
                                 <div class="about-why-card">
                                     <div class="about-why-icon">
-                                        @if (!empty($whyCard['icon_image']))
-                                            <img src="{{ asset('storage/' . $whyCard['icon_image']) }}"
-                                                alt="{{ $whyCard['title'] ?? '' }}">
-                                        @endif
+                                        <img src="{{ site_image($whyCard['icon_image'] ?? null) }}"
+                                            alt="{{ $whyCard['title'] ?? '' }}">
                                     </div>
                                     <h4>{{ $whyCard['title'] ?? '' }}</h4>
                                     <p>{{ $whyCard['text'] ?? '' }}</p>
