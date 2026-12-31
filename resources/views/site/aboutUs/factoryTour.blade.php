@@ -1,4 +1,4 @@
-﻿@extends('layouts/site')
+@extends('layouts/site')
 @section('title', __t('factory_tour.title', 'Factory Tour - TexEurop'))
 @section('styles')
     <style>
@@ -901,55 +901,56 @@
         'title' => __t('factory_tour.heading', 'Factory Tour'),
         'subtitle' => __t(
             'factory_tour.breadcrumb_subtitle',
-            'Step inside our vertically integrated knitwear manufacturing facility and explore every stage of production.'
-        ),
+            'Step inside our vertically integrated knitwear manufacturing facility and explore every stage of production.'),
         'image' => 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1600&auto=format&fit=crop',
-        'items' => [
-            ['label' => __t('about_page.heading', 'About Us'), 'url' => route('site.about-us')],
-        ],
+        'items' => [['label' => __t('about_page.heading', 'About Us'), 'url' => route('site.about-us')]],
     ])
-
     @if (!$factoryTour)
         <section class="section">
             <div class="ft-container" style="text-align: center; padding: 80px 24px;">
-                <i class="fa-solid fa-folder-open" style="font-size: 48px; color: var(--text-light); margin-bottom: 16px; display: block;"></i>
+                <i class="fa-solid fa-folder-open"
+                    style="font-size: 48px; color: var(--text-light); margin-bottom: 16px; display: block;"></i>
                 <h2 style="font-size: 24px; font-weight: 700; color: var(--primary); margin: 0 0 8px;">No Data Found</h2>
-                <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Factory Tour page content is not available right now.</p>
+                <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Factory Tour page content is not available
+                    right now.</p>
             </div>
         </section>
     @else
         @php
             $overview = $factoryTour->overview ?? [];
-            $highlightsList = is_array($overview['highlights'] ?? null) ? array_values(array_filter($overview['highlights'])) : [];
-
+            $highlightsList = is_array($overview['highlights'] ?? null)
+                ? array_values(array_filter($overview['highlights']))
+                : [];
             $stats = $factoryTour->stats ?? [];
             $statsList = is_array($stats['items'] ?? null) ? array_values($stats['items']) : [];
-
             $journey = $factoryTour->journey ?? [];
             $stageList = is_array($journey['stages'] ?? null) ? array_values($journey['stages']) : [];
-
             $gallery = $factoryTour->gallery ?? [];
             $galleryItems = is_array($gallery['items'] ?? null) ? array_values($gallery['items']) : [];
-            $galleryCategories = array_values(array_unique(array_filter(array_map(fn($g) => trim($g['category'] ?? ''), $galleryItems))));
-
+            $galleryCategories = array_values(
+                array_unique(array_filter(array_map(fn($g) => trim($g['category'] ?? ''), $galleryItems))),
+            );
             $equipment = $factoryTour->equipment ?? [];
             $equipmentCards = is_array($equipment['cards'] ?? null) ? array_values($equipment['cards']) : [];
-
             $safety = $factoryTour->safety ?? [];
             $safetyCards = is_array($safety['cards'] ?? null) ? array_values($safety['cards']) : [];
-
             $closingCta = $factoryTour->closing_cta ?? [];
-
             $resolveImg = function ($path, $fallback = '') {
-                if (empty($path)) return $fallback;
+                if (empty($path)) {
+                    return $fallback;
+                }
                 return \Illuminate\Support\Str::startsWith($path, ['http://', 'https://'])
                     ? $path
                     : asset('storage/' . $path);
             };
         @endphp
-
         <!-- 1. Factory Overview & Virtual Tour Video -->
-        @if (!empty($overview['intro_label']) || !empty($overview['intro_heading']) || !empty($overview['intro_text_1']) || count($highlightsList) > 0 || !empty($overview['video_thumbnail']))
+        @if (
+            !empty($overview['intro_label']) ||
+                !empty($overview['intro_heading']) ||
+                !empty($overview['intro_text_1']) ||
+                count($highlightsList) > 0 ||
+                !empty($overview['video_url']))
             <section class="section">
                 <div class="ft-container">
                     <div class="ft-intro-grid">
@@ -966,9 +967,6 @@
                             @if (!empty($overview['intro_text_1']))
                                 <p class="ft-lead">{!! nl2br(e($overview['intro_text_1'])) !!}</p>
                             @endif
-                            @if (!empty($overview['intro_text_2']))
-                                <p class="ft-lead">{!! nl2br(e($overview['intro_text_2'])) !!}</p>
-                            @endif
                             @if (count($highlightsList) > 0)
                                 <div class="ft-highlights">
                                     @foreach ($highlightsList as $hl)
@@ -980,11 +978,8 @@
                                 </div>
                             @endif
                         </div>
-
-                        <div class="ft-video-card" id="ftVideoTrigger" role="button" tabindex="0" aria-label="Watch virtual factory tour"
-                            data-video-url="{{ $overview['video_url'] ?? '' }}">
-                            <img src="{{ $resolveImg($overview['video_thumbnail'] ?? null, 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1200&auto=format&fit=crop') }}"
-                                alt="{{ $overview['video_title'] ?? 'Factory Virtual Tour' }}">
+                        <div class="ft-video-card" id="ftVideoTrigger" role="button" tabindex="0"
+                            aria-label="Watch virtual factory tour" data-video-url="{{ $overview['video_url'] ?? '' }}">
                             <div class="ft-video-overlay">
                                 <button type="button" class="ft-play-btn" aria-label="Play factory tour video">
                                     <i class="fa-solid fa-play"></i>
@@ -999,18 +994,12 @@
                                         <span>{{ $overview['video_sub'] }}</span>
                                     @endif
                                 </div>
-                                @if (!empty($overview['video_duration']))
-                                    <div class="ft-duration-badge">
-                                        <i class="fa-regular fa-clock"></i> {{ $overview['video_duration'] }}
-                                    </div>
-                                @endif
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
         @endif
-
         <!-- 2. Key Facility Metrics -->
         @if (count($statsList) > 0)
             <section class="section section-bg" style="padding: 56px 0;">
@@ -1028,7 +1017,8 @@
                     <div class="ft-stats-grid">
                         @foreach ($statsList as $stat)
                             <div class="ft-stat-card">
-                                <div class="ft-stat-icon"><i class="{{ $stat['icon'] ?? 'fa-solid fa-chart-simple' }}"></i></div>
+                                <div class="ft-stat-icon"><i class="{{ $stat['icon'] ?? 'fa-solid fa-chart-simple' }}"></i>
+                                </div>
                                 <div class="ft-stat-num">{{ $stat['value'] ?? '' }}</div>
                                 <div class="ft-stat-label">{{ $stat['label'] ?? '' }}</div>
                             </div>
@@ -1037,20 +1027,23 @@
                 </div>
             </section>
         @endif
-
         <!-- 3. Interactive Step-by-Step Production Journey -->
         @if (count($stageList) > 0)
             @php
                 $firstStage = $stageList[0];
-                $stagesPayload = array_map(function ($s, $idx) use ($resolveImg) {
-                    return [
-                        'tag' => !empty($s['tag']) ? $s['tag'] : 'Stage ' . str_pad($idx + 1, 2, '0', STR_PAD_LEFT),
-                        'title' => $s['title'] ?? '',
-                        'desc' => $s['desc'] ?? '',
-                        'img' => $resolveImg($s['image'] ?? null, 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1000&auto=format&fit=crop'),
-                        'specs' => is_array($s['specs'] ?? null) ? array_values(array_filter($s['specs'])) : [],
-                    ];
-                }, $stageList, array_keys($stageList));
+                $stagesPayload = array_map(
+                    function ($s, $idx) use ($resolveImg) {
+                        return [
+                            'tag' => !empty($s['tag']) ? $s['tag'] : 'Stage ' . str_pad($idx + 1, 2, '0', STR_PAD_LEFT),
+                            'title' => $s['title'] ?? '',
+                            'desc' => $s['desc'] ?? '',
+                            'img' => $resolveImg($s['image'] ?? null),
+                            'specs' => is_array($s['specs'] ?? null) ? array_values(array_filter($s['specs'])) : [],
+                        ];
+                    },
+                    $stageList,
+                    array_keys($stageList),
+                );
             @endphp
             <section class="section">
                 <div class="ft-container">
@@ -1067,11 +1060,12 @@
                             @endif
                         </div>
                     @endif
-
                     <div class="ft-journey-wrap">
                         <div class="ft-stage-list" id="ftStageList" role="tablist" aria-label="Production stages">
                             @foreach ($stageList as $idx => $stg)
-                                <button type="button" class="ft-stage-btn {{ $idx === 0 ? 'active' : '' }}" data-stage="{{ $idx }}" role="tab" aria-selected="{{ $idx === 0 ? 'true' : 'false' }}">
+                                <button type="button" class="ft-stage-btn {{ $idx === 0 ? 'active' : '' }}"
+                                    data-stage="{{ $idx }}" role="tab"
+                                    aria-selected="{{ $idx === 0 ? 'true' : 'false' }}">
                                     <span class="ft-stage-num">{{ str_pad($idx + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                     <span class="ft-stage-meta">
                                         <strong>{{ $stg['title'] ?? '' }}</strong>
@@ -1080,11 +1074,12 @@
                                 </button>
                             @endforeach
                         </div>
-
                         <div class="ft-stage-panel" id="ftStagePanel">
                             <div class="ft-stage-media">
                                 <span class="ft-stage-tag" id="ftStageTag">{{ $stagesPayload[0]['tag'] }}</span>
-                                <img id="ftStageImg" src="{{ $stagesPayload[0]['img'] }}" alt="{{ $stagesPayload[0]['title'] }}">
+                                <img id="ftStageImg" src="{{ $stagesPayload[0]['img'] }}"
+                                    alt="{{ $stagesPayload[0]['title'] }}"
+                                    style="{{ empty($stagesPayload[0]['img']) ? 'display:none;' : '' }}">
                             </div>
                             <div class="ft-stage-body">
                                 <h3 id="ftStageTitle">{{ $stagesPayload[0]['title'] }}</h3>
@@ -1100,7 +1095,6 @@
                 </div>
             </section>
         @endif
-
         <!-- 4. Filterable Factory Photo Gallery -->
         @if (count($galleryItems) > 0)
             <section class="section section-bg">
@@ -1118,26 +1112,28 @@
                             @endif
                         </div>
                     @endif
-
                     @if (count($galleryCategories) > 1)
                         <div class="ft-filter-bar" id="ftFilterBar">
                             <button type="button" class="ft-filter-btn active" data-filter="all">All Areas</button>
                             @foreach ($galleryCategories as $cat)
-                                <button type="button" class="ft-filter-btn" data-filter="{{ \Illuminate\Support\Str::slug($cat) }}">{{ $cat }}</button>
+                                <button type="button" class="ft-filter-btn"
+                                    data-filter="{{ \Illuminate\Support\Str::slug($cat) }}">{{ $cat }}</button>
                             @endforeach
                         </div>
                     @endif
-
                     <div class="ft-gallery-grid" id="ftGalleryGrid">
                         @foreach ($galleryItems as $g)
                             @php
-                                $gImg = $resolveImg($g['image'] ?? null, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop');
+                                $gImg = $resolveImg($g['image'] ?? null);
                                 $gCat = $g['category'] ?? 'Production';
                             @endphp
                             <div class="ft-gallery-item" data-category="{{ \Illuminate\Support\Str::slug($gCat) }}"
-                                data-src="{{ $gImg }}" data-title="{{ $g['title'] ?? '' }}" data-cat="{{ $gCat }}">
-                                <img src="{{ $gImg }}" alt="{{ $g['title'] ?? '' }}" loading="lazy">
-                                <div class="ft-gallery-zoom"><i class="fa-solid fa-expand"></i></div>
+                                data-src="{{ $gImg }}" data-title="{{ $g['title'] ?? '' }}"
+                                data-cat="{{ $gCat }}">
+                                @if (!empty($gImg))
+                                    <img src="{{ $gImg }}" alt="{{ $g['title'] ?? '' }}" loading="lazy">
+                                    <div class="ft-gallery-zoom"><i class="fa-solid fa-expand"></i></div>
+                                @endif
                                 <div class="ft-gallery-caption">
                                     <span>{{ $gCat }}</span>
                                     <strong>{{ $g['title'] ?? '' }}</strong>
@@ -1148,7 +1144,6 @@
                 </div>
             </section>
         @endif
-
         <!-- 5. Machinery & Production Capacity -->
         @if (count($equipmentCards) > 0)
             <section class="section">
@@ -1167,7 +1162,8 @@
                         @foreach ($equipmentCards as $eq)
                             <div class="ft-equip-card">
                                 <div class="ft-equip-head">
-                                    <div class="ft-equip-icon"><i class="{{ $eq['icon'] ?? 'fa-solid fa-gears' }}"></i></div>
+                                    <div class="ft-equip-icon"><i class="{{ $eq['icon'] ?? 'fa-solid fa-gears' }}"></i>
+                                    </div>
                                     <div class="ft-equip-title">
                                         <h4>{{ $eq['title'] ?? '' }}</h4>
                                         @if (!empty($eq['subtitle']))
@@ -1191,7 +1187,6 @@
                 </div>
             </section>
         @endif
-
         <!-- 6. Safety, Compliance & Sustainability -->
         @if (count($safetyCards) > 0)
             <section class="section">
@@ -1209,7 +1204,8 @@
                     <div class="ft-safety-grid">
                         @foreach ($safetyCards as $sf)
                             <div class="ft-safety-card">
-                                <div class="ft-safety-icon"><i class="{{ $sf['icon'] ?? 'fa-solid fa-shield-halved' }}"></i></div>
+                                <div class="ft-safety-icon"><i
+                                        class="{{ $sf['icon'] ?? 'fa-solid fa-shield-halved' }}"></i></div>
                                 <h4>{{ $sf['title'] ?? '' }}</h4>
                                 <p>{{ $sf['text'] ?? '' }}</p>
                             </div>
@@ -1218,9 +1214,12 @@
                 </div>
             </section>
         @endif
-
         <!-- 7. Closing CTA Section -->
-        @if (!empty($closingCta['heading']) || !empty($closingCta['text']) || !empty($closingCta['primary_text']) || !empty($closingCta['secondary_text']))
+        @if (
+            !empty($closingCta['heading']) ||
+                !empty($closingCta['text']) ||
+                !empty($closingCta['primary_text']) ||
+                !empty($closingCta['secondary_text']))
             <section class="section" style="padding-top: 0;">
                 <div class="ft-container">
                     <div class="ft-cta-box">
@@ -1233,12 +1232,14 @@
                         @if (!empty($closingCta['primary_text']) || !empty($closingCta['secondary_text']))
                             <div class="ft-cta-actions">
                                 @if (!empty($closingCta['primary_text']))
-                                    <a href="{{ url($closingCta['primary_link'] ?: '/contact') }}" class="btn btn-primary btn-lg">
+                                    <a href="{{ url($closingCta['primary_link'] ?: '/contact') }}"
+                                        class="btn btn-primary btn-lg">
                                         <i class="fa-solid fa-calendar-check"></i> {{ $closingCta['primary_text'] }}
                                     </a>
                                 @endif
                                 @if (!empty($closingCta['secondary_text']))
-                                    <a href="{{ url($closingCta['secondary_link'] ?: '/catalog') }}" class="btn btn-outline-light btn-lg">
+                                    <a href="{{ url($closingCta['secondary_link'] ?: '/catalog') }}"
+                                        class="btn btn-outline-light btn-lg">
                                         <i class="fa-solid fa-shirt"></i> {{ $closingCta['secondary_text'] }}
                                     </a>
                                 @endif
@@ -1248,7 +1249,6 @@
                 </div>
             </section>
         @endif
-
         <!-- Lightbox Modal -->
         <div class="ft-modal" id="ftLightbox" role="dialog" aria-modal="true" aria-label="Gallery preview">
             <div class="ft-modal-content">
@@ -1273,7 +1273,6 @@
                 </div>
             </div>
         </div>
-
         <!-- Video Modal -->
         <div class="ft-modal" id="ftVideoModal" role="dialog" aria-modal="true" aria-label="Factory tour video">
             <div class="ft-modal-content">
@@ -1283,7 +1282,6 @@
                 <div id="ftVideoContainer"></div>
             </div>
         </div>
-
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 // ===== Interactive Production Stages =====
@@ -1294,7 +1292,6 @@
                 const stageDesc = document.getElementById('ftStageDesc');
                 const stageImg = document.getElementById('ftStageImg');
                 const stageSpecs = document.getElementById('ftStageSpecs');
-
                 stageButtons.forEach(function(btn) {
                     btn.addEventListener('click', function() {
                         const idx = parseInt(btn.getAttribute('data-stage'), 10);
@@ -1312,28 +1309,36 @@
                             if (stageTitle) stageTitle.textContent = data.title;
                             if (stageDesc) stageDesc.textContent = data.desc;
                             if (stageImg) {
-                                stageImg.src = data.img;
-                                stageImg.alt = data.title;
-                                stageImg.style.opacity = '1';
+                                if (data.img) {
+                                    stageImg.src = data.img;
+                                    stageImg.alt = data.title;
+                                    stageImg.style.display = 'block';
+                                    stageImg.style.opacity = '1';
+                                } else {
+                                    stageImg.removeAttribute('src');
+                                    stageImg.style.display = 'none';
+                                }
                             }
                             if (stageSpecs) {
                                 stageSpecs.innerHTML = (data.specs || []).map(function(s) {
-                                    const safe = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                                    return '<li><i class="fa-solid fa-check"></i><span>' + safe + '</span></li>';
+                                    const safe = s.replace(/&/g, '&amp;').replace(/</g,
+                                        '&lt;').replace(/>/g, '&gt;');
+                                    return '<li><i class="fa-solid fa-check"></i><span>' +
+                                        safe + '</span></li>';
                                 }).join('');
                             }
                         }, 120);
                     });
                 });
-
                 // ===== Gallery Filtering =====
                 const filterBtns = document.querySelectorAll('.ft-filter-btn');
                 const galleryItems = Array.from(document.querySelectorAll('.ft-gallery-item'));
-
                 filterBtns.forEach(function(btn) {
                     btn.addEventListener('click', function() {
                         const filter = btn.getAttribute('data-filter');
-                        filterBtns.forEach(function(b) { b.classList.remove('active'); });
+                        filterBtns.forEach(function(b) {
+                            b.classList.remove('active');
+                        });
                         btn.classList.add('active');
                         galleryItems.forEach(function(item) {
                             const cat = item.getAttribute('data-category');
@@ -1345,7 +1350,6 @@
                         });
                     });
                 });
-
                 // ===== Lightbox Modal =====
                 const lightbox = document.getElementById('ftLightbox');
                 const lbImg = document.getElementById('ftLightboxImg');
@@ -1355,10 +1359,8 @@
                 const lbClose = document.getElementById('ftLightboxClose');
                 const lbPrev = document.getElementById('ftLightboxPrev');
                 const lbNext = document.getElementById('ftLightboxNext');
-
                 let visibleItems = [];
                 let currentIndex = 0;
-
                 function showLightboxAt(idx) {
                     if (!visibleItems.length) return;
                     currentIndex = (idx + visibleItems.length) % visibleItems.length;
@@ -1369,48 +1371,54 @@
                     lbCat.textContent = el.getAttribute('data-cat');
                     lbCounter.textContent = (currentIndex + 1) + ' / ' + visibleItems.length;
                 }
-
                 galleryItems.forEach(function(item) {
                     item.addEventListener('click', function() {
+                        if (!item.getAttribute('data-src')) return;
                         visibleItems = galleryItems.filter(function(el) {
-                            return !el.classList.contains('is-hidden');
+                            return !el.classList.contains('is-hidden') && el.getAttribute(
+                                'data-src');
                         });
                         const idx = visibleItems.indexOf(item);
                         showLightboxAt(idx >= 0 ? idx : 0);
                         if (lightbox) lightbox.classList.add('open');
                     });
                 });
-
                 function closeLightbox() {
                     if (lightbox) lightbox.classList.remove('open');
                 }
-
                 if (lbClose) lbClose.addEventListener('click', closeLightbox);
-                if (lbPrev) lbPrev.addEventListener('click', function() { showLightboxAt(currentIndex - 1); });
-                if (lbNext) lbNext.addEventListener('click', function() { showLightboxAt(currentIndex + 1); });
+                if (lbPrev) lbPrev.addEventListener('click', function() {
+                    showLightboxAt(currentIndex - 1);
+                });
+                if (lbNext) lbNext.addEventListener('click', function() {
+                    showLightboxAt(currentIndex + 1);
+                });
                 if (lightbox) {
                     lightbox.addEventListener('click', function(e) {
                         if (e.target === lightbox) closeLightbox();
                     });
                 }
-
                 // ===== Video Modal =====
                 const videoModal = document.getElementById('ftVideoModal');
                 const videoTrigger = document.getElementById('ftVideoTrigger');
                 const videoClose = document.getElementById('ftVideoClose');
                 const videoContainer = document.getElementById('ftVideoContainer');
-
                 function openVideo() {
                     if (!videoModal || !videoContainer) return;
                     const url = (videoTrigger && videoTrigger.getAttribute('data-video-url')) || '';
                     if (url.trim() !== '') {
                         if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
-                            videoContainer.innerHTML = '<video controls autoplay style="width:100%;max-height:75vh;display:block;background:#000;"><source src="' + url + '"></video>';
+                            videoContainer.innerHTML =
+                                '<video controls autoplay style="width:100%;max-height:75vh;display:block;background:#000;"><source src="' +
+                                url + '"></video>';
                         } else {
-                            videoContainer.innerHTML = '<div style="aspect-ratio:16/9;background:#000;"><iframe src="' + url + '" style="width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+                            videoContainer.innerHTML = '<div style="aspect-ratio:16/9;background:#000;"><iframe src="' +
+                                url +
+                                '" style="width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
                         }
                     } else {
-                        videoContainer.innerHTML = '<div class="ft-video-placeholder"><i class="fa-solid fa-circle-play"></i><h3 style="margin:0 0 8px;font-size:22px;">Virtual Factory Tour Video</h3><p style="margin:0;max-width:460px;color:rgba(255,255,255,0.75);font-size:14px;">Add a YouTube embed URL or MP4 link from the admin panel to stream the walkthrough here.</p></div>';
+                        videoContainer.innerHTML =
+                            '<div class="ft-video-placeholder"><i class="fa-solid fa-circle-play"></i><h3 style="margin:0 0 8px;font-size:22px;">Virtual Factory Tour Video</h3><p style="margin:0;max-width:460px;color:rgba(255,255,255,0.75);font-size:14px;">Add a YouTube embed URL or MP4 link from the admin panel to stream the walkthrough here.</p></div>';
                     }
                     videoModal.classList.add('open');
                 }
@@ -1419,7 +1427,6 @@
                     videoModal.classList.remove('open');
                     if (videoContainer) videoContainer.innerHTML = '';
                 }
-
                 if (videoTrigger) {
                     videoTrigger.addEventListener('click', openVideo);
                     videoTrigger.addEventListener('keydown', function(e) {
@@ -1435,7 +1442,6 @@
                         if (e.target === videoModal) closeVideo();
                     });
                 }
-
                 // ===== Keyboard Controls =====
                 document.addEventListener('keydown', function(e) {
                     if (lightbox && lightbox.classList.contains('open')) {

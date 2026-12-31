@@ -76,14 +76,11 @@ class FactoryTourController extends Controller
             'intro_label' => 'required|string|max:255',
             'intro_heading' => 'required|string|max:255',
             'intro_text_1' => 'nullable|string',
-            'intro_text_2' => 'nullable|string',
             'highlights' => 'nullable|array',
             'highlights.*' => 'nullable|string|max:255',
             'video_title' => 'nullable|string|max:255',
             'video_sub' => 'nullable|string|max:255',
-            'video_duration' => 'nullable|string|max:50',
             'video_url' => 'nullable|string|max:500',
-            'video_thumbnail' => 'nullable|image|max:5120',
 
             'stats_label' => 'nullable|string|max:255',
             'stats_heading' => 'nullable|string|max:255',
@@ -142,20 +139,6 @@ class FactoryTourController extends Controller
     private function buildSectionData(Request $request): array
     {
         // 1. Overview & Virtual Tour Video
-        $videoThumbnail = $request->input('existing_video_thumbnail');
-        if ($request->hasFile('video_thumbnail')) {
-            $file = $request->file('video_thumbnail');
-            if ($file && $file->isValid()) {
-                $videoThumbnail = $this->imageService->updateImage(
-                    $file,
-                    'uploads/factory-tour/overview',
-                    $videoThumbnail,
-                    1200,
-                    75
-                );
-            }
-        }
-
         $highlights = array_values(array_filter(
             $request->input('highlights', []),
             fn($item) => !is_null($item) && trim($item) !== ''
@@ -165,13 +148,10 @@ class FactoryTourController extends Controller
             'intro_label' => $request->input('intro_label'),
             'intro_heading' => $request->input('intro_heading'),
             'intro_text_1' => $request->input('intro_text_1'),
-            'intro_text_2' => $request->input('intro_text_2'),
             'highlights' => $highlights,
             'video_title' => $request->input('video_title'),
             'video_sub' => $request->input('video_sub'),
-            'video_duration' => $request->input('video_duration'),
             'video_url' => $request->input('video_url'),
-            'video_thumbnail' => $videoThumbnail ?: null,
         ];
 
         // 2. Facility Metrics

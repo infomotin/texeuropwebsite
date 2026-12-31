@@ -200,15 +200,9 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="intro_text_1">Intro Paragraph 1</label>
+                        <label class="form-label" for="intro_text_1">Intro Paragraph</label>
                         <textarea id="intro_text_1" name="intro_text_1" class="form-control" rows="3"
                             placeholder="Designed for efficiency, precision, and worker well-being...">{{ old('intro_text_1', $overview['intro_text_1'] ?? '') }}</textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="intro_text_2">Intro Paragraph 2</label>
-                        <textarea id="intro_text_2" name="intro_text_2" class="form-control" rows="2"
-                            placeholder="Take a guided visual walk through our production floors...">{{ old('intro_text_2', $overview['intro_text_2'] ?? '') }}</textarea>
                     </div>
 
                     <div class="ftf-subcard">
@@ -243,35 +237,18 @@
                                     placeholder="Virtual Campus Walkthrough">
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="video_duration">Duration</label>
-                                <input type="text" id="video_duration" name="video_duration" class="form-control"
-                                    value="{{ old('video_duration', $overview['video_duration'] ?? '') }}"
-                                    placeholder="03:45">
+                                <label class="form-label" for="video_sub">Video Subtitle</label>
+                                <input type="text" id="video_sub" name="video_sub" class="form-control"
+                                    value="{{ old('video_sub', $overview['video_sub'] ?? '') }}"
+                                    placeholder="From yarn cone to export-ready shipment">
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label" for="video_sub">Video Subtitle</label>
-                            <input type="text" id="video_sub" name="video_sub" class="form-control"
-                                value="{{ old('video_sub', $overview['video_sub'] ?? '') }}"
-                                placeholder="From yarn cone to export-ready shipment">
-                        </div>
-                        <div class="form-group">
+                        <div class="form-group" style="margin-bottom: 0;">
                             <label class="form-label" for="video_url">Video Embed URL (Optional)</label>
                             <input type="text" id="video_url" name="video_url" class="form-control"
                                 value="{{ old('video_url', $overview['video_url'] ?? '') }}"
                                 placeholder="https://www.youtube.com/embed/...">
                             <div class="ftf-help">Paste a YouTube embed URL or direct MP4 URL.</div>
-                        </div>
-                        <div class="form-group" style="margin-bottom: 0;">
-                            <label class="form-label">Video Thumbnail Image</label>
-                            @if (!empty($overview['video_thumbnail']))
-                                <div style="margin-bottom: 8px;">
-                                    <img src="{{ asset('storage/' . $overview['video_thumbnail']) }}" alt="Thumbnail"
-                                        style="max-height: 90px; border-radius: 6px; border: 1px solid var(--border-color);">
-                                </div>
-                            @endif
-                            <input type="file" name="video_thumbnail" class="form-control" accept="image/*">
-                            <input type="hidden" name="existing_video_thumbnail" value="{{ $overview['video_thumbnail'] ?? '' }}">
                         </div>
                     </div>
                 </div>
