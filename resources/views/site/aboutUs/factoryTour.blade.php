@@ -1257,25 +1257,37 @@
                             @endforeach
                         </div>
                     @endif
-                    <div class="ft-gallery-grid" id="ftGalleryGrid">
-                        @foreach ($galleryItems as $g)
-                            @php
-                                $gImg = $resolveImg($g['image'] ?? null);
-                                $gCat = $g['category'] ?? 'Production';
-                            @endphp
-                            <div class="ft-gallery-item" data-category="{{ \Illuminate\Support\Str::slug($gCat) }}"
-                                data-src="{{ $gImg }}" data-title="{{ $g['title'] ?? '' }}"
-                                data-cat="{{ $gCat }}">
-                                @if (!empty($gImg))
-                                    <img src="{{ $gImg }}" alt="{{ $g['title'] ?? '' }}" loading="lazy">
-                                    <div class="ft-gallery-zoom"><i class="fa-solid fa-expand"></i></div>
-                                @endif
-                                <div class="ft-gallery-caption">
-                                    <span>{{ $gCat }}</span>
-                                    <strong>{{ $g['title'] ?? '' }}</strong>
+                    <div class="ft-equip-slider-wrap" id="ftGallerySlider">
+                        <button type="button" class="ft-equip-nav prev" id="ftGalleryPrev" aria-label="Previous gallery photos" style="display: none;">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <div class="ft-equip-viewport">
+                            <div class="ft-equip-track" id="ftGalleryTrack">
+                                <div class="ft-equip-slide">
+                                    @foreach ($galleryItems as $g)
+                                        @php
+                                            $gImg = $resolveImg($g['image'] ?? null);
+                                            $gCat = $g['category'] ?? 'Production';
+                                        @endphp
+                                        <div class="ft-gallery-item" data-category="{{ \Illuminate\Support\Str::slug($gCat) }}"
+                                            data-src="{{ $gImg }}" data-title="{{ $g['title'] ?? '' }}"
+                                            data-cat="{{ $gCat }}">
+                                            @if (!empty($gImg))
+                                                <img src="{{ $gImg }}" alt="{{ $g['title'] ?? '' }}" loading="lazy">
+                                                <div class="ft-gallery-zoom"><i class="fa-solid fa-expand"></i></div>
+                                            @endif
+                                            <div class="ft-gallery-caption">
+                                                <span>{{ $gCat }}</span>
+                                                <strong>{{ $g['title'] ?? '' }}</strong>
+                                            </div>
+                                        </div>
+                                    @endforeach
                                 </div>
                             </div>
-                        @endforeach
+                        </div>
+                        <button type="button" class="ft-equip-nav next" id="ftGalleryNext" aria-label="Next gallery photos" style="display: none;">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
                     </div>
                 </div>
             </section>
@@ -1424,9 +1436,84 @@
                         }, 120);
                     });
                 });
-                // ===== Gallery Filtering =====
+                // ===== Gallery Filtering & Slider (> 6 cards) =====
                 const filterBtns = document.querySelectorAll('.ft-filter-btn');
+                const galleryWrap = document.getElementById('ftGallerySlider');
+                const galleryTrack = document.getElementById('ftGalleryTrack');
+                const galleryPrev = document.getElementById('ftGalleryPrev');
+                const galleryNext = document.getElementById('ftGalleryNext');
                 const galleryItems = Array.from(document.querySelectorAll('.ft-gallery-item'));
+                const galleryPerSlide = 6;
+                let gallerySlideIdx = 0;
+                let gallerySlideCount = 1;
+                let galleryTimer = null;
+                let activeGalleryFilter = 'all';
+
+                function stopGallerySlider() {
+                    if (galleryTimer) {
+                        clearInterval(galleryTimer);
+                        galleryTimer = null;
+                    }
+                }
+
+                function updateGallerySlide() {
+                    if (!galleryTrack) return;
+                    if (gallerySlideIdx >= gallerySlideCount) gallerySlideIdx = 0;
+                    if (gallerySlideIdx < 0) gallerySlideIdx = gallerySlideCount - 1;
+                    galleryTrack.style.transform = 'translateX(-' + (gallerySlideIdx * 100) + '%)';
+                }
+
+                function startGallerySlider() {
+                    stopGallerySlider();
+                    if (gallerySlideCount <= 1) return;
+                    galleryTimer = setInterval(function() {
+                        gallerySlideIdx++;
+                        updateGallerySlide();
+                    }, 4000);
+                }
+
+                function renderGallery(filter) {
+                    if (!galleryTrack) return;
+                    activeGalleryFilter = filter;
+                    const matched = galleryItems.filter(function(item) {
+                        return filter === 'all' || item.getAttribute('data-category') === filter;
+                    });
+                    galleryTrack.innerHTML = '';
+                    gallerySlideIdx = 0;
+
+                    for (let i = 0; i < matched.length; i += galleryPerSlide) {
+                        const slide = document.createElement('div');
+                        slide.className = 'ft-equip-slide';
+                        matched.slice(i, i + galleryPerSlide).forEach(function(item) {
+                            item.classList.remove('is-hidden');
+                            slide.appendChild(item);
+                        });
+                        galleryTrack.appendChild(slide);
+                    }
+
+                    gallerySlideCount = Math.max(1, Math.ceil(matched.length / galleryPerSlide));
+                    const showNav = gallerySlideCount > 1;
+                    if (galleryPrev) galleryPrev.style.display = showNav ? 'inline-flex' : 'none';
+                    if (galleryNext) galleryNext.style.display = showNav ? 'inline-flex' : 'none';
+                    updateGallerySlide();
+                    startGallerySlider();
+                }
+
+                if (galleryPrev) galleryPrev.addEventListener('click', function() {
+                    gallerySlideIdx--;
+                    updateGallerySlide();
+                    startGallerySlider();
+                });
+                if (galleryNext) galleryNext.addEventListener('click', function() {
+                    gallerySlideIdx++;
+                    updateGallerySlide();
+                    startGallerySlider();
+                });
+                if (galleryWrap) {
+                    galleryWrap.addEventListener('mouseenter', stopGallerySlider);
+                    galleryWrap.addEventListener('mouseleave', startGallerySlider);
+                }
+
                 filterBtns.forEach(function(btn) {
                     btn.addEventListener('click', function() {
                         const filter = btn.getAttribute('data-filter');
@@ -1434,16 +1521,11 @@
                             b.classList.remove('active');
                         });
                         btn.classList.add('active');
-                        galleryItems.forEach(function(item) {
-                            const cat = item.getAttribute('data-category');
-                            if (filter === 'all' || cat === filter) {
-                                item.classList.remove('is-hidden');
-                            } else {
-                                item.classList.add('is-hidden');
-                            }
-                        });
+                        renderGallery(filter);
                     });
                 });
+
+                renderGallery('all');
                 // ===== Lightbox Modal =====
                 const lightbox = document.getElementById('ftLightbox');
                 const lbImg = document.getElementById('ftLightboxImg');
@@ -1469,8 +1551,8 @@
                     item.addEventListener('click', function() {
                         if (!item.getAttribute('data-src')) return;
                         visibleItems = galleryItems.filter(function(el) {
-                            return !el.classList.contains('is-hidden') && el.getAttribute(
-                                'data-src');
+                            const catMatch = activeGalleryFilter === 'all' || el.getAttribute('data-category') === activeGalleryFilter;
+                            return catMatch && el.getAttribute('data-src');
                         });
                         const idx = visibleItems.indexOf(item);
                         showLightboxAt(idx >= 0 ? idx : 0);

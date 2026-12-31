@@ -91,7 +91,7 @@ class FactoryTourController extends Controller
             'stages.*.subtitle' => 'nullable|string|max:255',
             'stages.*.desc' => 'nullable|string',
             'stages.*.specs_text' => 'nullable|string',
-            'stages.*.image' => 'nullable|image|max:5120',
+            'stages.*.image' => 'nullable|image|max:12000',
 
             'gallery_label' => 'nullable|string|max:255',
             'gallery_heading' => 'nullable|string|max:255',
@@ -99,7 +99,7 @@ class FactoryTourController extends Controller
             'gallery' => 'nullable|array',
             'gallery.*.category' => 'nullable|string|max:100',
             'gallery.*.title' => 'nullable|string|max:255',
-            'gallery.*.image' => 'nullable|image|max:5120',
+            'gallery.*.image' => 'nullable|image|max:12000',
 
             'equipment_label' => 'nullable|string|max:255',
             'equipment_heading' => 'nullable|string|max:255',

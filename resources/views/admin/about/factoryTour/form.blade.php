@@ -328,15 +328,23 @@
                                             placeholder="Single Jersey, Fleece, Rib & Pique&#10;Automated tension monitoring">{{ $specsText }}</textarea>
                                     </div>
                                     <div class="form-group" style="margin-bottom: 0;">
+                                        @php
+                                            $stageImgVal = !empty($stg['existing_image']) && is_string($stg['existing_image'])
+                                                ? $stg['existing_image']
+                                                : (!empty($stg['image']) && is_string($stg['image']) ? $stg['image'] : '');
+                                        @endphp
                                         <label class="form-label">Stage Image</label>
-                                        @if (!empty($stg['image']))
+                                        @if ($stageImgVal !== '')
                                             <div style="margin-bottom: 6px;">
-                                                <img src="{{ asset('storage/' . $stg['image']) }}" alt="Stage"
+                                                <img src="{{ asset('storage/' . $stageImgVal) }}" alt="Stage"
                                                     style="max-height: 60px; border-radius: 6px;">
                                             </div>
                                         @endif
                                         <input type="file" name="stages[{{ $i }}][image]" class="form-control" accept="image/*">
-                                        <input type="hidden" name="stages[{{ $i }}][existing_image]" value="{{ $stg['image'] ?? '' }}">
+                                        @error("stages.{$i}.image")
+                                            <div class="ftf-error">{{ $message }}</div>
+                                        @enderror
+                                        <input type="hidden" name="stages[{{ $i }}][existing_image]" value="{{ $stageImgVal }}">
                                     </div>
                                 </div>
                             </div>
@@ -399,15 +407,23 @@
                                         value="{{ $g['title'] ?? '' }}" placeholder="Precision Sewing Floor">
                                 </div>
                                 <div class="form-group" style="margin-bottom: 0;">
+                                    @php
+                                        $galleryImgVal = !empty($g['existing_image']) && is_string($g['existing_image'])
+                                            ? $g['existing_image']
+                                            : (!empty($g['image']) && is_string($g['image']) ? $g['image'] : '');
+                                    @endphp
                                     <label class="form-label">Image</label>
-                                    @if (!empty($g['image']))
+                                    @if ($galleryImgVal !== '')
                                         <div style="margin-bottom: 6px;">
-                                            <img src="{{ asset('storage/' . $g['image']) }}" alt="Gallery"
+                                            <img src="{{ asset('storage/' . $galleryImgVal) }}" alt="Gallery"
                                                 style="max-height: 60px; border-radius: 6px;">
                                         </div>
                                     @endif
                                     <input type="file" name="gallery[{{ $i }}][image]" class="form-control" accept="image/*">
-                                    <input type="hidden" name="gallery[{{ $i }}][existing_image]" value="{{ $g['image'] ?? '' }}">
+                                    @error("gallery.{$i}.image")
+                                        <div class="ftf-error">{{ $message }}</div>
+                                    @enderror
+                                    <input type="hidden" name="gallery[{{ $i }}][existing_image]" value="{{ $galleryImgVal }}">
                                 </div>
                             </div>
                         @endforeach
