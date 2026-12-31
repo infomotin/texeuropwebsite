@@ -104,7 +104,7 @@
         }
 
         .about-heading {
-            font-family: 'Playfair Display', serif;
+            font-family: var(--font-main);
             font-size: 36px;
             font-weight: 700;
             color: var(--primary);
@@ -387,7 +387,7 @@
         }
 
         .about-stat-num {
-            font-family: 'Playfair Display', serif;
+            font-family: var(--font-main);
             font-size: 34px;
             font-weight: 700;
             color: var(--primary);
@@ -621,7 +621,7 @@
         }
 
         .about-mv-card h3 {
-            font-family: 'Playfair Display', serif;
+            font-family: var(--font-main);
             font-size: 28px;
             font-weight: 700;
             color: var(--primary);
@@ -780,7 +780,7 @@
         }
 
         .about-cta-box h2 {
-            font-family: 'Playfair Display', serif;
+            font-family: var(--font-main);
             font-size: 34px;
             font-weight: 700;
             color: #ffffff;

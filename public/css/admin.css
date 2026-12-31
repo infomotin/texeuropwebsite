@@ -1,6 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400;1,500;1,700&display=swap');
 
 :root {
+    --font-main: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
     --bg-darker: #0b1322;
     --bg-dark: #152036;
     --bg-card: #1b2a47;
@@ -23,7 +24,7 @@
 }
 
 body {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-main);
     background-color: var(--bg-darker);
     color: var(--text-main);
     overflow-x: hidden;

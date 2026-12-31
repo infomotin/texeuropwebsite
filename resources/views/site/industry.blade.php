@@ -68,7 +68,7 @@
         background: linear-gradient(135deg, var(--accent), var(--accent-dark));
     }
     .stat-card-value {
-        font-family: 'Playfair Display', serif;
+        font-family: var(--font-main);
         font-size: 30px; font-weight: 700; color: var(--primary); margin-bottom: 4px;
     }
     .stat-card-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
@@ -93,7 +93,7 @@
         transform: translateX(-50%); box-shadow: 0 0 0 4px rgba(200,151,62,0.2); z-index: 2;
     }
     .timeline-year {
-        font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700;
+        font-family: var(--font-main); font-size: 14px; font-weight: 700;
         color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
     }
     .timeline-content h3 { font-size: 18px; margin-bottom: 8px; }
@@ -350,7 +350,7 @@
                         <i class="fa-solid fa-award"></i>
                     </div>
                 @endif
-                <h4 style="font-family: 'DM Sans', sans-serif; font-size: 14px; margin-bottom: 4px;">{{ $cert->name }}</h4>
+                <h4 style="font-family: var(--font-main); font-size: 14px; margin-bottom: 4px;">{{ $cert->name }}</h4>
                 @if($cert->extranet_link)
                     <a href="{{ $cert->extranet_link }}" target="_blank" style="font-size: 12px; color: var(--accent);">Verify <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i></a>
                 @endif

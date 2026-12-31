@@ -58,11 +58,11 @@
     .preview-panel { background:#fff; border:1px solid var(--border-color); border-radius:8px; overflow:hidden; margin-top:20px; }
     .preview-header { background:var(--bg-card); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); }
     .preview-header-title { font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; }
-    .preview-body { padding:0; min-height:200px; font-family:'Open Sans',sans-serif; color:#333; font-size:14px; }
+    .preview-body { padding:0; min-height:200px; font-family:var(--font-main); color:#333; font-size:14px; }
     .preview-body .prev-banner { padding:40px 20px; text-align:center; color:#fff; }
-    .preview-body .prev-banner h2 { font-family:'Montserrat',sans-serif; font-size:24px; margin-bottom:8px; }
+    .preview-body .prev-banner h2 { font-family:var(--font-main); font-size:24px; margin-bottom:8px; }
     .preview-body .prev-content { padding:16px 20px; }
-    .preview-body .prev-content h3 { font-family:'Montserrat',sans-serif; font-size:18px; margin-bottom:8px; color:#003849; }
+    .preview-body .prev-content h3 { font-family:var(--font-main); font-size:18px; margin-bottom:8px; color:#003849; }
     .preview-body .prev-box { margin:12px 0; padding:16px; border-radius:6px; }
     .preview-body .prev-image { max-width:100%; border-radius:4px; }
     .preview-body .prev-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13px; }

@@ -114,12 +114,12 @@
 
         <!-- Policy List -->
         <div style="margin-top: 60px;">
-            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 30px;">{{ __t('sustainability_page.policies_heading', 'Environmental Policies') }}</h3>
+            <h3 style="font-family: var(--font-main); font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 30px;">{{ __t('sustainability_page.policies_heading', 'Environmental Policies') }}</h3>
 
             <div style="display: grid; gap: 15px;">
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_env_title', 'Environmental Management Policy') }}</h4>
+                        <h4 style="font-family: var(--font-main); font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_env_title', 'Environmental Management Policy') }}</h4>
                         <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">{{ __t('sustainability_page.policy_env_desc', 'Comprehensive policy covering water, energy, waste, and chemical management across all operations.') }}</p>
                     </div>
                     <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __t('sustainability_page.download', 'Download') }}</a>
@@ -127,7 +127,7 @@
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_carbon_title', 'Carbon Footprint Reduction Strategy') }}</h4>
+                        <h4 style="font-family: var(--font-main); font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_carbon_title', 'Carbon Footprint Reduction Strategy') }}</h4>
                         <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">{{ __t('sustainability_page.policy_carbon_desc', 'Our roadmap to achieving carbon neutrality by 2030 through renewable energy and efficiency measures.') }}</p>
                     </div>
                     <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __t('sustainability_page.download', 'Download') }}</a>
@@ -135,7 +135,7 @@
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_water_title', 'Water Stewardship Policy') }}</h4>
+                        <h4 style="font-family: var(--font-main); font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_water_title', 'Water Stewardship Policy') }}</h4>
                         <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">{{ __t('sustainability_page.policy_water_desc', 'Commitment to responsible water use, recycling, and zero liquid discharge from manufacturing.') }}</p>
                     </div>
                     <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __t('sustainability_page.download', 'Download') }}</a>
@@ -143,7 +143,7 @@
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_social_title', 'Social Compliance & Worker Welfare Policy') }}</h4>
+                        <h4 style="font-family: var(--font-main); font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_social_title', 'Social Compliance & Worker Welfare Policy') }}</h4>
                         <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">{{ __t('sustainability_page.policy_social_desc', 'Fair labor practices, health & safety standards, and community development programs.') }}</p>
                     </div>
                     <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __t('sustainability_page.download', 'Download') }}</a>
@@ -151,7 +151,7 @@
 
                 <div class="notice-card" style="display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <h4 style="font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_zdhc_title', 'ZDHC Chemical Management Policy') }}</h4>
+                        <h4 style="font-family: var(--font-main); font-size: 16px; font-weight: 700; color: var(--primary);">{{ __t('sustainability_page.policy_zdhc_title', 'ZDHC Chemical Management Policy') }}</h4>
                         <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">{{ __t('sustainability_page.policy_zdhc_desc', 'Zero Discharge of Hazardous Chemicals compliance and MRSL adherence across supply chain.') }}</p>
                     </div>
                     <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 12px;">{{ __t('sustainability_page.download', 'Download') }}</a>
@@ -187,7 +187,7 @@
 <!-- CTA -->
 <section class="section-dark section" style="text-align: center;">
     <div class="container">
-        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 20px;">{{ __t('sustainability_page.cta_heading', 'Partner With Us for Sustainable Fashion') }}</h2>
+        <h2 style="font-family: var(--font-main); font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 20px;">{{ __t('sustainability_page.cta_heading', 'Partner With Us for Sustainable Fashion') }}</h2>
         <p style="font-size: 16px; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">{{ __t('sustainability_page.cta_desc', 'Join leading global brands who choose TexEurop for responsible, sustainable, and premium quality garment manufacturing.') }}</p>
         <a href="/contact" class="btn btn-primary">{{ __t('cta.get_in_touch', 'Get In Touch') }}</a>
     </div>

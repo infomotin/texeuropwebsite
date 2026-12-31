@@ -35,13 +35,13 @@
     .process-step-num {
         width: 80px; height: 80px; border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
-        margin: 0 auto 18px; font-family: 'Playfair Display', serif;
+        margin: 0 auto 18px; font-family: var(--font-main);
         font-size: 26px; font-weight: 700; background: var(--white);
         border: 3px solid var(--accent); color: var(--accent);
         position: relative; z-index: 2; transition: var(--transition);
     }
     .process-step:hover .process-step-num { background: var(--accent); color: #fff; transform: scale(1.1); }
-    .process-step h3 { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .process-step h3 { font-family: var(--font-main); font-size: 15px; font-weight: 700; margin-bottom: 6px; }
     .process-step p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
 
     .quality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }

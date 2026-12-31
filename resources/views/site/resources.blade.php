@@ -46,7 +46,7 @@
     .blog-card:hover .blog-card-img img { transform: scale(1.05); }
     .blog-card-body { padding: 24px; }
     .blog-card-date { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
-    .blog-card-body h3 { font-family: 'DM Sans', sans-serif; font-size: 18px; margin-bottom: 8px; }
+    .blog-card-body h3 { font-family: var(--font-main); font-size: 18px; margin-bottom: 8px; }
     .blog-card-body h3 a:hover { color: var(--accent); }
     .blog-card-body p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
 
@@ -63,7 +63,7 @@
         font-size: 18px; color: #fff;
         background: linear-gradient(135deg, var(--primary), var(--primary-light));
     }
-    .notice-item h4 { font-family: 'DM Sans', sans-serif; font-size: 15px; margin-bottom: 2px; }
+    .notice-item h4 { font-family: var(--font-main); font-size: 15px; margin-bottom: 2px; }
     .notice-item p { font-size: 12px; color: var(--text-muted); }
     .notice-date { font-size: 11px; color: var(--text-light); white-space: nowrap; margin-left: auto; }
 
@@ -80,13 +80,13 @@
         font-size: 20px; color: #fff;
         background: linear-gradient(135deg, var(--accent), var(--accent-hover));
     }
-    .download-card h4 { font-family: 'DM Sans', sans-serif; font-size: 14px; margin-bottom: 2px; }
+    .download-card h4 { font-family: var(--font-main); font-size: 14px; margin-bottom: 2px; }
     .download-card p { font-size: 12px; color: var(--text-muted); }
     .download-card a { font-size: 12px; color: var(--accent); font-weight: 600; }
 
     .empty-state { text-align: center; padding: 60px 20px; }
     .empty-state i { font-size: 48px; color: var(--text-light); margin-bottom: 16px; }
-    .empty-state h3 { font-family: 'DM Sans', sans-serif; font-size: 20px; margin-bottom: 8px; }
+    .empty-state h3 { font-family: var(--font-main); font-size: 20px; margin-bottom: 8px; }
     .empty-state p { font-size: 14px; color: var(--text-muted); }
 
     .pagination-links { display: flex; justify-content: center; gap: 8px; margin-top: 40px; }
@@ -228,7 +228,7 @@
         <p style="font-size: 16px; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 32px; line-height: 1.7; position: relative;">{{ __t('resources_page.cta_subtitle', 'Subscribe for the latest industry insights and company updates.') }}</p>
         <form action="{{ route('site.subscribe') }}" method="POST" style="display: flex; gap: 10px; max-width: 450px; margin: 0 auto; position: relative;">
             @csrf
-            <input type="email" name="email" placeholder="{{ __t('resources_page.email_placeholder', 'Your email address') }}" required style="flex: 1; padding: 12px 18px; border: none; border-radius: var(--radius); font-size: 14px; font-family: 'DM Sans', sans-serif;">
+            <input type="email" name="email" placeholder="{{ __t('resources_page.email_placeholder', 'Your email address') }}" required style="flex: 1; padding: 12px 18px; border: none; border-radius: var(--radius); font-size: 14px; font-family: var(--font-main);">
             <button type="submit" class="btn btn-primary">{{ __t('resources_page.subscribe_btn', 'Subscribe') }}</button>
         </form>
     </div>

@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', __t('nav.home', 'Home')) | {{ $siteBasic['website_name'] }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400;1,500;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     @if (!empty($siteBasic['favicon']))
@@ -132,7 +135,7 @@
                 @else
                     <div class="logo-icon">
                         <span
-                            style="font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 800; color: #fff; line-height: 1;">T</span>
+                            style="font-family: var(--font-heading); font-size: 28px; font-weight: 800; color: #fff; line-height: 1;">T</span>
                     </div>
                 @endif
                 <div class="logo-text-wrap">

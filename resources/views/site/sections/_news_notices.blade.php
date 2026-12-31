@@ -29,7 +29,7 @@
                 </div>
                 <div style="padding: 24px;">
                     <div style="font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;"><i class="fa-regular fa-calendar"></i> {{ $post->created_at->format('M d, Y') }}</div>
-                    <h3 style="font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 8px;">{{ $post->title }}</h3>
+                    <h3 style="font-family: var(--font-main); font-size: 17px; font-weight: 700; margin-bottom: 8px;">{{ $post->title }}</h3>
                     <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">{{ Str::limit(strip_tags($post->content ?? ''), 100) }}</p>
                     <a href="#" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 12px;">{{ __t('news.read_more', 'Read More') }} <i class="fa-solid fa-arrow-right"></i></a>
                 </div>

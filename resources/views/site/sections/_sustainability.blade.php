@@ -9,11 +9,11 @@
                 <p style="font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 16px;">{{ cb('sust_desc') }}</p>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px;">
                     <div style="padding: 18px; background: rgba(255,255,255,0.05); border-radius: var(--radius-xl); border: 1px solid rgba(255,255,255,0.08);">
-                        <div style="font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: #f97316;">{{ cb('sust_stat_1') }}</div>
+                        <div style="font-family: var(--font-main); font-size: 30px; font-weight: 700; color: #f97316;">{{ cb('sust_stat_1') }}</div>
                         <div style="font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 1px;">{{ cb('sust_stat_1', 'content') }}</div>
                     </div>
                     <div style="padding: 18px; background: rgba(255,255,255,0.05); border-radius: var(--radius-xl); border: 1px solid rgba(255,255,255,0.08);">
-                        <div style="font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: #06b6d4;">{{ cb('sust_stat_2') }}</div>
+                        <div style="font-family: var(--font-main); font-size: 30px; font-weight: 700; color: #06b6d4;">{{ cb('sust_stat_2') }}</div>
                         <div style="font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 1px;">{{ cb('sust_stat_2', 'content') }}</div>
                     </div>
                 </div>

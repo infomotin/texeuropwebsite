@@ -48,10 +48,10 @@
         @if(!empty($siteBasic['logo']))
             <img src="{{ asset('storage/' . $siteBasic['logo']) }}" alt="{{ $siteBasic['website_name'] }} Logo" style="max-height: 70px; max-width: 220px; object-fit: contain; margin-bottom: 12px;">
         @endif
-        <h2 style="font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 2px;">
+        <h2 style="font-family: var(--font-main); font-size: 26px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 2px;">
             {{ $siteBasic['website_name'] ?: 'TEXEUROP' }}
         </h2>
-        <div style="font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 3px; margin-top: 4px;">
+        <div style="font-family: var(--font-main); font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 3px; margin-top: 4px;">
             {{ $siteBasic['website_tagline'] ?: 'Global Textile & Apparel' }}
         </div>
     </div>

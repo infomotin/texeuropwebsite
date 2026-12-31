@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <title>Login Verification Code</title>
 </head>
-<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; -webkit-text-size-adjust: none; -ms-text-size-adjust: none;">
+<body style="font-family: 'Roboto', Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; -webkit-text-size-adjust: none; -ms-text-size-adjust: none;">
     <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f4f7f6; padding: 40px 0;">
         <tr>
             <td align="center">

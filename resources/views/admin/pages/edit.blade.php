@@ -322,7 +322,7 @@
     .preview-body {
         padding: 0;
         min-height: 200px;
-        font-family: 'Open Sans', sans-serif;
+        font-family: var(--font-main);
         color: #333;
         font-size: 14px;
     }
@@ -332,7 +332,7 @@
         color: #fff;
     }
     .preview-body .prev-banner h2 {
-        font-family: 'Montserrat', sans-serif;
+        font-family: var(--font-main);
         font-size: 24px;
         margin-bottom: 8px;
     }
@@ -344,7 +344,7 @@
         padding: 16px 20px;
     }
     .preview-body .prev-content h3 {
-        font-family: 'Montserrat', sans-serif;
+        font-family: var(--font-main);
         font-size: 18px;
         margin-bottom: 8px;
         color: #003849;

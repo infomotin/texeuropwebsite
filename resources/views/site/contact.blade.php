@@ -47,7 +47,7 @@
             <!-- Left: Contact Info Card -->
             <div class="contact-card">
                 <div>
-                    <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px;">{{ __t('contact_page.headquarters', 'Headquarters') }}</h3>
+                    <h3 style="font-family: var(--font-main); font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px;">{{ __t('contact_page.headquarters', 'Headquarters') }}</h3>
                     <p style="font-size: 14px; color: rgba(255,255,255,0.5);">{{ __t('contact_page.headquarters_desc', "We're here to help with your sourcing needs.") }}</p>
                 </div>
 
@@ -104,7 +104,7 @@
 
             <!-- Right: Contact Form -->
             <div>
-                <h3 style="font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">{{ __t('contact_page.form_heading', 'Send Us a Message') }}</h3>
+                <h3 style="font-family: var(--font-main); font-size: 26px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">{{ __t('contact_page.form_heading', 'Send Us a Message') }}</h3>
                 <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 30px;">{{ __t('contact_page.form_desc', 'Fill out the form below and our team will respond within 24 hours.') }}</p>
 
                 <form action="{{ route('site.contact.submit') }}" method="POST">

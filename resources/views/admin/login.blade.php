@@ -14,7 +14,7 @@
                 @if(!empty($siteBasic['logo']))
                     <img src="{{ asset('storage/' . $siteBasic['logo']) }}" alt="{{ $siteBasic['website_name'] }}" style="max-height: 50px; max-width: 150px; object-fit: contain;">
                 @endif
-                <div style="font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 2px;">
+                <div style="font-family: var(--font-main); font-size: 22px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 2px;">
                     @if(!empty($siteBasic['website_name']))
                         @php
                             $name = $siteBasic['website_name'];

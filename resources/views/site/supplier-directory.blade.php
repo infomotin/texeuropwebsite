@@ -13,7 +13,7 @@
         position: relative;
     }
     .directory-hero h1 {
-        font-family: 'Montserrat', sans-serif;
+        font-family: var(--font-main);
         font-size: 42px;
         font-weight: 800;
         margin-bottom: 12px;
@@ -56,7 +56,7 @@
         padding-bottom: 0;
     }
     .filter-title {
-        font-family: 'Montserrat', sans-serif;
+        font-family: var(--font-main);
         font-size: 13px;
         font-weight: 700;
         color: #0f172a;
@@ -149,7 +149,7 @@
         color: #006A4E;
     }
     .supplier-info h2 {
-        font-family: 'Montserrat', sans-serif;
+        font-family: var(--font-main);
         font-size: 20px;
         font-weight: 700;
         color: #0f172a;
@@ -488,7 +488,7 @@
 <!-- Sustainability & Compliance CTA -->
 <section class="section" style="background: #006A4E; color: #fff; text-align: center; padding: 75px 0;">
     <div class="container">
-        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 16px;">{{ __t('supplier_page.cta_heading', 'Leading Global Green Manufacturing') }}</h2>
+        <h2 style="font-family: var(--font-main); font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 16px;">{{ __t('supplier_page.cta_heading', 'Leading Global Green Manufacturing') }}</h2>
         <p style="font-size: 15px; color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">{{ __t('supplier_page.cta_subtitle', 'Our factories are checked regularly to maintain international safety, social audits, and carbon-neutral targets. Contact our head merchandising office directly for large-scale custom contracts.') }}</p>
         <a href="/contact" class="btn" style="background: #fff; color: #006A4E; border-color: #fff; font-weight: 700;">{{ __t('supplier_page.cta_btn', 'Initiate Global Sourcing RFQ') }}</a>
     </div>

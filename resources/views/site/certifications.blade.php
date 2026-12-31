@@ -47,7 +47,7 @@
     }
     .cert-stat-card:hover::before { opacity: 1; }
     .cert-stat-num {
-        font-family: 'Playfair Display', serif;
+        font-family: var(--font-main);
         font-size: 32px;
         font-weight: 700;
         color: var(--primary);
@@ -188,7 +188,7 @@
     .cert-card:nth-child(4n+4) .cert-card-icon { background: linear-gradient(135deg, #22c55e, #84cc16); box-shadow: 0 8px 20px rgba(34,197,94,0.28); }
 
     .cert-card h3 {
-        font-family: 'DM Sans', sans-serif;
+        font-family: var(--font-main);
         font-size: 16px;
         font-weight: 700;
         color: var(--primary);
@@ -334,7 +334,7 @@
         border-radius: 50%;
     }
     .cert-cta-box h2 {
-        font-family: 'Playfair Display', serif;
+        font-family: var(--font-main);
         font-size: 34px;
         font-weight: 700;
         color: #ffffff;
