@@ -1403,10 +1403,26 @@
                 const videoTrigger = document.getElementById('ftVideoTrigger');
                 const videoClose = document.getElementById('ftVideoClose');
                 const videoContainer = document.getElementById('ftVideoContainer');
+                function toEmbedUrl(rawUrl) {
+                    const u = (rawUrl || '').trim();
+                    if (!u) return '';
+                    // YouTube: watch?v=, youtu.be/, shorts/, embed/
+                    const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+                    if (ytMatch && ytMatch[1]) {
+                        return 'https://www.youtube.com/embed/' + ytMatch[1] + '?autoplay=1&rel=0';
+                    }
+                    // Vimeo
+                    const vimeoMatch = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+                    if (vimeoMatch && vimeoMatch[1]) {
+                        return 'https://player.vimeo.com/video/' + vimeoMatch[1] + '?autoplay=1';
+                    }
+                    return u;
+                }
                 function openVideo() {
                     if (!videoModal || !videoContainer) return;
-                    const url = (videoTrigger && videoTrigger.getAttribute('data-video-url')) || '';
-                    if (url.trim() !== '') {
+                    const rawUrl = (videoTrigger && videoTrigger.getAttribute('data-video-url')) || '';
+                    const url = toEmbedUrl(rawUrl);
+                    if (url !== '') {
                         if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
                             videoContainer.innerHTML =
                                 '<video controls autoplay style="width:100%;max-height:75vh;display:block;background:#000;"><source src="' +
@@ -1414,11 +1430,11 @@
                         } else {
                             videoContainer.innerHTML = '<div style="aspect-ratio:16/9;background:#000;"><iframe src="' +
                                 url +
-                                '" style="width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+                                '" style="width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
                         }
                     } else {
                         videoContainer.innerHTML =
-                            '<div class="ft-video-placeholder"><i class="fa-solid fa-circle-play"></i><h3 style="margin:0 0 8px;font-size:22px;">Virtual Factory Tour Video</h3><p style="margin:0;max-width:460px;color:rgba(255,255,255,0.75);font-size:14px;">Add a YouTube embed URL or MP4 link from the admin panel to stream the walkthrough here.</p></div>';
+                            '<div class="ft-video-placeholder"><i class="fa-solid fa-circle-play"></i><h3 style="margin:0 0 8px;font-size:22px;">Virtual Factory Tour Video</h3><p style="margin:0;max-width:460px;color:rgba(255,255,255,0.75);font-size:14px;">Add a YouTube URL or MP4 link from the admin panel to stream the walkthrough here.</p></div>';
                     }
                     videoModal.classList.add('open');
                 }

@@ -42,8 +42,17 @@ class SitePolicy implements Preset
                 'https://fonts.gstatic.com',
                 'data:',
             ])
-            ->add(Directive::FRAME, Keyword::SELF)
-            ->add(Directive::MEDIA, Keyword::SELF)
+            ->add(Directive::FRAME, [
+                Keyword::SELF,
+                'https://www.youtube.com',
+                'https://youtube.com',
+                'https://www.youtube-nocookie.com',
+                'https://player.vimeo.com',
+            ])
+            ->add(Directive::MEDIA, [
+                Keyword::SELF,
+                'https:',
+            ])
             ->add(Directive::OBJECT, Keyword::NONE)
             ->addNonce(Directive::SCRIPT)
             ->addNonce(Directive::STYLE);
