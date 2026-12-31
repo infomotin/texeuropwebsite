@@ -20,13 +20,6 @@
             </a>
         </div>
     </div>
-
-    @if (session('success'))
-        <div class="card" style="margin-bottom: 20px; padding: 14px 18px; border-left: 3px solid #22c55e; color: #22c55e;">
-            <i class="fa-solid fa-circle-check"></i> {{ session('success') }}
-        </div>
-    @endif
-
     <!-- Factory Tour Records Table -->
     <div class="card">
         <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
@@ -49,7 +42,6 @@
                             <tr>
                                 <th style="width: 60px;">#</th>
                                 <th>Overview Heading</th>
-                                <th>Stats</th>
                                 <th>Stages</th>
                                 <th>Gallery</th>
                                 <th>Equipment</th>
@@ -61,7 +53,6 @@
                         <tbody>
                             @foreach ($factoryTours as $index => $item)
                                 @php
-                                    $itemStats = $item->stats['items'] ?? [];
                                     $itemStages = $item->journey['stages'] ?? [];
                                     $itemGallery = $item->gallery['items'] ?? [];
                                     $itemEquip = $item->equipment['cards'] ?? [];
@@ -74,7 +65,6 @@
                                             {{ $item->overview['intro_label'] ?? 'Inside TexEurop' }}
                                         </div>
                                     </td>
-                                    <td>{{ count($itemStats) }} items</td>
                                     <td>{{ count($itemStages) }} stages</td>
                                     <td>{{ count($itemGallery) }} photos</td>
                                     <td>{{ count($itemEquip) }} cards</td>

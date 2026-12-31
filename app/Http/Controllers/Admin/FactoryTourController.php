@@ -82,13 +82,6 @@ class FactoryTourController extends Controller
             'video_sub' => 'nullable|string|max:255',
             'video_url' => 'nullable|string|max:500',
 
-            'stats_label' => 'nullable|string|max:255',
-            'stats_heading' => 'nullable|string|max:255',
-            'stats' => 'nullable|array',
-            'stats.*.icon' => 'nullable|string|max:100',
-            'stats.*.value' => 'nullable|string|max:100',
-            'stats.*.label' => 'nullable|string|max:255',
-
             'journey_label' => 'nullable|string|max:255',
             'journey_heading' => 'nullable|string|max:255',
             'journey_subtitle' => 'nullable|string',
@@ -152,26 +145,6 @@ class FactoryTourController extends Controller
             'video_title' => $request->input('video_title'),
             'video_sub' => $request->input('video_sub'),
             'video_url' => $request->input('video_url'),
-        ];
-
-        // 2. Facility Metrics
-        $statItems = [];
-        foreach ($request->input('stats', []) as $stat) {
-            $value = trim($stat['value'] ?? '');
-            $label = trim($stat['label'] ?? '');
-            $icon = trim($stat['icon'] ?? '');
-            if ($value !== '' || $label !== '') {
-                $statItems[] = [
-                    'icon' => $icon ?: 'fa-solid fa-chart-simple',
-                    'value' => $value,
-                    'label' => $label,
-                ];
-            }
-        }
-        $stats = [
-            'label' => $request->input('stats_label'),
-            'heading' => $request->input('stats_heading'),
-            'items' => $statItems,
         ];
 
         // 3. Interactive Production Journey
@@ -307,7 +280,6 @@ class FactoryTourController extends Controller
 
         return [
             'overview' => $overview,
-            'stats' => $stats,
             'journey' => $journey,
             'gallery' => $gallery,
             'equipment' => $equipment,

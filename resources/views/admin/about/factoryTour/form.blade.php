@@ -3,7 +3,6 @@
 @php
     $record = $record ?? null;
     $overview = $record->overview ?? [];
-    $stats = $record->stats ?? [];
     $journey = $record->journey ?? [];
     $gallery = $record->gallery ?? [];
     $equipment = $record->equipment ?? [];
@@ -250,67 +249,6 @@
                                 placeholder="https://www.youtube.com/embed/...">
                             <div class="ftf-help">Paste a YouTube embed URL or direct MP4 URL.</div>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            {{-- 2. FACILITY SNAPSHOT METRICS --}}
-            <div class="ftf-card">
-                <div class="ftf-card-header">
-                    <div class="ftf-card-header-left">
-                        <i class="fa-solid fa-chart-simple"></i>
-                        <h4>2. Facility Snapshot Metrics</h4>
-                    </div>
-                    <button type="button" class="ftf-icon-btn add" onclick="addStatRow()" style="width: auto; height: 28px; padding: 0 10px; font-size: 11px; gap: 5px;">
-                        <i class="fa-solid fa-plus"></i> Add Stat
-                    </button>
-                </div>
-                <div class="ftf-card-body">
-                    <div class="ftf-grid-2">
-                        <div class="form-group">
-                            <label class="form-label">Section Label</label>
-                            <input type="text" name="stats_label" class="form-control"
-                                value="{{ old('stats_label', $stats['label'] ?? '') }}" placeholder="Facility Snapshot">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Section Heading</label>
-                            <input type="text" name="stats_heading" class="form-control"
-                                value="{{ old('stats_heading', $stats['heading'] ?? '') }}" placeholder="Capacity & Infrastructure at a Glance">
-                        </div>
-                    </div>
-                    @php
-                        $statsList = old('stats', $stats['items'] ?? [['icon' => '', 'value' => '', 'label' => '']]);
-                        if (empty($statsList) || !is_array($statsList)) $statsList = [['icon' => '', 'value' => '', 'label' => '']];
-                    @endphp
-                    <div class="ftf-grid-2" id="stats-repeater">
-                        @foreach ($statsList as $i => $st)
-                            <div class="ftf-subcard ftf-stat-row" style="margin-bottom: 0;">
-                                <div class="ftf-subcard-title">
-                                    <span class="ftf-stat-title">Stat {{ $i + 1 }}</span>
-                                    <div style="display: flex; gap: 6px;">
-                                        <button type="button" class="ftf-icon-btn sm add" onclick="addStatRow(this)"><i class="fa-solid fa-plus"></i></button>
-                                        <button type="button" class="ftf-icon-btn sm remove" onclick="removeStatRow(this)"><i class="fa-solid fa-minus"></i></button>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Icon Class (FontAwesome)</label>
-                                    <input type="text" name="stats[{{ $i }}][icon]" class="form-control"
-                                        value="{{ $st['icon'] ?? '' }}" placeholder="fa-solid fa-vector-square">
-                                </div>
-                                <div class="ftf-grid-2">
-                                    <div class="form-group" style="margin-bottom: 0;">
-                                        <label class="form-label">Value</label>
-                                        <input type="text" name="stats[{{ $i }}][value]" class="form-control"
-                                            value="{{ $st['value'] ?? '' }}" placeholder="150K+">
-                                    </div>
-                                    <div class="form-group" style="margin-bottom: 0;">
-                                        <label class="form-label">Label</label>
-                                        <input type="text" name="stats[{{ $i }}][label]" class="form-control"
-                                            value="{{ $st['label'] ?? '' }}" placeholder="Sq. Ft. Floor Area">
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
                     </div>
                 </div>
             </div>

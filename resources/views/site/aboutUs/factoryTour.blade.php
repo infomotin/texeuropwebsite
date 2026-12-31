@@ -314,26 +314,31 @@
             border-radius: var(--radius-2xl);
             overflow: hidden;
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 581px 1fr;
             box-shadow: var(--shadow-sm);
         }
         .ft-stage-media {
             position: relative;
-            min-height: 360px;
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+            width: 581px;
+            height: 487px;
+            max-width: 100%;
+            /* background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); */
             overflow: hidden;
         }
         .ft-stage-media img {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: fill;
+            object-position: center;
             display: block;
             transition: opacity 0.3s ease, transform 0.5s ease;
         }
         .ft-stage-panel:hover .ft-stage-media img {
             transform: scale(1.04);
         }
-        .ft-stage-tag {
+        /* .ft-stage-tag {
             position: absolute;
             top: 18px;
             left: 18px;
@@ -347,7 +352,7 @@
             padding: 6px 14px;
             border-radius: var(--radius-full);
             border: 1px solid rgba(255, 255, 255, 0.16);
-        }
+        } */
         .ft-stage-body {
             padding: 36px 32px;
             display: flex;
@@ -621,6 +626,78 @@
             color: var(--primary);
             white-space: nowrap;
         }
+        /* ===== Equipment Slider (> 6 cards) ===== */
+        .ft-equip-slider-wrap {
+            position: relative;
+        }
+        .ft-equip-viewport {
+            overflow: hidden;
+            width: 100%;
+            padding: 6px 0;
+        }
+        .ft-equip-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .ft-equip-slide {
+            flex: 0 0 100%;
+            min-width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-content: start;
+        }
+        .ft-equip-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            font-size: 13px;
+            transition: var(--transition-fast);
+        }
+        .ft-equip-nav:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+        .ft-equip-nav.prev {
+            left: -16px;
+        }
+        .ft-equip-nav.next {
+            right: -16px;
+        }
+        body.dark-mode .ft-equip-nav {
+            background: var(--dark-alt);
+            color: #fff;
+        }
+        @media (max-width: 1024px) {
+            .ft-equip-slide {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .ft-equip-nav.prev {
+                left: 6px;
+            }
+            .ft-equip-nav.next {
+                right: 6px;
+            }
+        }
+        @media (max-width: 640px) {
+            .ft-equip-slide {
+                grid-template-columns: 1fr;
+            }
+        }
         .ft-safety-card h4 {
             font-size: 16px;
             font-weight: 700;
@@ -862,7 +939,9 @@
                 grid-template-columns: 1fr;
             }
             .ft-stage-media {
-                min-height: 240px;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 581 / 487;
             }
         }
         @media (max-width: 640px) {
@@ -921,8 +1000,6 @@
             $highlightsList = is_array($overview['highlights'] ?? null)
                 ? array_values(array_filter($overview['highlights']))
                 : [];
-            $stats = $factoryTour->stats ?? [];
-            $statsList = is_array($stats['items'] ?? null) ? array_values($stats['items']) : [];
             $journey = $factoryTour->journey ?? [];
             $stageList = is_array($journey['stages'] ?? null) ? array_values($journey['stages']) : [];
             $gallery = $factoryTour->gallery ?? [];
@@ -1000,30 +1077,89 @@
                 </div>
             </section>
         @endif
-        <!-- 2. Key Facility Metrics -->
-        @if (count($statsList) > 0)
-            <section class="section section-bg" style="padding: 56px 0;">
+        <!-- 5. Machinery & Production Capacity -->
+        @if (count($equipmentCards) > 0)
+            <section class="section">
                 <div class="ft-container">
-                    @if (!empty($stats['label']) || !empty($stats['heading']))
-                        <div class="section-header" style="margin-bottom: 36px;">
-                            @if (!empty($stats['label']))
-                                <div class="section-label">{{ $stats['label'] }}</div>
+                    @if (!empty($equipment['label']) || !empty($equipment['heading']))
+                        <div class="section-header">
+                            @if (!empty($equipment['label']))
+                                <div class="section-label">{{ $equipment['label'] }}</div>
                             @endif
-                            @if (!empty($stats['heading']))
-                                <h2 class="section-title">{{ $stats['heading'] }}</h2>
+                            @if (!empty($equipment['heading']))
+                                <h2 class="section-title">{{ $equipment['heading'] }}</h2>
                             @endif
                         </div>
                     @endif
-                    <div class="ft-stats-grid">
-                        @foreach ($statsList as $stat)
-                            <div class="ft-stat-card">
-                                <div class="ft-stat-icon"><i class="{{ $stat['icon'] ?? 'fa-solid fa-chart-simple' }}"></i>
+                    @if (count($equipmentCards) > 6)
+                        <div class="ft-equip-slider-wrap" id="ftEquipSlider">
+                            <button type="button" class="ft-equip-nav prev" id="ftEquipPrev" aria-label="Previous equipment">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <div class="ft-equip-viewport">
+                                <div class="ft-equip-track" id="ftEquipTrack">
+                                    @foreach (array_chunk($equipmentCards, 6) as $equipChunk)
+                                        <div class="ft-equip-slide">
+                                            @foreach ($equipChunk as $eq)
+                                                <div class="ft-equip-card">
+                                                    <div class="ft-equip-head">
+                                                        <div class="ft-equip-icon"><i class="{{ $eq['icon'] ?? 'fa-solid fa-gears' }}"></i>
+                                                        </div>
+                                                        <div class="ft-equip-title">
+                                                            <h4>{{ $eq['title'] ?? '' }}</h4>
+                                                            @if (!empty($eq['subtitle']))
+                                                                <span>{{ $eq['subtitle'] }}</span>
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                    @if (!empty($eq['desc']))
+                                                        <p>{{ $eq['desc'] }}</p>
+                                                    @endif
+                                                    @if (!empty($eq['badges']) && is_array($eq['badges']))
+                                                        <div class="ft-equip-badges">
+                                                            @foreach ($eq['badges'] as $badge)
+                                                                <span class="ft-equip-badge">{{ $badge }}</span>
+                                                            @endforeach
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @endforeach
                                 </div>
-                                <div class="ft-stat-num">{{ $stat['value'] ?? '' }}</div>
-                                <div class="ft-stat-label">{{ $stat['label'] ?? '' }}</div>
                             </div>
-                        @endforeach
-                    </div>
+                            <button type="button" class="ft-equip-nav next" id="ftEquipNext" aria-label="Next equipment">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    @else
+                        <div class="ft-equip-grid">
+                            @foreach ($equipmentCards as $eq)
+                                <div class="ft-equip-card">
+                                    <div class="ft-equip-head">
+                                        <div class="ft-equip-icon"><i class="{{ $eq['icon'] ?? 'fa-solid fa-gears' }}"></i>
+                                        </div>
+                                        <div class="ft-equip-title">
+                                            <h4>{{ $eq['title'] ?? '' }}</h4>
+                                            @if (!empty($eq['subtitle']))
+                                                <span>{{ $eq['subtitle'] }}</span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    @if (!empty($eq['desc']))
+                                        <p>{{ $eq['desc'] }}</p>
+                                    @endif
+                                    @if (!empty($eq['badges']) && is_array($eq['badges']))
+                                        <div class="ft-equip-badges">
+                                            @foreach ($eq['badges'] as $badge)
+                                                <span class="ft-equip-badge">{{ $badge }}</span>
+                                            @endforeach
+                                        </div>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             </section>
         @endif
@@ -1076,7 +1212,7 @@
                         </div>
                         <div class="ft-stage-panel" id="ftStagePanel">
                             <div class="ft-stage-media">
-                                <span class="ft-stage-tag" id="ftStageTag">{{ $stagesPayload[0]['tag'] }}</span>
+                                {{-- <span class="ft-stage-tag" id="ftStageTag">{{ $stagesPayload[0]['tag'] }}</span> --}}
                                 <img id="ftStageImg" src="{{ $stagesPayload[0]['img'] }}"
                                     alt="{{ $stagesPayload[0]['title'] }}"
                                     style="{{ empty($stagesPayload[0]['img']) ? 'display:none;' : '' }}">
@@ -1144,49 +1280,7 @@
                 </div>
             </section>
         @endif
-        <!-- 5. Machinery & Production Capacity -->
-        @if (count($equipmentCards) > 0)
-            <section class="section">
-                <div class="ft-container">
-                    @if (!empty($equipment['label']) || !empty($equipment['heading']))
-                        <div class="section-header">
-                            @if (!empty($equipment['label']))
-                                <div class="section-label">{{ $equipment['label'] }}</div>
-                            @endif
-                            @if (!empty($equipment['heading']))
-                                <h2 class="section-title">{{ $equipment['heading'] }}</h2>
-                            @endif
-                        </div>
-                    @endif
-                    <div class="ft-equip-grid">
-                        @foreach ($equipmentCards as $eq)
-                            <div class="ft-equip-card">
-                                <div class="ft-equip-head">
-                                    <div class="ft-equip-icon"><i class="{{ $eq['icon'] ?? 'fa-solid fa-gears' }}"></i>
-                                    </div>
-                                    <div class="ft-equip-title">
-                                        <h4>{{ $eq['title'] ?? '' }}</h4>
-                                        @if (!empty($eq['subtitle']))
-                                            <span>{{ $eq['subtitle'] }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-                                @if (!empty($eq['desc']))
-                                    <p>{{ $eq['desc'] }}</p>
-                                @endif
-                                @if (!empty($eq['badges']) && is_array($eq['badges']))
-                                    <div class="ft-equip-badges">
-                                        @foreach ($eq['badges'] as $badge)
-                                            <span class="ft-equip-badge">{{ $badge }}</span>
-                                        @endforeach
-                                    </div>
-                                @endif
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            </section>
-        @endif
+        
         <!-- 6. Safety, Compliance & Sustainability -->
         @if (count($safetyCards) > 0)
             <section class="section">
@@ -1468,6 +1562,54 @@
                         if (e.key === 'Escape') closeVideo();
                     }
                 });
+                // ===== Equipment Carousel (> 6 cards) =====
+                (function() {
+                    const wrap = document.getElementById('ftEquipSlider');
+                    const track = document.getElementById('ftEquipTrack');
+                    const prevBtn = document.getElementById('ftEquipPrev');
+                    const nextBtn = document.getElementById('ftEquipNext');
+                    if (!wrap || !track) return;
+
+                    const slides = track.querySelectorAll('.ft-equip-slide');
+                    if (slides.length <= 1) return;
+
+                    let index = 0;
+                    let timer = null;
+
+                    function updateSlide() {
+                        if (index >= slides.length) index = 0;
+                        if (index < 0) index = slides.length - 1;
+                        track.style.transform = 'translateX(-' + (index * 100) + '%)';
+                    }
+
+                    function start() {
+                        stop();
+                        timer = setInterval(function() {
+                            index++;
+                            updateSlide();
+                        }, 4000);
+                    }
+
+                    function stop() {
+                        if (timer) clearInterval(timer);
+                    }
+
+                    if (prevBtn) prevBtn.addEventListener('click', function() {
+                        index--;
+                        updateSlide();
+                        start();
+                    });
+                    if (nextBtn) nextBtn.addEventListener('click', function() {
+                        index++;
+                        updateSlide();
+                        start();
+                    });
+                    wrap.addEventListener('mouseenter', stop);
+                    wrap.addEventListener('mouseleave', start);
+
+                    updateSlide();
+                    start();
+                })();
             });
         </script>
     @endif
