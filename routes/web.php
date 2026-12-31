@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AboutController;
+use App\Http\Controllers\Admin\FactoryTourController;
 use App\Http\Controllers\Admin\AlbumController;
 use App\Http\Controllers\Admin\BanController;
 use App\Http\Controllers\Admin\BasicSettingsController;
@@ -156,6 +157,16 @@ Route::prefix('admin')->group(function () {
             Route::post('/{about}/toggle', [AboutController::class, 'toggleStatus'])->name('toggle')->middleware('permission:edit-about');
             Route::delete('/{about}', [AboutController::class, 'destroy'])->name('destroy')->middleware('permission:delete-about');
         });
+        // factory tour section
+        Route::prefix('factory-tour')->name('admin.factory-tour.')->group(function () {
+            Route::get('/', [FactoryTourController::class, 'index'])->name('index')->middleware('permission:index-factory-tour');
+            Route::get('/create', [FactoryTourController::class, 'create'])->name('create')->middleware('permission:create-factory-tour');
+            Route::post('/', [FactoryTourController::class, 'store'])->name('store')->middleware('permission:create-factory-tour');
+            Route::get('/{factoryTour}/edit', [FactoryTourController::class, 'edit'])->name('edit')->middleware('permission:edit-factory-tour');
+            Route::put('/{factoryTour}', [FactoryTourController::class, 'update'])->name('update')->middleware('permission:edit-factory-tour');
+            Route::post('/{factoryTour}/toggle', [FactoryTourController::class, 'toggleStatus'])->name('toggle')->middleware('permission:edit-factory-tour');
+            Route::delete('/{factoryTour}', [FactoryTourController::class, 'destroy'])->name('destroy')->middleware('permission:delete-factory-tour');
+        });
         // 7. HR Careers Resumes Manager
         Route::prefix('resumes')->name('admin.resumes.')->group(function () {
             Route::get('/', [ResumeController::class, 'index'])->name('index')->middleware('permission:view-resumes');
@@ -163,7 +174,6 @@ Route::prefix('admin')->group(function () {
             Route::put('/{id}/status', [ResumeController::class, 'updateStatus'])->name('status')->middleware('permission:manage-resumes');
             Route::delete('/{id}', [ResumeController::class, 'destroy'])->name('destroy')->middleware('permission:manage-resumes');
         });
-
         // 8. Social Content Planner
         Route::prefix('live-data')->name('admin.live_data.')->group(function () {
             Route::get('/', [LiveDataPlanController::class, 'index'])->name('index')->middleware('permission:view-live_data_plans');

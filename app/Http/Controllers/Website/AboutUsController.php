@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Website;
 
 use App\Http\Controllers\Controller;
 use App\Models\About;
+use App\Models\FactoryTour;
 
 class AboutUsController extends Controller
 {
@@ -15,6 +16,7 @@ class AboutUsController extends Controller
 
     public function factoryTour()
     {
-        return view('site.aboutUs.factoryTour');
+        $factoryTour = FactoryTour::where('status', 'active')->latest()->first();
+        return view('site.aboutUs.factoryTour', compact('factoryTour'));
     }
 }

@@ -266,6 +266,10 @@
                     class="menu-item {{ request()->is('admin/about*') ? 'active' : '' }}">
                     <i class="fa-solid fa-briefcase"></i> Company Overview
                 </a>
+                <a href="{{ route('admin.factory-tour.index') }}"
+                    class="menu-item {{ request()->is('admin/factory-tour*') ? 'active' : '' }}">
+                    <i class="fa-solid fa-industry"></i> Factory Tour
+                </a>
                 <a href="{{ route('admin.resumes.index') }}"
                     class="menu-item {{ Route::is('admin.resumes.*') ? 'active' : '' }}">
                     <i class="fa-regular fa-file-pdf"></i> Resumes / CVs

@@ -1,4 +1,4 @@
-@extends('layouts/site')
+﻿@extends('layouts/site')
 @section('title', __t('factory_tour.title', 'Factory Tour - TexEurop'))
 @section('styles')
     <style>
@@ -546,6 +546,81 @@
             background: linear-gradient(135deg, #8b5cf6, #7c3aed);
             box-shadow: 0 6px 16px rgba(139, 92, 246, 0.25);
         }
+        /* ===== Equipment / Machinery Capacity Grid ===== */
+        .ft-equip-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .ft-equip-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 24px 22px;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+        .ft-equip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+        }
+        .ft-equip-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .ft-equip-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--accent-light);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .ft-equip-title h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 2px;
+            line-height: 1.25;
+        }
+        .ft-equip-title span {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .ft-equip-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin: 0 0 18px;
+            flex: 1;
+        }
+        .ft-equip-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .ft-equip-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            background: var(--light-bg);
+            border: 1px solid var(--border);
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
         .ft-safety-card h4 {
             font-size: 16px;
             font-weight: 700;
@@ -747,8 +822,13 @@
         body.dark-mode .ft-stage-btn:not(.active),
         body.dark-mode .ft-stage-panel,
         body.dark-mode .ft-filter-btn:not(.active),
+        body.dark-mode .ft-equip-card,
         body.dark-mode .ft-safety-card {
             background: var(--dark-alt);
+        }
+        body.dark-mode .ft-equip-badge {
+            background: var(--dark-bg, rgba(255, 255, 255, 0.06));
+            color: #e2e8f0;
         }
         /* ===== Responsive ===== */
         @media (max-width: 1100px) {
@@ -769,7 +849,8 @@
             .ft-safety-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-            .ft-gallery-grid {
+            .ft-gallery-grid,
+            .ft-equip-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
@@ -794,6 +875,7 @@
             .ft-highlights,
             .ft-stage-list,
             .ft-gallery-grid,
+            .ft-equip-grid,
             .ft-safety-grid {
                 grid-template-columns: 1fr;
             }
@@ -826,540 +908,545 @@
             ['label' => __t('about_page.heading', 'About Us'), 'url' => route('site.about-us')],
         ],
     ])
-    <!-- 1. Factory Overview & Virtual Tour Video -->
-    <section class="section">
-        <div class="ft-container">
-            <div class="ft-intro-grid">
-                <div>
-                    <div class="ft-eyebrow">
-                        <i class="fa-solid fa-industry"></i>
-                        {{ __t('factory_tour.intro_label', 'Inside TexEurop') }}
-                    </div>
-                    <h2 class="ft-heading">{{ __t('factory_tour.intro_heading', 'Modern Knitwear Production Built for Global Standards') }}</h2>
-                    <p class="ft-lead">
-                        {{ __t(
-                            'factory_tour.intro_text_1',
-                            'Designed for efficiency, precision, and worker well-being, our manufacturing campus brings knitting, dyeing, cutting, sewing, lab testing, and finishing under one roof to guarantee consistent quality and dependable lead times.'
-                        ) }}
-                    </p>
-                    <p class="ft-lead">
-                        {{ __t(
-                            'factory_tour.intro_text_2',
-                            'Take a guided visual walk through our production floors to see the technology, skilled craftsmanship, and strict compliance standards behind every garment we export.'
-                        ) }}
-                    </p>
-                    <div class="ft-highlights">
-                        <div class="ft-highlight-item">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>{{ __t('factory_tour.hl_1', 'Vertically Integrated Setup') }}</span>
-                        </div>
-                        <div class="ft-highlight-item">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>{{ __t('factory_tour.hl_2', 'Automated CAD & Cutting') }}</span>
-                        </div>
-                        <div class="ft-highlight-item">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>{{ __t('factory_tour.hl_3', 'In-House Testing Lab') }}</span>
-                        </div>
-                        <div class="ft-highlight-item">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>{{ __t('factory_tour.hl_4', 'Safe & Compliant Floor') }}</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="ft-video-card" id="ftVideoTrigger" role="button" tabindex="0" aria-label="Watch virtual factory tour">
-                    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1200&auto=format&fit=crop"
-                        alt="TexEurop Factory Virtual Tour">
-                    <div class="ft-video-overlay">
-                        <button type="button" class="ft-play-btn" aria-label="Play factory tour video">
-                            <i class="fa-solid fa-play"></i>
-                        </button>
-                    </div>
-                    <div class="ft-video-caption">
+
+    @if (!$factoryTour)
+        <section class="section">
+            <div class="ft-container" style="text-align: center; padding: 80px 24px;">
+                <i class="fa-solid fa-folder-open" style="font-size: 48px; color: var(--text-light); margin-bottom: 16px; display: block;"></i>
+                <h2 style="font-size: 24px; font-weight: 700; color: var(--primary); margin: 0 0 8px;">No Data Found</h2>
+                <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Factory Tour page content is not available right now.</p>
+            </div>
+        </section>
+    @else
+        @php
+            $overview = $factoryTour->overview ?? [];
+            $highlightsList = is_array($overview['highlights'] ?? null) ? array_values(array_filter($overview['highlights'])) : [];
+
+            $stats = $factoryTour->stats ?? [];
+            $statsList = is_array($stats['items'] ?? null) ? array_values($stats['items']) : [];
+
+            $journey = $factoryTour->journey ?? [];
+            $stageList = is_array($journey['stages'] ?? null) ? array_values($journey['stages']) : [];
+
+            $gallery = $factoryTour->gallery ?? [];
+            $galleryItems = is_array($gallery['items'] ?? null) ? array_values($gallery['items']) : [];
+            $galleryCategories = array_values(array_unique(array_filter(array_map(fn($g) => trim($g['category'] ?? ''), $galleryItems))));
+
+            $equipment = $factoryTour->equipment ?? [];
+            $equipmentCards = is_array($equipment['cards'] ?? null) ? array_values($equipment['cards']) : [];
+
+            $safety = $factoryTour->safety ?? [];
+            $safetyCards = is_array($safety['cards'] ?? null) ? array_values($safety['cards']) : [];
+
+            $closingCta = $factoryTour->closing_cta ?? [];
+
+            $resolveImg = function ($path, $fallback = '') {
+                if (empty($path)) return $fallback;
+                return \Illuminate\Support\Str::startsWith($path, ['http://', 'https://'])
+                    ? $path
+                    : asset('storage/' . $path);
+            };
+        @endphp
+
+        <!-- 1. Factory Overview & Virtual Tour Video -->
+        @if (!empty($overview['intro_label']) || !empty($overview['intro_heading']) || !empty($overview['intro_text_1']) || count($highlightsList) > 0 || !empty($overview['video_thumbnail']))
+            <section class="section">
+                <div class="ft-container">
+                    <div class="ft-intro-grid">
                         <div>
-                            <strong>{{ __t('factory_tour.video_title', 'Virtual Campus Walkthrough') }}</strong>
-                            <span>{{ __t('factory_tour.video_sub', 'From yarn cone to export-ready shipment') }}</span>
+                            @if (!empty($overview['intro_label']))
+                                <div class="ft-eyebrow">
+                                    <i class="fa-solid fa-industry"></i>
+                                    {{ $overview['intro_label'] }}
+                                </div>
+                            @endif
+                            @if (!empty($overview['intro_heading']))
+                                <h2 class="ft-heading">{{ $overview['intro_heading'] }}</h2>
+                            @endif
+                            @if (!empty($overview['intro_text_1']))
+                                <p class="ft-lead">{!! nl2br(e($overview['intro_text_1'])) !!}</p>
+                            @endif
+                            @if (!empty($overview['intro_text_2']))
+                                <p class="ft-lead">{!! nl2br(e($overview['intro_text_2'])) !!}</p>
+                            @endif
+                            @if (count($highlightsList) > 0)
+                                <div class="ft-highlights">
+                                    @foreach ($highlightsList as $hl)
+                                        <div class="ft-highlight-item">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>{{ $hl }}</span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
-                        <div class="ft-duration-badge">
-                            <i class="fa-regular fa-clock"></i> 03:45
+
+                        <div class="ft-video-card" id="ftVideoTrigger" role="button" tabindex="0" aria-label="Watch virtual factory tour"
+                            data-video-url="{{ $overview['video_url'] ?? '' }}">
+                            <img src="{{ $resolveImg($overview['video_thumbnail'] ?? null, 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1200&auto=format&fit=crop') }}"
+                                alt="{{ $overview['video_title'] ?? 'Factory Virtual Tour' }}">
+                            <div class="ft-video-overlay">
+                                <button type="button" class="ft-play-btn" aria-label="Play factory tour video">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                            <div class="ft-video-caption">
+                                <div>
+                                    @if (!empty($overview['video_title']))
+                                        <strong>{{ $overview['video_title'] }}</strong>
+                                    @endif
+                                    @if (!empty($overview['video_sub']))
+                                        <span>{{ $overview['video_sub'] }}</span>
+                                    @endif
+                                </div>
+                                @if (!empty($overview['video_duration']))
+                                    <div class="ft-duration-badge">
+                                        <i class="fa-regular fa-clock"></i> {{ $overview['video_duration'] }}
+                                    </div>
+                                @endif
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-    <!-- 2. Key Facility Metrics -->
-    <section class="section section-bg" style="padding: 56px 0;">
-        <div class="ft-container">
-            <div class="section-header" style="margin-bottom: 36px;">
-                <div class="section-label">{{ __t('factory_tour.stats_label', 'Facility Snapshot') }}</div>
-                <h2 class="section-title">{{ __t('factory_tour.stats_heading', 'Capacity & Infrastructure at a Glance') }}</h2>
-            </div>
-            <div class="ft-stats-grid">
-                <div class="ft-stat-card">
-                    <div class="ft-stat-icon"><i class="fa-solid fa-vector-square"></i></div>
-                    <div class="ft-stat-num">150K+</div>
-                    <div class="ft-stat-label">{{ __t('factory_tour.stat_1', 'Sq. Ft. Floor Area') }}</div>
-                </div>
-                <div class="ft-stat-card">
-                    <div class="ft-stat-icon"><i class="fa-solid fa-gears"></i></div>
-                    <div class="ft-stat-num">40+</div>
-                    <div class="ft-stat-label">{{ __t('factory_tour.stat_2', 'Production Lines') }}</div>
-                </div>
-                <div class="ft-stat-card">
-                    <div class="ft-stat-icon"><i class="fa-solid fa-shirt"></i></div>
-                    <div class="ft-stat-num">1M+</div>
-                    <div class="ft-stat-label">{{ __t('factory_tour.stat_3', 'Monthly Capacity (PCS)') }}</div>
-                </div>
-                <div class="ft-stat-card">
-                    <div class="ft-stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                    <div class="ft-stat-num">99.2%</div>
-                    <div class="ft-stat-label">{{ __t('factory_tour.stat_4', 'First-Pass QC Rate') }}</div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 3. Interactive Step-by-Step Production Journey -->
-    <section class="section">
-        <div class="ft-container">
-            <div class="section-header">
-                <div class="section-label">{{ __t('factory_tour.journey_label', 'Production Flow') }}</div>
-                <h2 class="section-title">{{ __t('factory_tour.journey_heading', 'Explore Our Manufacturing Departments') }}</h2>
-                <p class="section-subtitle">
-                    {{ __t('factory_tour.journey_subtitle', 'Click any stage below to inspect the equipment, workflow, and quality controls inside each floor.') }}
-                </p>
-            </div>
-            <div class="ft-journey-wrap">
-                <div class="ft-stage-list" id="ftStageList" role="tablist" aria-label="Production stages">
-                    <button type="button" class="ft-stage-btn active" data-stage="0" role="tab" aria-selected="true">
-                        <span class="ft-stage-num">01</span>
-                        <span class="ft-stage-meta">
-                            <strong>Knitting & Yarn Store</strong>
-                            <span>Circular & flat-knit precision</span>
-                        </span>
-                    </button>
-                    <button type="button" class="ft-stage-btn" data-stage="1" role="tab" aria-selected="false">
-                        <span class="ft-stage-num">02</span>
-                        <span class="ft-stage-meta">
-                            <strong>Dyeing & Finishing</strong>
-                            <span>Eco-friendly color consistency</span>
-                        </span>
-                    </button>
-                    <button type="button" class="ft-stage-btn" data-stage="2" role="tab" aria-selected="false">
-                        <span class="ft-stage-num">03</span>
-                        <span class="ft-stage-meta">
-                            <strong>CAD & Automated Cutting</strong>
-                            <span>Zero-waste marker planning</span>
-                        </span>
-                    </button>
-                    <button type="button" class="ft-stage-btn" data-stage="3" role="tab" aria-selected="false">
-                        <span class="ft-stage-num">04</span>
-                        <span class="ft-stage-meta">
-                            <strong>Sewing & Assembly</strong>
-                            <span>Lean modular garment lines</span>
-                        </span>
-                    </button>
-                    <button type="button" class="ft-stage-btn" data-stage="4" role="tab" aria-selected="false">
-                        <span class="ft-stage-num">05</span>
-                        <span class="ft-stage-meta">
-                            <strong>Quality Lab & Inspection</strong>
-                            <span>AQL 1.5/2.5 & shrinkage checks</span>
-                        </span>
-                    </button>
-                    <button type="button" class="ft-stage-btn" data-stage="5" role="tab" aria-selected="false">
-                        <span class="ft-stage-num">06</span>
-                        <span class="ft-stage-meta">
-                            <strong>Packing & Export Dispatch</strong>
-                            <span>Barcode-verified carton loading</span>
-                        </span>
-                    </button>
-                </div>
-                <div class="ft-stage-panel" id="ftStagePanel">
-                    <div class="ft-stage-media">
-                        <span class="ft-stage-tag" id="ftStageTag">Stage 01 • Knitting</span>
-                        <img id="ftStageImg"
-                            src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1000&auto=format&fit=crop"
-                            alt="Knitting & Yarn Store">
-                    </div>
-                    <div class="ft-stage-body">
-                        <h3 id="ftStageTitle">Knitting & Yarn Store</h3>
-                        <p id="ftStageDesc">
-                            Our climate-controlled yarn warehouse stocks certified organic, BCI cotton, and blended yarns. High-speed circular knitting machines convert yarn into single jersey, fleece, rib, interlock, and pique fabrics with uniform GSM and loop tension.
-                        </p>
-                        <ul class="ft-spec-list" id="ftStageSpecs">
-                            <li><i class="fa-solid fa-check"></i><span>Single Jersey, Fleece, Rib & Pique capability</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Automated yarn tension & GSM monitoring</span></li>
-                            <li><i class="fa-solid fa-check"></i><span>Full lot traceability from raw cone to roll</span></li>
-                        </ul>
+            </section>
+        @endif
+
+        <!-- 2. Key Facility Metrics -->
+        @if (count($statsList) > 0)
+            <section class="section section-bg" style="padding: 56px 0;">
+                <div class="ft-container">
+                    @if (!empty($stats['label']) || !empty($stats['heading']))
+                        <div class="section-header" style="margin-bottom: 36px;">
+                            @if (!empty($stats['label']))
+                                <div class="section-label">{{ $stats['label'] }}</div>
+                            @endif
+                            @if (!empty($stats['heading']))
+                                <h2 class="section-title">{{ $stats['heading'] }}</h2>
+                            @endif
+                        </div>
+                    @endif
+                    <div class="ft-stats-grid">
+                        @foreach ($statsList as $stat)
+                            <div class="ft-stat-card">
+                                <div class="ft-stat-icon"><i class="{{ $stat['icon'] ?? 'fa-solid fa-chart-simple' }}"></i></div>
+                                <div class="ft-stat-num">{{ $stat['value'] ?? '' }}</div>
+                                <div class="ft-stat-label">{{ $stat['label'] ?? '' }}</div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-    <!-- 4. Filterable Factory Photo Gallery -->
-    <section class="section section-bg">
-        <div class="ft-container">
-            <div class="section-header">
-                <div class="section-label">{{ __t('factory_tour.gallery_label', 'Photo Gallery') }}</div>
-                <h2 class="section-title">{{ __t('factory_tour.gallery_heading', 'Snapshots from the Floor') }}</h2>
-                <p class="section-subtitle">
-                    {{ __t('factory_tour.gallery_subtitle', 'Browse real moments across our production departments, machinery bays, quality lab, and workspace.') }}
-                </p>
-            </div>
-            <div class="ft-filter-bar" id="ftFilterBar">
-                <button type="button" class="ft-filter-btn active" data-filter="all">All Areas</button>
-                <button type="button" class="ft-filter-btn" data-filter="production">Production</button>
-                <button type="button" class="ft-filter-btn" data-filter="machinery">Machinery</button>
-                <button type="button" class="ft-filter-btn" data-filter="quality">Quality Lab</button>
-                <button type="button" class="ft-filter-btn" data-filter="safety">Safety & Welfare</button>
-            </div>
-            <div class="ft-gallery-grid" id="ftGalleryGrid">
-                <div class="ft-gallery-item" data-category="production"
-                    data-src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop"
-                    data-title="Precision Sewing Floor" data-cat="Production">
-                    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=800&auto=format&fit=crop" alt="Precision Sewing Floor" loading="lazy">
-                    <div class="ft-gallery-zoom"><i class="fa-solid fa-expand"></i></div>
-                    <div class="ft-gallery-caption">
-                        <span>Production</span>
-                        <strong>Precision Sewing Floor</strong>
+            </section>
+        @endif
+
+        <!-- 3. Interactive Step-by-Step Production Journey -->
+        @if (count($stageList) > 0)
+            @php
+                $firstStage = $stageList[0];
+                $stagesPayload = array_map(function ($s, $idx) use ($resolveImg) {
+                    return [
+                        'tag' => !empty($s['tag']) ? $s['tag'] : 'Stage ' . str_pad($idx + 1, 2, '0', STR_PAD_LEFT),
+                        'title' => $s['title'] ?? '',
+                        'desc' => $s['desc'] ?? '',
+                        'img' => $resolveImg($s['image'] ?? null, 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1000&auto=format&fit=crop'),
+                        'specs' => is_array($s['specs'] ?? null) ? array_values(array_filter($s['specs'])) : [],
+                    ];
+                }, $stageList, array_keys($stageList));
+            @endphp
+            <section class="section">
+                <div class="ft-container">
+                    @if (!empty($journey['label']) || !empty($journey['heading']) || !empty($journey['subtitle']))
+                        <div class="section-header">
+                            @if (!empty($journey['label']))
+                                <div class="section-label">{{ $journey['label'] }}</div>
+                            @endif
+                            @if (!empty($journey['heading']))
+                                <h2 class="section-title">{{ $journey['heading'] }}</h2>
+                            @endif
+                            @if (!empty($journey['subtitle']))
+                                <p class="section-subtitle">{{ $journey['subtitle'] }}</p>
+                            @endif
+                        </div>
+                    @endif
+
+                    <div class="ft-journey-wrap">
+                        <div class="ft-stage-list" id="ftStageList" role="tablist" aria-label="Production stages">
+                            @foreach ($stageList as $idx => $stg)
+                                <button type="button" class="ft-stage-btn {{ $idx === 0 ? 'active' : '' }}" data-stage="{{ $idx }}" role="tab" aria-selected="{{ $idx === 0 ? 'true' : 'false' }}">
+                                    <span class="ft-stage-num">{{ str_pad($idx + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                    <span class="ft-stage-meta">
+                                        <strong>{{ $stg['title'] ?? '' }}</strong>
+                                        <span>{{ $stg['subtitle'] ?? '' }}</span>
+                                    </span>
+                                </button>
+                            @endforeach
+                        </div>
+
+                        <div class="ft-stage-panel" id="ftStagePanel">
+                            <div class="ft-stage-media">
+                                <span class="ft-stage-tag" id="ftStageTag">{{ $stagesPayload[0]['tag'] }}</span>
+                                <img id="ftStageImg" src="{{ $stagesPayload[0]['img'] }}" alt="{{ $stagesPayload[0]['title'] }}">
+                            </div>
+                            <div class="ft-stage-body">
+                                <h3 id="ftStageTitle">{{ $stagesPayload[0]['title'] }}</h3>
+                                <p id="ftStageDesc">{{ $stagesPayload[0]['desc'] }}</p>
+                                <ul class="ft-spec-list" id="ftStageSpecs">
+                                    @foreach ($stagesPayload[0]['specs'] as $spec)
+                                        <li><i class="fa-solid fa-check"></i><span>{{ $spec }}</span></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="ft-gallery-item" data-category="machinery"
-                    data-src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1200&auto=format&fit=crop"
-                    data-title="Fabric Knitting & Rolling" data-cat="Machinery">
-                    <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=800&auto=format&fit=crop" alt="Fabric Knitting & Rolling" loading="lazy">
-                    <div class="ft-gallery-zoom"><i class="fa-solid fa-expand"></i></div>
-                    <div class="ft-gallery-caption">
-                        <span>Machinery</span>
-                        <strong>Fabric Knitting & Rolling</strong>
+            </section>
+        @endif
+
+        <!-- 4. Filterable Factory Photo Gallery -->
+        @if (count($galleryItems) > 0)
+            <section class="section section-bg">
+                <div class="ft-container">
+                    @if (!empty($gallery['label']) || !empty($gallery['heading']) || !empty($gallery['subtitle']))
+                        <div class="section-header">
+                            @if (!empty($gallery['label']))
+                                <div class="section-label">{{ $gallery['label'] }}</div>
+                            @endif
+                            @if (!empty($gallery['heading']))
+                                <h2 class="section-title">{{ $gallery['heading'] }}</h2>
+                            @endif
+                            @if (!empty($gallery['subtitle']))
+                                <p class="section-subtitle">{{ $gallery['subtitle'] }}</p>
+                            @endif
+                        </div>
+                    @endif
+
+                    @if (count($galleryCategories) > 1)
+                        <div class="ft-filter-bar" id="ftFilterBar">
+                            <button type="button" class="ft-filter-btn active" data-filter="all">All Areas</button>
+                            @foreach ($galleryCategories as $cat)
+                                <button type="button" class="ft-filter-btn" data-filter="{{ \Illuminate\Support\Str::slug($cat) }}">{{ $cat }}</button>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    <div class="ft-gallery-grid" id="ftGalleryGrid">
+                        @foreach ($galleryItems as $g)
+                            @php
+                                $gImg = $resolveImg($g['image'] ?? null, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop');
+                                $gCat = $g['category'] ?? 'Production';
+                            @endphp
+                            <div class="ft-gallery-item" data-category="{{ \Illuminate\Support\Str::slug($gCat) }}"
+                                data-src="{{ $gImg }}" data-title="{{ $g['title'] ?? '' }}" data-cat="{{ $gCat }}">
+                                <img src="{{ $gImg }}" alt="{{ $g['title'] ?? '' }}" loading="lazy">
+                                <div class="ft-gallery-zoom"><i class="fa-solid fa-expand"></i></div>
+                                <div class="ft-gallery-caption">
+                                    <span>{{ $gCat }}</span>
+                                    <strong>{{ $g['title'] ?? '' }}</strong>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
-                <div class="ft-gallery-item" data-category="quality"
-                    data-src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop"
-                    data-title="In-House Textile Testing Lab" data-cat="Quality Lab">
-                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop" alt="In-House Textile Testing Lab" loading="lazy">
-                    <div class="ft-gallery-zoom"><i class="fa-solid fa-expand"></i></div>
-                    <div class="ft-gallery-caption">
-                        <span>Quality Lab</span>
-                        <strong>In-House Textile Testing Lab</strong>
+            </section>
+        @endif
+
+        <!-- 5. Machinery & Production Capacity -->
+        @if (count($equipmentCards) > 0)
+            <section class="section">
+                <div class="ft-container">
+                    @if (!empty($equipment['label']) || !empty($equipment['heading']))
+                        <div class="section-header">
+                            @if (!empty($equipment['label']))
+                                <div class="section-label">{{ $equipment['label'] }}</div>
+                            @endif
+                            @if (!empty($equipment['heading']))
+                                <h2 class="section-title">{{ $equipment['heading'] }}</h2>
+                            @endif
+                        </div>
+                    @endif
+                    <div class="ft-equip-grid">
+                        @foreach ($equipmentCards as $eq)
+                            <div class="ft-equip-card">
+                                <div class="ft-equip-head">
+                                    <div class="ft-equip-icon"><i class="{{ $eq['icon'] ?? 'fa-solid fa-gears' }}"></i></div>
+                                    <div class="ft-equip-title">
+                                        <h4>{{ $eq['title'] ?? '' }}</h4>
+                                        @if (!empty($eq['subtitle']))
+                                            <span>{{ $eq['subtitle'] }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+                                @if (!empty($eq['desc']))
+                                    <p>{{ $eq['desc'] }}</p>
+                                @endif
+                                @if (!empty($eq['badges']) && is_array($eq['badges']))
+                                    <div class="ft-equip-badges">
+                                        @foreach ($eq['badges'] as $badge)
+                                            <span class="ft-equip-badge">{{ $badge }}</span>
+                                        @endforeach
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
                     </div>
                 </div>
-                <div class="ft-gallery-item" data-category="production"
-                    data-src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1200&auto=format&fit=crop"
-                    data-title="Finished Garment Inspection" data-cat="Production">
-                    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=800&auto=format&fit=crop" alt="Finished Garment Inspection" loading="lazy">
-                    <div class="ft-gallery-zoom"><i class="fa-solid fa-expand"></i></div>
-                    <div class="ft-gallery-caption">
-                        <span>Production</span>
-                        <strong>Finished Garment Inspection</strong>
+            </section>
+        @endif
+
+        <!-- 6. Safety, Compliance & Sustainability -->
+        @if (count($safetyCards) > 0)
+            <section class="section">
+                <div class="ft-container">
+                    @if (!empty($safety['label']) || !empty($safety['heading']))
+                        <div class="section-header">
+                            @if (!empty($safety['label']))
+                                <div class="section-label">{{ $safety['label'] }}</div>
+                            @endif
+                            @if (!empty($safety['heading']))
+                                <h2 class="section-title">{{ $safety['heading'] }}</h2>
+                            @endif
+                        </div>
+                    @endif
+                    <div class="ft-safety-grid">
+                        @foreach ($safetyCards as $sf)
+                            <div class="ft-safety-card">
+                                <div class="ft-safety-icon"><i class="{{ $sf['icon'] ?? 'fa-solid fa-shield-halved' }}"></i></div>
+                                <h4>{{ $sf['title'] ?? '' }}</h4>
+                                <p>{{ $sf['text'] ?? '' }}</p>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
-                <div class="ft-gallery-item" data-category="machinery"
-                    data-src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop"
-                    data-title="Automated Workflow Engineering" data-cat="Machinery">
-                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop" alt="Automated Workflow Engineering" loading="lazy">
-                    <div class="ft-gallery-zoom"><i class="fa-solid fa-expand"></i></div>
-                    <div class="ft-gallery-caption">
-                        <span>Machinery</span>
-                        <strong>Automated Workflow Engineering</strong>
+            </section>
+        @endif
+
+        <!-- 7. Closing CTA Section -->
+        @if (!empty($closingCta['heading']) || !empty($closingCta['text']) || !empty($closingCta['primary_text']) || !empty($closingCta['secondary_text']))
+            <section class="section" style="padding-top: 0;">
+                <div class="ft-container">
+                    <div class="ft-cta-box">
+                        @if (!empty($closingCta['heading']))
+                            <h2>{{ $closingCta['heading'] }}</h2>
+                        @endif
+                        @if (!empty($closingCta['text']))
+                            <p>{{ $closingCta['text'] }}</p>
+                        @endif
+                        @if (!empty($closingCta['primary_text']) || !empty($closingCta['secondary_text']))
+                            <div class="ft-cta-actions">
+                                @if (!empty($closingCta['primary_text']))
+                                    <a href="{{ url($closingCta['primary_link'] ?: '/contact') }}" class="btn btn-primary btn-lg">
+                                        <i class="fa-solid fa-calendar-check"></i> {{ $closingCta['primary_text'] }}
+                                    </a>
+                                @endif
+                                @if (!empty($closingCta['secondary_text']))
+                                    <a href="{{ url($closingCta['secondary_link'] ?: '/catalog') }}" class="btn btn-outline-light btn-lg">
+                                        <i class="fa-solid fa-shirt"></i> {{ $closingCta['secondary_text'] }}
+                                    </a>
+                                @endif
+                            </div>
+                        @endif
                     </div>
                 </div>
-                <div class="ft-gallery-item" data-category="safety"
-                    data-src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop"
-                    data-title="Skilled Workforce & Team Safety" data-cat="Safety & Welfare">
-                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=800&auto=format&fit=crop" alt="Skilled Workforce & Team Safety" loading="lazy">
-                    <div class="ft-gallery-zoom"><i class="fa-solid fa-expand"></i></div>
-                    <div class="ft-gallery-caption">
-                        <span>Safety & Welfare</span>
-                        <strong>Skilled Workforce & Team Safety</strong>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 5. Safety, Compliance & Sustainability -->
-    <section class="section">
-        <div class="ft-container">
-            <div class="section-header">
-                <div class="section-label">{{ __t('factory_tour.safety_label', 'Responsible Manufacturing') }}</div>
-                <h2 class="section-title">{{ __t('factory_tour.safety_heading', 'Safety, Welfare & Environmental Care') }}</h2>
-            </div>
-            <div class="ft-safety-grid">
-                <div class="ft-safety-card">
-                    <div class="ft-safety-icon"><i class="fa-solid fa-fire-extinguisher"></i></div>
-                    <h4>Fire & Building Safety</h4>
-                    <p>Automated smoke detection, sprinkler networks, wide marked exits, and regular emergency evacuation drills.</p>
-                </div>
-                <div class="ft-safety-card">
-                    <div class="ft-safety-icon"><i class="fa-solid fa-wind"></i></div>
-                    <h4>Clean & Ventilated Floor</h4>
-                    <p>Daylight-optimized halls with industrial cooling and air circulation for a comfortable working climate.</p>
-                </div>
-                <div class="ft-safety-card">
-                    <div class="ft-safety-icon"><i class="fa-solid fa-droplet"></i></div>
-                    <h4>Water & Waste Control</h4>
-                    <p>Responsible effluent treatment processes and structured fabric scrap recycling across production zones.</p>
-                </div>
-                <div class="ft-safety-card">
-                    <div class="ft-safety-icon"><i class="fa-solid fa-heart-pulse"></i></div>
-                    <h4>Worker Health & Welfare</h4>
-                    <p>On-site medical room, clean drinking water stations, childcare support, and fair ethical labor policies.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 6. Closing CTA Section -->
-    <section class="section" style="padding-top: 0;">
-        <div class="ft-container">
-            <div class="ft-cta-box">
-                <h2>{{ __t('factory_tour.cta_heading', 'Want to Visit Our Facility in Person?') }}</h2>
-                <p>
-                    {{ __t(
-                        'factory_tour.cta_text',
-                        'We welcome global buyers, sourcing teams, and audit partners to tour our campus and meet the people behind every garment.'
-                    ) }}
-                </p>
-                <div class="ft-cta-actions">
-                    <a href="{{ url('/contact') }}" class="btn btn-primary btn-lg">
-                        <i class="fa-solid fa-calendar-check"></i> {{ __t('factory_tour.cta_primary', 'Schedule a Factory Visit') }}
-                    </a>
-                    <a href="{{ url('/catalog') }}" class="btn btn-outline-light btn-lg">
-                        <i class="fa-solid fa-shirt"></i> {{ __t('factory_tour.cta_secondary', 'View Product Catalog') }}
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Lightbox Modal -->
-    <div class="ft-modal" id="ftLightbox" role="dialog" aria-modal="true" aria-label="Gallery preview">
-        <div class="ft-modal-content">
-            <button type="button" class="ft-modal-close" id="ftLightboxClose" aria-label="Close preview">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="ft-modal-img-wrap">
-                <button type="button" class="ft-modal-nav prev" id="ftLightboxPrev" aria-label="Previous image">
-                    <i class="fa-solid fa-chevron-left"></i>
+            </section>
+        @endif
+
+        <!-- Lightbox Modal -->
+        <div class="ft-modal" id="ftLightbox" role="dialog" aria-modal="true" aria-label="Gallery preview">
+            <div class="ft-modal-content">
+                <button type="button" class="ft-modal-close" id="ftLightboxClose" aria-label="Close preview">
+                    <i class="fa-solid fa-xmark"></i>
                 </button>
-                <img id="ftLightboxImg" src="" alt="">
-                <button type="button" class="ft-modal-nav next" id="ftLightboxNext" aria-label="Next image">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-            </div>
-            <div class="ft-modal-footer">
-                <div>
-                    <span id="ftLightboxCat"></span>
-                    <strong id="ftLightboxTitle"></strong>
+                <div class="ft-modal-img-wrap">
+                    <button type="button" class="ft-modal-nav prev" id="ftLightboxPrev" aria-label="Previous image">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <img id="ftLightboxImg" src="" alt="">
+                    <button type="button" class="ft-modal-nav next" id="ftLightboxNext" aria-label="Next image">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
                 </div>
-                <div class="ft-modal-counter" id="ftLightboxCounter"></div>
+                <div class="ft-modal-footer">
+                    <div>
+                        <span id="ftLightboxCat"></span>
+                        <strong id="ftLightboxTitle"></strong>
+                    </div>
+                    <div class="ft-modal-counter" id="ftLightboxCounter"></div>
+                </div>
             </div>
         </div>
-    </div>
-    <!-- Video Modal -->
-    <div class="ft-modal" id="ftVideoModal" role="dialog" aria-modal="true" aria-label="Factory tour video">
-        <div class="ft-modal-content">
-            <button type="button" class="ft-modal-close" id="ftVideoClose" aria-label="Close video">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="ft-video-placeholder">
-                <i class="fa-solid fa-circle-play"></i>
-                <h3 style="margin: 0 0 8px; font-size: 22px;">{{ __t('factory_tour.video_modal_title', 'Virtual Factory Tour Video') }}</h3>
-                <p style="margin: 0; max-width: 460px; color: rgba(255,255,255,0.75); font-size: 14px;">
-                    {{ __t('factory_tour.video_modal_text', 'Connect your factory walkthrough video URL (YouTube / Vimeo / MP4) here to stream it directly in this modal.') }}
-                </p>
+
+        <!-- Video Modal -->
+        <div class="ft-modal" id="ftVideoModal" role="dialog" aria-modal="true" aria-label="Factory tour video">
+            <div class="ft-modal-content">
+                <button type="button" class="ft-modal-close" id="ftVideoClose" aria-label="Close video">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div id="ftVideoContainer"></div>
             </div>
         </div>
-    </div>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // ===== Interactive Production Stages =====
-            const stages = [
-                {
-                    tag: 'Stage 01 • Knitting',
-                    title: 'Knitting & Yarn Store',
-                    desc: 'Our climate-controlled yarn warehouse stocks certified organic, BCI cotton, and blended yarns. High-speed circular knitting machines convert yarn into single jersey, fleece, rib, interlock, and pique fabrics with uniform GSM and loop tension.',
-                    img: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1000&auto=format&fit=crop',
-                    specs: [
-                        'Single Jersey, Fleece, Rib & Pique capability',
-                        'Automated yarn tension & GSM monitoring',
-                        'Full lot traceability from raw cone to roll'
-                    ]
-                },
-                {
-                    tag: 'Stage 02 • Dyeing',
-                    title: 'Dyeing & Finishing',
-                    desc: 'Precision recipe control and spectrophotometer color matching ensure batch-to-batch shade consistency across large export orders. Fabrics are enzyme-washed, compacted, and stabilized to control shrinkage.',
-                    img: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1000&auto=format&fit=crop',
-                    specs: [
-                        'Lab-dip color matching under D65 lightboxes',
-                        'Low-liquor-ratio eco-efficient dyeing baths',
-                        'Compacting & stentering for dimensional stability'
-                    ]
-                },
-                {
-                    tag: 'Stage 03 • Cutting',
-                    title: 'CAD & Automated Cutting',
-                    desc: 'Digital pattern grading and automated marker planning maximize fabric utilization while keeping every panel accurate to tolerance. Cut panels are bundled with barcoded shade tags before moving to sewing.',
-                    img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000&auto=format&fit=crop',
-                    specs: [
-                        'CAD marker optimization for minimal wastage',
-                        'Relaxation tables for knit fabric recovery',
-                        '100% panel numbering and shade-band checking'
-                    ]
-                },
-                {
-                    tag: 'Stage 04 • Sewing',
-                    title: 'Sewing & Assembly',
-                    desc: 'Modular lean sewing lines are balanced for both high-volume basics and fast-fashion capsules. Specialized overlock, flatlock, and cover-stitch machines deliver clean seams and reliable daily output.',
-                    img: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1000&auto=format&fit=crop',
-                    specs: [
-                        'Real-time inline end-of-line defect tracking',
-                        'Quick-changeover lines for short lead times',
-                        'Specialized trims, taping & embroidery support'
-                    ]
-                },
-                {
-                    tag: 'Stage 05 • Quality Lab',
-                    title: 'Quality Lab & Inspection',
-                    desc: 'Every batch passes physical lab testing and strict AQL inspection checkpoints—covering color fastness, pilling, shrinkage, seam strength, and garment measurement audits prior to packing.',
-                    img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1000&auto=format&fit=crop',
-                    specs: [
-                        'AQL 1.5 / 2.5 pre-final & final inspections',
-                        'Wash, rub & perspiration color-fastness tests',
-                        'Conveyor needle detection for 100% metal safety'
-                    ]
-                },
-                {
-                    tag: 'Stage 06 • Dispatch',
-                    title: 'Packing & Export Dispatch',
-                    desc: 'Steam-pressed, folded, and poly-bagged garments are assorted into export-grade cartons with barcode scanning and weight verification, ready for container loading and on-time global delivery.',
-                    img: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1000&auto=format&fit=crop',
-                    specs: [
-                        'Custom buyer labeling, hangtags & assortment',
-                        'Humidity-controlled finished goods warehouse',
-                        'Barcode carton scanning & shipment tracking'
-                    ]
-                }
-            ];
-            const stageButtons = document.querySelectorAll('.ft-stage-btn');
-            const stageTag = document.getElementById('ftStageTag');
-            const stageTitle = document.getElementById('ftStageTitle');
-            const stageDesc = document.getElementById('ftStageDesc');
-            const stageImg = document.getElementById('ftStageImg');
-            const stageSpecs = document.getElementById('ftStageSpecs');
-            stageButtons.forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    const idx = parseInt(btn.getAttribute('data-stage'), 10);
-                    const data = stages[idx];
-                    if (!data) return;
-                    stageButtons.forEach(function(b) {
-                        b.classList.remove('active');
-                        b.setAttribute('aria-selected', 'false');
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // ===== Interactive Production Stages =====
+                const stages = @json($stagesPayload ?? []);
+                const stageButtons = document.querySelectorAll('.ft-stage-btn');
+                const stageTag = document.getElementById('ftStageTag');
+                const stageTitle = document.getElementById('ftStageTitle');
+                const stageDesc = document.getElementById('ftStageDesc');
+                const stageImg = document.getElementById('ftStageImg');
+                const stageSpecs = document.getElementById('ftStageSpecs');
+
+                stageButtons.forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(btn.getAttribute('data-stage'), 10);
+                        const data = stages[idx];
+                        if (!data) return;
+                        stageButtons.forEach(function(b) {
+                            b.classList.remove('active');
+                            b.setAttribute('aria-selected', 'false');
+                        });
+                        btn.classList.add('active');
+                        btn.setAttribute('aria-selected', 'true');
+                        if (stageImg) stageImg.style.opacity = '0.3';
+                        setTimeout(function() {
+                            if (stageTag) stageTag.textContent = data.tag;
+                            if (stageTitle) stageTitle.textContent = data.title;
+                            if (stageDesc) stageDesc.textContent = data.desc;
+                            if (stageImg) {
+                                stageImg.src = data.img;
+                                stageImg.alt = data.title;
+                                stageImg.style.opacity = '1';
+                            }
+                            if (stageSpecs) {
+                                stageSpecs.innerHTML = (data.specs || []).map(function(s) {
+                                    const safe = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                                    return '<li><i class="fa-solid fa-check"></i><span>' + safe + '</span></li>';
+                                }).join('');
+                            }
+                        }, 120);
                     });
-                    btn.classList.add('active');
-                    btn.setAttribute('aria-selected', 'true');
-                    stageImg.style.opacity = '0.3';
-                    setTimeout(function() {
-                        stageTag.textContent = data.tag;
-                        stageTitle.textContent = data.title;
-                        stageDesc.textContent = data.desc;
-                        stageImg.src = data.img;
-                        stageImg.alt = data.title;
-                        stageSpecs.innerHTML = data.specs.map(function(s) {
-                            return '<li><i class="fa-solid fa-check"></i><span>' + s + '</span></li>';
-                        }).join('');
-                        stageImg.style.opacity = '1';
-                    }, 120);
                 });
-            });
-            // ===== Gallery Filtering =====
-            const filterBtns = document.querySelectorAll('.ft-filter-btn');
-            const galleryItems = Array.from(document.querySelectorAll('.ft-gallery-item'));
-            filterBtns.forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    const filter = btn.getAttribute('data-filter');
-                    filterBtns.forEach(function(b) { b.classList.remove('active'); });
-                    btn.classList.add('active');
-                    galleryItems.forEach(function(item) {
-                        const cat = item.getAttribute('data-category');
-                        if (filter === 'all' || cat === filter) {
-                            item.classList.remove('is-hidden');
+
+                // ===== Gallery Filtering =====
+                const filterBtns = document.querySelectorAll('.ft-filter-btn');
+                const galleryItems = Array.from(document.querySelectorAll('.ft-gallery-item'));
+
+                filterBtns.forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        const filter = btn.getAttribute('data-filter');
+                        filterBtns.forEach(function(b) { b.classList.remove('active'); });
+                        btn.classList.add('active');
+                        galleryItems.forEach(function(item) {
+                            const cat = item.getAttribute('data-category');
+                            if (filter === 'all' || cat === filter) {
+                                item.classList.remove('is-hidden');
+                            } else {
+                                item.classList.add('is-hidden');
+                            }
+                        });
+                    });
+                });
+
+                // ===== Lightbox Modal =====
+                const lightbox = document.getElementById('ftLightbox');
+                const lbImg = document.getElementById('ftLightboxImg');
+                const lbTitle = document.getElementById('ftLightboxTitle');
+                const lbCat = document.getElementById('ftLightboxCat');
+                const lbCounter = document.getElementById('ftLightboxCounter');
+                const lbClose = document.getElementById('ftLightboxClose');
+                const lbPrev = document.getElementById('ftLightboxPrev');
+                const lbNext = document.getElementById('ftLightboxNext');
+
+                let visibleItems = [];
+                let currentIndex = 0;
+
+                function showLightboxAt(idx) {
+                    if (!visibleItems.length) return;
+                    currentIndex = (idx + visibleItems.length) % visibleItems.length;
+                    const el = visibleItems[currentIndex];
+                    lbImg.src = el.getAttribute('data-src');
+                    lbImg.alt = el.getAttribute('data-title');
+                    lbTitle.textContent = el.getAttribute('data-title');
+                    lbCat.textContent = el.getAttribute('data-cat');
+                    lbCounter.textContent = (currentIndex + 1) + ' / ' + visibleItems.length;
+                }
+
+                galleryItems.forEach(function(item) {
+                    item.addEventListener('click', function() {
+                        visibleItems = galleryItems.filter(function(el) {
+                            return !el.classList.contains('is-hidden');
+                        });
+                        const idx = visibleItems.indexOf(item);
+                        showLightboxAt(idx >= 0 ? idx : 0);
+                        if (lightbox) lightbox.classList.add('open');
+                    });
+                });
+
+                function closeLightbox() {
+                    if (lightbox) lightbox.classList.remove('open');
+                }
+
+                if (lbClose) lbClose.addEventListener('click', closeLightbox);
+                if (lbPrev) lbPrev.addEventListener('click', function() { showLightboxAt(currentIndex - 1); });
+                if (lbNext) lbNext.addEventListener('click', function() { showLightboxAt(currentIndex + 1); });
+                if (lightbox) {
+                    lightbox.addEventListener('click', function(e) {
+                        if (e.target === lightbox) closeLightbox();
+                    });
+                }
+
+                // ===== Video Modal =====
+                const videoModal = document.getElementById('ftVideoModal');
+                const videoTrigger = document.getElementById('ftVideoTrigger');
+                const videoClose = document.getElementById('ftVideoClose');
+                const videoContainer = document.getElementById('ftVideoContainer');
+
+                function openVideo() {
+                    if (!videoModal || !videoContainer) return;
+                    const url = (videoTrigger && videoTrigger.getAttribute('data-video-url')) || '';
+                    if (url.trim() !== '') {
+                        if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+                            videoContainer.innerHTML = '<video controls autoplay style="width:100%;max-height:75vh;display:block;background:#000;"><source src="' + url + '"></video>';
                         } else {
-                            item.classList.add('is-hidden');
+                            videoContainer.innerHTML = '<div style="aspect-ratio:16/9;background:#000;"><iframe src="' + url + '" style="width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+                        }
+                    } else {
+                        videoContainer.innerHTML = '<div class="ft-video-placeholder"><i class="fa-solid fa-circle-play"></i><h3 style="margin:0 0 8px;font-size:22px;">Virtual Factory Tour Video</h3><p style="margin:0;max-width:460px;color:rgba(255,255,255,0.75);font-size:14px;">Add a YouTube embed URL or MP4 link from the admin panel to stream the walkthrough here.</p></div>';
+                    }
+                    videoModal.classList.add('open');
+                }
+                function closeVideo() {
+                    if (!videoModal) return;
+                    videoModal.classList.remove('open');
+                    if (videoContainer) videoContainer.innerHTML = '';
+                }
+
+                if (videoTrigger) {
+                    videoTrigger.addEventListener('click', openVideo);
+                    videoTrigger.addEventListener('keydown', function(e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openVideo();
                         }
                     });
-                });
-            });
-            // ===== Lightbox Modal =====
-            const lightbox = document.getElementById('ftLightbox');
-            const lbImg = document.getElementById('ftLightboxImg');
-            const lbTitle = document.getElementById('ftLightboxTitle');
-            const lbCat = document.getElementById('ftLightboxCat');
-            const lbCounter = document.getElementById('ftLightboxCounter');
-            const lbClose = document.getElementById('ftLightboxClose');
-            const lbPrev = document.getElementById('ftLightboxPrev');
-            const lbNext = document.getElementById('ftLightboxNext');
-            let visibleItems = [];
-            let currentIndex = 0;
-            function showLightboxAt(idx) {
-                if (!visibleItems.length) return;
-                currentIndex = (idx + visibleItems.length) % visibleItems.length;
-                const el = visibleItems[currentIndex];
-                lbImg.src = el.getAttribute('data-src');
-                lbImg.alt = el.getAttribute('data-title');
-                lbTitle.textContent = el.getAttribute('data-title');
-                lbCat.textContent = el.getAttribute('data-cat');
-                lbCounter.textContent = (currentIndex + 1) + ' / ' + visibleItems.length;
-            }
-            galleryItems.forEach(function(item) {
-                item.addEventListener('click', function() {
-                    visibleItems = galleryItems.filter(function(el) {
-                        return !el.classList.contains('is-hidden');
+                }
+                if (videoClose) videoClose.addEventListener('click', closeVideo);
+                if (videoModal) {
+                    videoModal.addEventListener('click', function(e) {
+                        if (e.target === videoModal) closeVideo();
                     });
-                    const idx = visibleItems.indexOf(item);
-                    showLightboxAt(idx >= 0 ? idx : 0);
-                    lightbox.classList.add('open');
+                }
+
+                // ===== Keyboard Controls =====
+                document.addEventListener('keydown', function(e) {
+                    if (lightbox && lightbox.classList.contains('open')) {
+                        if (e.key === 'Escape') closeLightbox();
+                        if (e.key === 'ArrowLeft') showLightboxAt(currentIndex - 1);
+                        if (e.key === 'ArrowRight') showLightboxAt(currentIndex + 1);
+                    } else if (videoModal && videoModal.classList.contains('open')) {
+                        if (e.key === 'Escape') closeVideo();
+                    }
                 });
             });
-            function closeLightbox() {
-                lightbox.classList.remove('open');
-            }
-            lbClose.addEventListener('click', closeLightbox);
-            lbPrev.addEventListener('click', function() { showLightboxAt(currentIndex - 1); });
-            lbNext.addEventListener('click', function() { showLightboxAt(currentIndex + 1); });
-            lightbox.addEventListener('click', function(e) {
-                if (e.target === lightbox) closeLightbox();
-            });
-            // ===== Video Modal =====
-            const videoModal = document.getElementById('ftVideoModal');
-            const videoTrigger = document.getElementById('ftVideoTrigger');
-            const videoClose = document.getElementById('ftVideoClose');
-            function openVideo() {
-                videoModal.classList.add('open');
-            }
-            function closeVideo() {
-                videoModal.classList.remove('open');
-            }
-            videoTrigger.addEventListener('click', openVideo);
-            videoTrigger.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openVideo();
-                }
-            });
-            videoClose.addEventListener('click', closeVideo);
-            videoModal.addEventListener('click', function(e) {
-                if (e.target === videoModal) closeVideo();
-            });
-            // ===== Keyboard Controls =====
-            document.addEventListener('keydown', function(e) {
-                if (lightbox.classList.contains('open')) {
-                    if (e.key === 'Escape') closeLightbox();
-                    if (e.key === 'ArrowLeft') showLightboxAt(currentIndex - 1);
-                    if (e.key === 'ArrowRight') showLightboxAt(currentIndex + 1);
-                } else if (videoModal.classList.contains('open')) {
-                    if (e.key === 'Escape') closeVideo();
-                }
-            });
-        });
-    </script>
+        </script>
+    @endif
 @endsection
